@@ -1,0 +1,21 @@
+# Cancel in the delete dialog keeps the item.
+appId: com.targetvision.longshot
+name: "LONGSHOT-76 Cancel delete action"
+tags: [target-view, gallery, needs-camera, needs-longshot-wifi, visual-check]
+---
+- runFlow: ../../../pages/gallery/openGalleryWithMedia.yaml
+# 1. Select media item -> highlighted
+- runFlow:
+    file: ../../../pages/gallery/selectMediaItem.yaml
+    env:
+      POINT: '17%,30%'
+# 2. Tap Delete -> confirmation dialog
+- runFlow: ../../../pages/gallery/tapDelete.yaml
+- runFlow: ../../../pages/gallery/assertDeleteDialog.yaml
+# 3. Tap Cancel -> dialog closes
+- runFlow: ../../../pages/gallery/cancelDelete.yaml
+- runFlow: ../../../pages/gallery/assertDeleteDialogGone.yaml
+# 4. Gallery -> item remains
+- runFlow: ../../../pages/gallery/assertGalleryNotEmpty.yaml
+- takeScreenshot: LONGSHOT-76_item_kept
+# Visual check: the first thumbnail is still there.

@@ -1,0 +1,24 @@
+# Straighten and Vertical perspective still show the values remembered by applyAllCorrections.yaml,
+# then leaves the Crop tool selected (the crop frame itself is checked on a screenshot by the test).
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: selectTool.yaml
+    env:
+      TOOL: 'Straighten'
+- runFlow:
+    file: assertSliderValue.yaml
+    env:
+      TOOL: 'Straighten'
+- runFlow:
+    file: selectTool.yaml
+    env:
+      TOOL: 'Vertical perspective'
+- runFlow:
+    file: assertSliderValue.yaml
+    env:
+      TOOL: 'Vertical perspective'
+- runFlow:
+    file: selectTool.yaml
+    env:
+      TOOL: 'Crop'

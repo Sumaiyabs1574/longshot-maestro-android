@@ -1,0 +1,35 @@
+# FR-4.2: ten switches in a row, then the feed must still be live.
+appId: com.targetvision.longshot
+name: "MC-13 Repeated switching between cameras stays stable"
+tags: [multi-camera, camera, needs-camera, needs-longshot-wifi, needs-2-cameras, visual-check]
+env:
+  CAMERAS: '2'
+---
+- runScript: ../../../pages/common/cameras.js
+- runFlow: ../../../pages/multiCamera/openMultiCameraTab.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/openCameraByName.yaml
+    env:
+      CAMERA_NAME: '${output.CAMERA_1}'
+# 1. 5 x (second, first) = 10 switches. Each switch waits for the stream screen to come back.
+- repeat:
+    times: 5
+    commands:
+      - runFlow:
+          file: ../../../pages/feedDisplay/switchCamera.yaml
+          env:
+            TO: 'second'
+      - runFlow:
+          file: ../../../pages/feedDisplay/switchCamera.yaml
+          env:
+            TO: 'first'
+# 2. Watch the feed for 30 s, then check the stream screen is still there. A freeze or a black
+#    picture is only visible on the screenshot: the video is not in the view tree.
+- runFlow: ../../../pages/feedDisplay/watchFeed.yaml
+- runFlow: ../../../pages/feedDisplay/watchFeed.yaml
+- runFlow: ../../../pages/feedDisplay/watchFeed.yaml
+- runFlow: ../../../pages/cameraTab/assertLiveFeed.yaml
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'live feed 30 s after 10 camera switches'

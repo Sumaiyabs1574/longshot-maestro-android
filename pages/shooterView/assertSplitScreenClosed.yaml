@@ -1,0 +1,5 @@
+# Split view is closed: the stream toolbar is there and a divider tap opens no Action Menu (strict since LONG-1763:
+# the menu items are text). See multiLens/assertSplitViewClosed.yaml.
+appId: com.targetvision.longshot
+---
+- runFlow: ../multiLens/assertSplitViewClosed.yaml

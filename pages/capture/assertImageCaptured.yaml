@@ -1,0 +1,6 @@
+# The app shows no on-screen confirmation after a still capture (no toast, no thumbnail in the UI tree),
+# so this only lets the capture finish. The flows check the image really exists in the Gallery afterwards.
+appId: com.targetvision.longshot
+---
+- waitForAnimationToEnd:
+    timeout: 2000

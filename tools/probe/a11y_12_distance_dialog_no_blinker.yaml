@@ -1,0 +1,13 @@
+# Probe for LONG-1777 build 2: like a11y_8_distance_dialog.yaml but without the Blinker reset (build 2 keeps
+# "Frame Correction" in the tree while the Blinker sheet is open, which the Blinker helpers don't expect yet).
+# Closes the Blinker sheet if open, restarts into Target View and stops on the Measurement Setup dialog.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    when:
+      visible: 'Blinker Shot Settings.*'
+    file: ../../pages/blinker/tapPanel.yaml
+    env:
+      NAME: 'close'
+- runFlow: ../../pages/common/openTargetView.yaml
+- runFlow: ../../pages/measurement/openDistanceDialog.yaml

@@ -1,0 +1,150 @@
+﻿v2.id,title,description,preconditions,postconditions,tags,priority,severity,type,behavior,automation,status,is_flaky,layer,steps_type,steps_actions,steps_result,steps_data,milestone_id,milestone,suite_id,suite_parent_id,suite,suite_without_cases,parameters,is_muted
+,,,,,,,,,,,,,,,,,,,,1,,Target Studio Redesign (LONG-1744),1,,
+,,,,,,,,,,,,,,,,,,,,2,1,Entry & Resume,1,,
+,,,,,,,,,,,,,,,,,,,,3,1,Choose & Combine,1,,
+,,,,,,,,,,,,,,,,,,,,4,1,Preview & Select,1,,
+,,,,,,,,,,,,,,,,,,,,5,1,Review & Continue,1,,
+,,,,,,,,,,,,,,,,,,,,6,1,Workspace,1,,
+,A session is saved only on reaching Streaming,"A selection left on the picker is not saved. Only reaching Streaming with a selection saves the session, and with no saved session Target Studio opens with nothing selected.","Target Studio is open on the picker (Longshot tab, All filter) with nothing selected.
+The Longshot gallery has at least 3 photos.
+No saved Target Studio session exists.",A saved session with 2 items exists.,"target-studio,long-1744,resume",high,critical,functional,positive,automated,actual,no,e2e,classic,"1. ""Select 2 Longshot items.""
+2. ""Close the app without tapping Continue, open it again and tap START on the Target Studio card.""
+3. ""Select 2 Longshot items and tap Continue.""
+4. ""Close the app, open it again and tap START on the Target Studio card.""
+5. ""Tap Resume.""
+","1. ""The selection bar shows ""2 of 8"".""
+2. ""No resume sheet is shown. Target Studio opens with nothing selected (""0 of 8"").""
+3. ""Streaming opens with the 2 items.""
+4. ""The ""Resume today's session?"" sheet shows first, with 2 items and 0 shot markers.""
+5. ""Streaming opens with both items.""
+","1. """"
+2. """"
+3. """"
+4. """"
+5. """"
+",,,2,1,Entry & Resume,,,no
+,Source tab badges count selected items and hide at zero,The Longshot and Phone tabs each show a count badge of their selected items. The badge hides at zero.,"Target Studio is open on the picker (Longshot tab, All filter) with nothing selected.
+The Longshot gallery has at least 3 photos.
+The phone gallery has at least 1 photo.",,"target-studio,long-1744,choosing",medium,normal,functional,positive,automated,actual,no,e2e,classic,"1. ""Look at the Longshot and Phone tabs.""
+2. ""Select 2 Longshot items.""
+3. ""Open the Phone tab and add 1 photo from Phone gallery.""
+4. ""Tap × on the phone photo.""
+5. ""Open the Longshot tab and deselect both items.""
+","1. ""Neither tab shows a badge.""
+2. ""The Longshot tab shows 2. The Phone tab shows no badge.""
+3. ""The Phone tab shows 1 and the Longshot tab still shows 2. The selection bar shows ""3 of 8"".""
+4. ""The Phone tab badge disappears. The selection bar shows ""2 of 8"".""
+5. ""No tab shows a badge. The app bar shows the back arrow and ""Target Studio"".""
+","1. """"
+2. """"
+3. """"
+4. """"
+5. """"
+",,,3,1,Choose & Combine,,,no
+,× clears a single selected item without a prompt,"With one item selected, × in the app bar empties the selection at once and stays on the picker.","Target Studio is open on the picker (Longshot tab, All filter) with nothing selected.
+The Longshot gallery has at least 3 photos.",Nothing is selected.,"target-studio,long-1744,selection",medium,normal,functional,positive,automated,actual,no,e2e,classic,"1. ""Select 1 Longshot item.""
+2. ""Tap ×.""
+3. ""Look at the app bar and the grid.""
+","1. ""The app bar shows × and ""1 selected"".""
+2. ""No ""Discard selection?"" dialog is shown. The selection is empty (""0 of 8"") and the picker stays open.""
+3. ""The app bar shows the back arrow and ""Target Studio"". The Longshot media is still listed.""
+","1. """"
+2. """"
+3. """"
+",,,3,1,Choose & Combine,,,no
+,Back or × with several items asks to discard the selection,"With two or more items selected, Android Back and × show ""Discard selection?"" first.","Target Studio is open on the picker (Longshot tab, All filter) with nothing selected.
+The Longshot gallery has at least 3 photos.",Nothing is selected.,"target-studio,long-1744,selection",high,normal,functional,positive,automated,actual,no,e2e,classic,"1. ""Select 2 Longshot items.""
+2. ""Press Android Back.""
+3. ""Tap Keep editing.""
+4. ""Tap × in the app bar.""
+5. ""Tap Keep editing, press Android Back, then tap Discard.""
+","1. ""The app bar shows ""2 selected"".""
+2. """"Discard selection?"" opens: ""You have 2 items selected. Discarding removes them all."", with Keep editing and Discard.""
+3. ""The dialog closes and both items stay selected.""
+4. ""The same ""Discard selection?"" dialog opens.""
+5. ""The selection is empty (""0 of 8"") and the picker stays open.""
+","1. """"
+2. """"
+3. """"
+4. """"
+5. """"
+",,,3,1,Choose & Combine,,,no
+,Android Back with one item clears it and stays on the picker,Android Back with one item selected clears it at once. Back with nothing selected leaves Target Studio.,"Target Studio is open on the picker (Longshot tab, All filter) with nothing selected.
+The Longshot gallery has at least 3 photos.",Home is shown.,"target-studio,long-1744,selection",medium,normal,functional,positive,automated,actual,no,e2e,classic,"1. ""Select 1 Longshot item.""
+2. ""Press Android Back.""
+3. ""Press Android Back again.""
+","1. ""The selection bar shows ""1 of 8"".""
+2. ""No dialog is shown. The selection is empty (""0 of 8"") and the picker stays open.""
+3. ""Target Studio closes and Home is shown.""
+","1. """"
+2. """"
+3. """"
+",,,3,1,Choose & Combine,,,no
+,Preview shows Selection full at the limit,"At 8 of 8, the Preview of an unselected item says ""Selection full"" and cannot add it. Continue in Preview opens Streaming.","Target Studio is open on the picker (Longshot tab, All filter) with nothing selected.
+The Longshot gallery has at least 3 photos.
+The phone gallery has at least 6 photos.",A saved session with 8 items exists.,"target-studio,long-1744,preview",high,normal,functional,negative,automated,actual,no,e2e,classic,"1. ""Select 2 Longshot images and add 6 photos from Phone gallery.""
+2. ""On the Longshot tab, tap the tile of an unselected image.""
+3. ""Tap Select.""
+4. ""Tap Continue.""
+","1. ""The selection bar shows ""8 of 8"" and ""Selection full. Remove one to add another.""""
+2. ""The Preview opens with ""8 of 8 selected"", the footer ends in ""Selection full"" and Select is disabled.""
+3. ""Nothing is added. The selection stays at 8 of 8.""
+4. ""Streaming opens with the 8 selected items.""
+","1. """"
+2. """"
+3. """"
+4. """"
+",,,4,1,Preview & Select,,,no
+,Remove a phone item from its Preview,The Preview of a phone item has Remove instead of Select. Removing the last phone item returns to the empty Phone tab.,"Target Studio is open on the Phone tab with nothing selected.
+The phone gallery has at least 2 photos.",Nothing is selected.,"target-studio,long-1744,preview",medium,normal,functional,positive,automated,actual,no,e2e,classic,"1. ""Add 2 photos from Phone gallery.""
+2. ""Tap the first phone tile.""
+3. ""Tap Remove.""
+4. ""Tap Remove.""
+","1. ""The Phone tab lists both photos. The selection bar shows ""2 of 8"".""
+2. ""The Preview opens with ""1 of 2"" and ""Phone"" in the footer, Remove and Continue. Select is not shown.""
+3. ""The Preview shows the other photo: ""1 of 1"" and ""1 of 8 selected"".""
+4. ""The Phone tab opens empty: ""Nothing from your phone yet. Choose from your gallery or use the camera."" The selection bar shows ""0 of 8"".""
+","1. """"
+2. """"
+3. """"
+4. """"
+",,,4,1,Preview & Select,,,no
+,Preview plays the whole video,A Longshot video plays from start to end in Preview.,"Target Studio is open on the picker (Longshot tab, All filter) with nothing selected.
+The Longshot gallery has at least 1 video.",,"target-studio,long-1744,preview,video",medium,normal,functional,positive,automated,actual,no,e2e,classic,"1. ""Open the Videos filter and tap the tile of a video.""
+2. ""Wait for the video to finish.""
+3. ""Look at the Preview.""
+","1. ""The Preview opens and the video starts playing.""
+2. ""The video plays to its end: the seek bar reaches the end and the remaining time reads -00:00.""
+3. ""The file name, ""N of 8 selected"", the date footer, Select and Continue are shown.""
+","1. """"
+2. """"
+3. """"
+",,,4,1,Preview & Select,,,no
+,Continue from Review opens Streaming,Continue in Review opens Streaming with the selection and saves the session.,"Target Studio is open on the picker (Longshot tab, All filter) with nothing selected.
+The Longshot gallery has at least 3 photos.",A saved session with 2 items exists.,"target-studio,long-1744,review",high,critical,functional,positive,automated,actual,no,e2e,classic,"1. ""Select 2 Longshot items.""
+2. ""Tap the second thumbnail in the selection bar.""
+3. ""Tap Continue.""
+4. ""Go back to Home and tap START on the Target Studio card.""
+","1. ""The selection bar shows 2 thumbnails and ""2 of 8"".""
+2. ""Review opens on that item: ""2 of 2 selected · Longshot"".""
+3. ""Streaming opens with both items.""
+4. ""The ""Resume today's session?"" sheet shows 2 items.""
+","1. """"
+2. """"
+3. """"
+4. """"
+",,,5,1,Review & Continue,,,no
+,Blinker Shot is disabled for an image in the workspace,"Blinker Shot works on a video only. With a Longshot photo open in the workspace, the Blinker button is disabled and never starts a blink.","Target Studio is open on the picker (Longshot tab, All filter) with nothing selected.
+The Longshot gallery has at least 3 photos.",,"target-studio,long-1744,workspace,blinker",medium,normal,functional,negative,automated,actual,no,e2e,classic,"1. ""On the Images filter, select the newest Longshot photo and tap Continue.""
+2. ""Look at the Blinker Shot button in the bottom bar.""
+3. ""Tap the Blinker Shot button twice.""
+4. ""Go back, select a Longshot video instead and tap Continue, then tap the Blinker Shot button twice.""
+","1. ""The workspace opens on the photo with the toolbar (Frame Correction) and the bottom bar.""
+2. ""The button is greyed out.""
+3. ""Nothing happens: no blink starts and the toolbar stays visible.""
+4. ""On the video the Blinker works: the second tap starts blinking.""
+","1. """"
+2. """"
+3. """"
+4. """"
+",,,6,1,Workspace,,,no

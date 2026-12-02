@@ -1,0 +1,12 @@
+# Closes the "CAMERAS n/n" panel on the live feed with its X (top right of the panel header,
+# [1006,290] px on SM-A135F 1080x2408, seen 2026-11-16). The toolbar icon at 90%,6% does NOT close it:
+# the open panel covers the toolbar and that point is empty header space.
+# Like openCameraPanel.yaml the panel itself cannot be read (the UI tree is empty while it is open),
+# so the check is the toolbar's "Frame Correction" button coming back.
+appId: com.targetvision.longshot
+---
+- tapOn:
+    point: '93%,12%'
+- extendedWaitUntil:
+    visible: 'Frame Correction'
+    timeout: 10000

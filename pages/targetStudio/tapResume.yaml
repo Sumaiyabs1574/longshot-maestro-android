@@ -1,0 +1,5 @@
+# RESUME -> the previous session reopens in the workspace.
+appId: com.targetvision.longshot
+---
+- tapOn: 'RESUME'
+- runFlow: assertWorkspaceOpen.yaml

@@ -1,0 +1,17 @@
+appId: com.targetvision.longshot
+name: "WIFI-2 HAWK camera shows Open button and details"
+tags: [wifi, real-device, needs-camera]
+---
+- runFlow:
+    file: ../../pages/wifi/connectSavedWifi.yaml
+    env:
+      WIFI_NAME: "HAWK00:81:fc:64:9e:bf"
+
+- runFlow:
+    file: ../../pages/wifi/assertConnectedWifiName.yaml
+    env:
+      WIFI_NAME:  "HAWK00:81:fc:64:9e:bf"
+- runFlow: ../../pages/wifi/assertConnectedStatus.yaml
+- runFlow: ../../pages/wifi/scanUntilOpen.yaml
+- runFlow: ../../pages/wifi/clickOpen.yaml
+- runFlow: ../../pages/wifi/assertCameraDetailsScreen.yaml

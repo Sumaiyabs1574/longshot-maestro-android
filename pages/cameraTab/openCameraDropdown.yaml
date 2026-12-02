@@ -1,0 +1,6 @@
+# On the stream screen the drop down shows the current camera name.
+# Pass the current name with env: CAMERA_NAME
+# TODO(selector): e.g. - tapOn: { id: 'camera_dropdown' }
+appId: com.targetvision.longshot
+---
+- tapOn: '${CAMERA_NAME}'

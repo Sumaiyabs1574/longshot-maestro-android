@@ -1,0 +1,44 @@
+# Gallery lists media newest first. Captures an image, then a video (so the video is newest).
+# Thumbnails have no labels, so the order is checked by opening items: the image viewer shows an
+# "N of M" counter, the video viewer shows no text. Item 1 must be the video, item 2 the image.
+# Different capture DATES cannot be made by the flow; date groups are only checked against
+# media already on the phone (no older date header may sit above "Today").
+appId: com.targetvision.longshot
+name: "LONGSHOT-69 Media sorted by date (newest first)"
+tags: [target-view, gallery, needs-camera, needs-longshot-wifi, visual-check]
+---
+- runFlow: ../../../pages/gallery/openGalleryWithImageAndVideo.yaml
+- takeScreenshot: LONGSHOT-69_top
+# 1. First item -> the video just recorded (no "N of M" counter)
+- tapOn:
+    point: '17%,30%'
+- extendedWaitUntil:
+    notVisible: 'Favorites'
+    timeout: 5000
+- takeScreenshot: LONGSHOT-69_item1
+# The image viewer header is one text, e.g. "11 Nov 2026 · 5:12 PM · 2 of 5" (Maestro matches the whole text)
+- assertNotVisible: '.* [0-9]+ of [0-9]+'
+- back
+- extendedWaitUntil:
+    visible: 'Favorites'
+    timeout: 10000
+# 2. Second item -> the image captured before it ("N of M" counter)
+- tapOn:
+    point: '50%,30%'
+- extendedWaitUntil:
+    visible: '.* [0-9]+ of [0-9]+'
+    timeout: 5000
+- takeScreenshot: LONGSHOT-69_item2
+- back
+- extendedWaitUntil:
+    visible: 'Favorites'
+    timeout: 10000
+# 3. Date groups -> "Today" is the top group: no older date header above it
+- assertVisible: 'Today'
+- assertNotVisible:
+    # the app writes dates as "11 Nov 2026"; the US form is kept in case a header uses it
+    text: 'Yesterday|[0-9]{1,2} [A-Z][a-z]{2} [0-9]{4}|[A-Z][a-z]{2} [0-9]{1,2}, [0-9]{4}'
+    above: 'Today'
+- scroll
+- takeScreenshot: LONGSHOT-69_scrolled
+# Visual check: dates shown decrease from top to bottom.

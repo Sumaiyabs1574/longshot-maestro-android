@@ -1,0 +1,5 @@
+# Done in the Photo Picker -> back to Target Studio (Phone tab).
+appId: com.targetvision.longshot
+---
+- tapOn: 'Done'
+- runFlow: assertChoosingOpen.yaml

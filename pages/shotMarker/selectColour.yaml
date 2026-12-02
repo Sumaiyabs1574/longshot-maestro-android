@@ -1,0 +1,13 @@
+# Taps a colour swatch in the open "Shot Marker Settings". Pass env: COLOUR =
+# Red | Blue | Green | Orange | Pink | Purple. The swatches have no labels, so they are tapped by position.
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: markerPanelPoints.js
+    env:
+      COLOUR: '${COLOUR}'
+      MODE: ''
+- tapOn:
+    point: '${output.panelPoint}'
+- waitForAnimationToEnd:
+    timeout: 2000

@@ -1,0 +1,10 @@
+# Taps a unit chip in the distance calibration dialog.
+# Pass env: FIELD = 'Reference Size' | 'Target Distance' and UNIT = IN | CM (reference) / YD | M (distance)
+# TODO(selector): chip ids, e.g. { id: 'reference_unit_cm' }; "below" may also match chips of a lower field.
+appId: com.targetvision.longshot
+---
+- tapOn:
+    text: '(?i)${UNIT}'
+    below: '(?i).*${FIELD}.*'
+- waitForAnimationToEnd:
+    timeout: 2000

@@ -1,0 +1,11 @@
+# Probe for the LONG-1777 accessibility build: opens Target View with 3 shot markers and stops there,
+# so `maestro hierarchy` can read the screen. Not a test case.
+appId: com.targetvision.longshot
+---
+- launchApp:
+    stopApp: true
+    permissions:
+      all: allow
+- runFlow: ../../pages/cameraTab/openCameraTab.yaml
+- runFlow: ../../pages/common/ensureCameraWifi.yaml
+- runFlow: ../../pages/common/openTargetViewWithShots.yaml

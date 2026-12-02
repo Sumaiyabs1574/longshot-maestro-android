@@ -1,0 +1,13 @@
+# Opens the "CAMERAS n/n" panel with the toolbar camera icon (tapped by position, checked on SM-A135F,
+# 1080x2408; labelled builds call it "Cameras").
+# Builds with the LONG-1777 labels show the panel ("CAMERAS 1/1", "Camera 1, Online" selected, REFRESH, Close)
+# and keep the top bar in the tree; older builds hid the panel and "Frame Correction" went away
+# (../common/assertPanelOpen.yaml handles both).
+appId: com.targetvision.longshot
+---
+- tapOn:
+    point: '90%,6%'
+- runFlow:
+    file: ../common/assertPanelOpen.yaml
+    env:
+      TITLE: '(?s)CAMERAS \d+/\d+.*'

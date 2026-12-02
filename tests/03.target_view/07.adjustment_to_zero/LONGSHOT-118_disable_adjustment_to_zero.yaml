@@ -1,0 +1,29 @@
+# Adjustment to Zero OFF hides the adjustment values (and the convex hull); shot markers stay. Defaults restored at the end.
+appId: com.targetvision.longshot
+name: "LONGSHOT-118 Disable Adjustment to Zero"
+tags: [target-view, adjustment-to-zero, needs-camera, needs-longshot-wifi, visual-check]
+onFlowComplete:
+  - runFlow: ../../../pages/measurement/restoreMeasurementDefaults.yaml
+---
+- runFlow: ../../../pages/common/openTargetViewWithMeasurementAndShots.yaml
+# 1. Open Output Units configuration
+- runFlow: ../../../pages/measurement/openMeasurementMenu.yaml
+# 2. Toggle OFF Adjustment to Zero -> switch OFF
+- runFlow:
+    file: ../../../pages/measurement/toggleOption.yaml
+    env:
+      OPTION: 'Adjustment to Zero'
+- runFlow:
+    file: ../../../pages/measurement/assertOptionOff.yaml
+    env:
+      OPTION: 'Adjustment to Zero'
+# 3. Return to Target View
+- runFlow: ../../../pages/measurement/closeMeasurementMenu.yaml
+# 4. Adjustment values hidden
+- runFlow:
+    file: ../../../pages/measurement/assertCardRowHidden.yaml
+    env:
+      OPTION: 'Adjustment to Zero'
+# 5. Shot markers remain visible
+- takeScreenshot: LONGSHOT-118_adjustment_off
+# Visual check: no adjustment values and no convex hull; the 3 shot markers are still on the feed

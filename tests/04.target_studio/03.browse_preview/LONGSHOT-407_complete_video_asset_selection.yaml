@@ -1,0 +1,46 @@
+# TC-TS-018: A video is selected as one whole asset and reaches the next stage as one item.
+# Test data: ensureLongshot* pages capture the Longshot media this flow needs when it is missing (camera on its Wi-Fi).
+appId: com.targetvision.longshot
+name: "LONGSHOT-407 Verify Complete Video Asset Selection"
+tags: [target-studio, browse-preview, p1, visual-check, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/targetStudio/ensureLongshotVideo.yaml
+- runFlow: ../../../pages/targetStudio/openChoosing.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/selectFilter.yaml
+    env:
+      FILTER: 'Videos'
+# 1. Open a video in Browse Preview
+- runFlow:
+    file: ../../../pages/targetStudio/openLongshotPreview.yaml
+    env:
+      INDEX: 1
+# 2. Play the video
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'video plays in Browse Preview'
+# 3. Select it -> whole asset
+- runFlow: ../../../pages/targetStudio/tapPreviewSelect.yaml
+- runFlow: ../../../pages/targetStudio/assertPreviewItemSelected.yaml
+# 4. Back to Choosing -> one selected item
+- runFlow: ../../../pages/targetStudio/closePreview.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 1
+# 5. Review (CONTINUE) -> the complete video is there
+- runFlow: ../../../pages/targetStudio/tapContinue.yaml
+- runFlow: ../../../pages/targetStudio/leaveToHome.yaml
+- runFlow: ../../../pages/targetStudio/tapTargetStudioStart.yaml
+- runFlow: ../../../pages/targetStudio/assertResumeSheet.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/assertResumeSummary.yaml
+    env:
+      ITEMS: 1
+      MARKERS: 0
+- runFlow:
+    file: ../../../pages/targetStudio/assertResumeHasType.yaml
+    env:
+      TYPE: 'Video'
+- runFlow: ../../../pages/targetStudio/tapStartNew.yaml

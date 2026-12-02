@@ -1,0 +1,9 @@
+# Unit chip env: UNIT of field env: FIELD is NOT highlighted.
+# VISUAL CHECK: same as assertInputUnitSelected.yaml (the chips do not expose their state; the old check
+# for selected=false passed for every chip).
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: ../common/visualCheck.yaml
+    env:
+      LABEL: '${FIELD} ${UNIT} not selected'

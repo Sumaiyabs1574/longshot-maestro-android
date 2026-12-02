@@ -1,0 +1,45 @@
+# Start measurement = ruler icon on the stream toolbar, directly left of the "Frame Correction" icon.
+# It has no label, so we tap its position: the Back button has no label either, and a leftOf
+# 'Frame Correction' tap lands on Back and leaves the stream (seen in landscape on 2026-11-03).
+# Portrait: same point as openMeasurementMenu.yaml. Landscape (env LAYOUT=landscape, SM-A135F):
+# ruler at [1864,37][1938,110] of 2408x1080 -> 79%,7%.
+# While Measurement is Inactive it opens Frame Correction. Until the first video frame has arrived the
+# tap does nothing, so it is retried until Frame Correction (or Measurement Setup) is on screen.
+# On Frame Correction SKIP sits where the ruler was, so a retry only taps while the stream toolbar is shown
+# (SKIP / CONFIRM not on screen); otherwise a late-opening Frame Correction would be skipped.
+# When Measurement is Active the same icon opens the options menu: use openMeasurementMenu.yaml for that.
+appId: com.targetvision.longshot
+---
+- repeat:
+    while:
+      notVisible: 'Straighten, fix perspective, crop|MEASUREMENT SETUP'
+    times: 15
+    commands:
+      - runFlow:
+          when:
+            notVisible: 'SKIP|CONFIRM'
+          commands:
+            - runFlow:
+                when:
+                  true: ${typeof LAYOUT === 'undefined' || LAYOUT != 'landscape'}
+                commands:
+                  - tapOn:
+                      point: '71%,6%'
+            - runFlow:
+                when:
+                  true: ${typeof LAYOUT !== 'undefined' && LAYOUT == 'landscape' && (typeof FEED === 'undefined' || String(FEED).toLowerCase() != 'studio')}
+                commands:
+                  - tapOn:
+                      point: '79%,7%'
+            # Target Studio workspace (env FEED=studio) in landscape: ruler at [1981,37][2054,110] -> 84%,7%
+            # (seen 2026-11-11; 79% hits empty toolbar there and the retries ran for 27 min).
+            - runFlow:
+                when:
+                  true: ${typeof LAYOUT !== 'undefined' && LAYOUT == 'landscape' && typeof FEED !== 'undefined' && String(FEED).toLowerCase() == 'studio'}
+                commands:
+                  - tapOn:
+                      point: '84%,7%'
+      - extendedWaitUntil:
+          visible: 'Straighten, fix perspective, crop|MEASUREMENT SETUP'
+          timeout: 4000
+          optional: true

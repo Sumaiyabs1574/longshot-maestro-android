@@ -1,0 +1,12 @@
+# Tap and hold the Capture button (starts a video / screen recording). Tapped by position: no label.
+# Point per screen layout (env LAYOUT, default portrait): ../common/layoutPoint.js
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: ../common/layoutPoint.js
+    env:
+      NAME: 'capture'
+- longPressOn:
+    point: '${output.layoutPoint}'
+- waitForAnimationToEnd:
+    timeout: 2000

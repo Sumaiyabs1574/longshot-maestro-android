@@ -1,0 +1,24 @@
+# Live feed -> Frame Correction icon: the camera on screen has no correction - Straighten and Vertical
+# perspective at 0 - plus a screenshot for the crop (must be the full frame). Leaves with X (Close).
+appId: com.targetvision.longshot
+---
+- runFlow: ../frameCorrection/openFromIcon.yaml
+- runFlow: ../frameCorrection/assertFrameCorrectionOpen.yaml
+- runFlow:
+    file: ../frameCorrection/selectTool.yaml
+    env:
+      TOOL: 'Straighten'
+- runFlow: ../frameCorrection/assertSliderAtZero.yaml
+- runFlow:
+    file: ../frameCorrection/selectTool.yaml
+    env:
+      TOOL: 'Vertical perspective'
+- runFlow: ../frameCorrection/assertSliderAtZero.yaml
+- runFlow:
+    file: ../common/visualCheck.yaml
+    env:
+      LABEL: 'Frame Correction full frame no crop'
+- runFlow: ../frameCorrection/tapClose.yaml
+- extendedWaitUntil:
+    visible: 'Frame Correction'
+    timeout: 15000

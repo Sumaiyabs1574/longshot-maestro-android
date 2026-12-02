@@ -1,0 +1,6 @@
+# The grid steps (0.25 / 0.50 / 1.00) are shown directly in the Grid Overlay row; there is no separate
+# step list to open. Kept so flows read like the Qase steps.
+appId: com.targetvision.longshot
+---
+- waitForAnimationToEnd:
+    timeout: 500

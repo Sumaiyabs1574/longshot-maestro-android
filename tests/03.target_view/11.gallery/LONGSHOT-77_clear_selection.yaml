@@ -1,0 +1,21 @@
+# Clear Selection deselects all items and hides the action options.
+appId: com.targetvision.longshot
+name: "LONGSHOT-77 Clear Selection button"
+tags: [target-view, gallery, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/gallery/openGalleryWithMedia.yaml
+# Precondition: one or more items selected
+- runFlow:
+    file: ../../../pages/gallery/selectMediaItem.yaml
+    env:
+      POINT: '17%,30%'
+- runFlow:
+    file: ../../../pages/gallery/selectMediaItem.yaml
+    env:
+      POINT: '50%,30%'
+# 1. Clear Selection button visible
+- runFlow: ../../../pages/gallery/assertClearSelectionVisible.yaml
+# 2. Tap Clear Selection -> all items deselected
+- runFlow: ../../../pages/gallery/tapClearSelection.yaml
+# 3. Action options disappear
+- runFlow: ../../../pages/gallery/assertActionBarHidden.yaml

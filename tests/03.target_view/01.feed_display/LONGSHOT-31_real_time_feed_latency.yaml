@@ -1,0 +1,32 @@
+# Feed latency and fast camera switching. Moving an object and judging the lag are MANUAL / by eye.
+# Fast switching needs two cameras on: run with -e SECOND_CAMERA=true. With one camera it is skipped.
+appId: com.targetvision.longshot
+name: "LONGSHOT-31 Real-time feed latency"
+tags: [target-view, feed-display, needs-camera, needs-longshot-wifi, manual-step, visual-check]
+env:
+  SECOND_CAMERA: 'false'
+---
+- runFlow: ../../../pages/common/openTargetView.yaml
+# 1. MANUAL: move an object in front of the camera -> movement visible on screen immediately
+# 2. MANUAL: compare real movement with the screen -> latency under 1 second
+- takeScreenshot: LONGSHOT-31_feed
+# Visual check: the feed is live and sharp.
+# 3. Switch between two cameras rapidly -> feed updates quickly
+- runFlow:
+    when:
+      true: ${SECOND_CAMERA == 'true'}
+    commands:
+      - repeat:
+          times: 3
+          commands:
+            - runFlow:
+                file: ../../../pages/feedDisplay/switchCamera.yaml
+                env:
+                  TO: 'second'
+            - runFlow:
+                file: ../../../pages/feedDisplay/switchCamera.yaml
+                env:
+                  TO: 'first'
+- runFlow: ../../../pages/cameraTab/assertLiveFeed.yaml
+- takeScreenshot: LONGSHOT-31_after_switching
+# Visual check: the feed is live again with no frozen or black picture.

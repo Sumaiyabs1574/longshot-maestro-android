@@ -1,0 +1,9 @@
+# Target Studio - Choosing: Longshot / Phone tabs and the "Your selection" bar with CONTINUE.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '(?s)Longshot\n.*Tab 1 of 2'
+    timeout: 15000
+- assertVisible: '(?s)Phone\n.*Tab 2 of 2'
+- assertVisible: 'Your selection'
+- assertVisible: 'CONTINUE'

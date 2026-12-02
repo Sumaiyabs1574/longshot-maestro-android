@@ -1,0 +1,7 @@
+# Leaves Browse Preview with its back arrow (top left, no label) -> Choosing. Never taps the photo: on
+# app 5.4.5 a tap on the photo opens it in the measurement workspace.
+appId: com.targetvision.longshot
+---
+- tapOn:
+    point: '7%,6%'
+- runFlow: assertChoosingOpen.yaml

@@ -1,0 +1,10 @@
+# Fresh start (app data cleared) with all runtime permissions granted,
+# so the screen recording dialog is shown as on first use but no other pop-up gets in the way.
+# Screen recording is not a runtime permission, so Maestro cannot grant it.
+appId: com.targetvision.longshot
+---
+- launchApp:
+    clearState: true
+    stopApp: true
+    permissions:
+      all: allow

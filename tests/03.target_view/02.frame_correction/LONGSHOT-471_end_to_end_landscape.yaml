@@ -1,0 +1,67 @@
+# TC-MS-029: full Frame Correction flow in landscape, from Start measurement to Measurement Setup.
+# Rotates the device; portrait is always restored at the end. LAYOUT=landscape -> right-rail drag points.
+# Qase duplicates: LONGSHOT-504 (same case)
+appId: com.targetvision.longshot
+name: "LONGSHOT-471 End-to-end flow in landscape"
+tags: [target-view, frame-correction, needs-camera, needs-longshot-wifi, smoke, landscape, visual-check]
+env:
+  LAYOUT: 'landscape'
+onFlowComplete:
+  - runFlow: ../../../pages/common/rotateToPortrait.yaml
+---
+- runFlow: ../../../pages/common/openTargetView.yaml
+- runFlow: ../../../pages/common/rotateToLandscape.yaml
+# 1. Start measurement -> Frame Correction opens with the right-hand rail
+- runFlow: ../../../pages/frameCorrection/openFromStartMeasurement.yaml
+- runFlow: ../../../pages/frameCorrection/assertFrameCorrectionOpen.yaml
+- takeScreenshot: LONGSHOT-471_landscape_open
+# Visual check: controls are on the right-hand rail.
+# 2. Straighten the photo -> rotation applied
+- runFlow:
+    file: ../../../pages/frameCorrection/selectTool.yaml
+    env:
+      TOOL: 'Straighten'
+- runFlow:
+    file: ../../../pages/frameCorrection/dragSlider.yaml
+    env:
+      DIRECTION: 'plus'
+- runFlow: ../../../pages/frameCorrection/assertSliderNotZero.yaml
+# 3. Apply Vertical perspective -> perspective applied
+- runFlow:
+    file: ../../../pages/frameCorrection/selectTool.yaml
+    env:
+      TOOL: 'Vertical perspective'
+- runFlow:
+    file: ../../../pages/frameCorrection/dragSlider.yaml
+    env:
+      DIRECTION: 'plus'
+- runFlow: ../../../pages/frameCorrection/assertSliderNotZero.yaml
+# 4. Tap to compare -> original shown, then corrected restored
+# Runs only when a compare control is on screen: app 5.4.5 has none (see tapCompare.yaml), so this
+# step is skipped and the screenshots are missing; LONGSHOT-485/486/487 still fail on it.
+- runFlow:
+    when:
+      visible: '(?i).*compare.*'
+    commands:
+      - runFlow: ../../../pages/frameCorrection/tapCompare.yaml
+      - takeScreenshot: LONGSHOT-471_compare_original
+      # Visual check: the uncorrected photo is shown.
+      - runFlow: ../../../pages/frameCorrection/tapCompare.yaml
+      - takeScreenshot: LONGSHOT-471_compare_corrected
+      # Visual check: the corrected photo is shown again.
+# 5. Drag a crop handle and release -> crop committed
+- runFlow:
+    file: ../../../pages/frameCorrection/selectTool.yaml
+    env:
+      TOOL: 'Crop'
+- runFlow:
+    file: ../../../pages/frameCorrection/dragCropHandle.yaml
+    env:
+      HANDLE: 'bottomRight'
+      MOVE: 'in'
+- takeScreenshot: LONGSHOT-471_cropped
+# 6. Proceed -> Measurement Setup opens in landscape with the corrected frame
+- runFlow: ../../../pages/frameCorrection/tapProceed.yaml
+- runFlow: ../../../pages/measurement/assertWizardInstructions.yaml
+- takeScreenshot: LONGSHOT-471_measurement_setup
+# Visual check: Measurement Setup is in landscape and shows the same corrected, cropped frame as LONGSHOT-471_cropped.

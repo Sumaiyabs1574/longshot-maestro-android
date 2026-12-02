@@ -1,0 +1,10 @@
+# Live camera start point (used by openTargetView.yaml, and by fixtures that must capture on the real stream):
+# app restarted (clears unsaved corrections) -> portrait -> Camera tab -> OPEN first camera -> stream.
+appId: com.targetvision.longshot
+---
+- launchApp:
+    stopApp: true
+- runFlow: rotateToPortrait.yaml
+- runFlow: ../cameraTab/openCameraTab.yaml
+- runFlow: ../cameraTab/openFirstCamera.yaml
+- runFlow: ../cameraTab/assertLiveFeed.yaml

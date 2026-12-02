@@ -1,0 +1,30 @@
+# Distance calibration dialog: only one Target Distance unit can be selected at a time.
+# Wizard is driven up to the dialog by pages/measurement/openDistanceDialog.yaml (precondition).
+appId: com.targetvision.longshot
+name: "LONGSHOT-93 Target Distance single unit selection enforced"
+tags: [target-view, measurement-setup, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/common/openTargetView.yaml
+- runFlow: ../../../pages/measurement/openDistanceDialog.yaml
+# 1. Select Yards
+- runFlow:
+    file: ../../../pages/measurement/selectInputUnit.yaml
+    env:
+      FIELD: 'Target Distance'
+      UNIT: 'YD'
+# 2. Select Meters -> M selected, YD deselected automatically
+- runFlow:
+    file: ../../../pages/measurement/selectInputUnit.yaml
+    env:
+      FIELD: 'Target Distance'
+      UNIT: 'M'
+- runFlow:
+    file: ../../../pages/measurement/assertInputUnitSelected.yaml
+    env:
+      FIELD: 'Target Distance'
+      UNIT: 'M'
+- runFlow:
+    file: ../../../pages/measurement/assertInputUnitNotSelected.yaml
+    env:
+      FIELD: 'Target Distance'
+      UNIT: 'YD'

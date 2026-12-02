@@ -1,0 +1,39 @@
+# TC-TS-025: Camera permission denied from Target Studio: denied state with Settings / Cancel, Cancel returns, selection kept.
+# Needs the permission dialog: run_folder.bat resets the camera don't-ask-again flag first (reset_camera_permission.bat).
+# Test data: ensureLongshot* pages capture the Longshot media this flow needs when it is missing (camera on its Wi-Fi).
+# Qase duplicates: LONGSHOT-267, LONGSHOT-301, LONGSHOT-369, LONGSHOT-414 (same case)
+appId: com.targetvision.longshot
+name: "LONGSHOT-233 Handle Camera Permission Denial"
+tags: [target-studio, phone-camera, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/targetStudio/ensureLongshotPhotos.yaml
+- runFlow: ../../../pages/targetStudio/launchWithoutCameraPermission.yaml
+- runFlow: ../../../pages/targetStudio/tapTargetStudioStart.yaml
+- runFlow: ../../../pages/targetStudio/discardResumeSheetIfShown.yaml
+# 1. Choosing with an existing selection
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 1
+- runFlow:
+    file: ../../../pages/targetStudio/selectSource.yaml
+    env:
+      SOURCE: 'Phone'
+# 2. Tap Camera -> permission request
+- runFlow: ../../../pages/targetStudio/tapCameraButton.yaml
+- runFlow: ../../../pages/capture/assertCameraPermissionPrompt.yaml
+# 3. Deny
+- runFlow: ../../../pages/capture/denyCameraPermission.yaml
+# 4-5. Denied state with Settings and Cancel
+- runFlow: ../../../pages/targetStudio/assertCameraPermissionDenied.yaml
+# 6. Cancel -> Choosing
+- runFlow: ../../../pages/targetStudio/tapPermissionCancel.yaml
+# 7. Selection kept
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 1

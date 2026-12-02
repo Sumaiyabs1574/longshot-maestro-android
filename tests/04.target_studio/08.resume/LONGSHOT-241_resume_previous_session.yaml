@@ -1,0 +1,66 @@
+# TC-TS-033: RESUME restores the selection, its order and the shot markers (session summary counts them).
+# Test data: ensureLongshot* pages capture the Longshot media this flow needs when it is missing (camera on its Wi-Fi).
+# Qase duplicates: LONGSHOT-275, LONGSHOT-309, LONGSHOT-377, LONGSHOT-422 (same case)
+appId: com.targetvision.longshot
+name: "LONGSHOT-241 Resume Previous Target Studio Session"
+tags: [target-studio, resume, p0, visual-check, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/targetStudio/ensureLongshotPhotos.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/openLongshotPreview.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/rememberPreviewName.yaml
+    env:
+      KEY: 'A'
+- runFlow: ../../../pages/targetStudio/closePreview.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/openLongshotPreview.yaml
+    env:
+      INDEX: 2
+- runFlow:
+    file: ../../../pages/targetStudio/rememberPreviewName.yaml
+    env:
+      KEY: 'B'
+- runFlow: ../../../pages/targetStudio/closePreview.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 2
+- runFlow: ../../../pages/targetStudio/tapContinue.yaml
+- runFlow: ../../../pages/targetStudio/placeWorkspaceMarker.yaml
+- runFlow: ../../../pages/targetStudio/leaveToHome.yaml
+# 1. Open Target Studio -> Resume sheet
+- runFlow: ../../../pages/targetStudio/tapTargetStudioStart.yaml
+- runFlow: ../../../pages/targetStudio/assertResumeSheet.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/assertResumeSummary.yaml
+    env:
+      ITEMS: 2
+      MARKERS: 1
+# 3-4. Previous media and order
+- runFlow:
+    file: ../../../pages/targetStudio/assertResumeOrder.yaml
+    env:
+      FIRST: 'A'
+      SECOND: 'B'
+# 2. Resume -> previous session opens
+- runFlow: ../../../pages/targetStudio/tapResume.yaml
+# 5-6. Current item and shot markers restored
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'first item with its shot marker'
+- runFlow: ../../../pages/targetStudio/leaveToHome.yaml
+- runFlow: ../../../pages/targetStudio/tapTargetStudioStart.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/assertResumeSummary.yaml
+    env:
+      ITEMS: 2
+      MARKERS: 1
+- runFlow: ../../../pages/targetStudio/tapStartNew.yaml

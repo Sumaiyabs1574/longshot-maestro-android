@@ -1,0 +1,29 @@
+# TC-MS-015: dragging an edge handle moves only that edge; the dimmed area follows.
+# Qase duplicates: LONGSHOT-490 (same case)
+appId: com.targetvision.longshot
+name: "LONGSHOT-457 Drag edge handle to resize crop"
+tags: [target-view, frame-correction, needs-camera, needs-longshot-wifi, visual-check]
+---
+- runFlow: ../../../pages/common/openFrameCorrection.yaml
+- runFlow:
+    file: ../../../pages/frameCorrection/selectTool.yaml
+    env:
+      TOOL: 'Crop'
+# 1. Drag an edge handle inward -> only that edge moves
+- runFlow:
+    file: ../../../pages/frameCorrection/dragCropHandle.yaml
+    env:
+      HANDLE: 'left'
+      MOVE: 'in'
+- takeScreenshot: LONGSHOT-457_left_edge_in
+# Visual check: only the left edge moved inward.
+# 2. Drag the opposite edge handle -> only that edge moves
+- runFlow:
+    file: ../../../pages/frameCorrection/dragCropHandle.yaml
+    env:
+      HANDLE: 'right'
+      MOVE: 'in'
+- takeScreenshot: LONGSHOT-457_right_edge_in
+# Visual check: only the right edge moved; the left edge stayed where it was.
+# 3. Observe dimmed area -> updates correctly
+# Visual check (both screenshots): the dimmed area matches the area outside the crop frame.

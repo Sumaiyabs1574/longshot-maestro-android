@@ -1,0 +1,6 @@
+# onFlowComplete helper for the card tests that switch measurements off.
+# Options are saved by the app (they survive quit and restart), so this flips back what the flow switched
+# off and resets the units: same as measurement/restoreMeasurementDefaults.yaml.
+appId: com.targetvision.longshot
+---
+- runFlow: ../measurement/restoreMeasurementDefaults.yaml

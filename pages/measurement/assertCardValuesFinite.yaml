@@ -1,0 +1,8 @@
+# Every value in the Group Shot Marker Card is a plain number (or a dash "-" / "–"): no NaN,
+# Infinity or empty value. Card text layout: see cardRowRegex.js.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '(?s)[^\n]*\nG\d+[^\n]*\n[^\n]*(?:\n(?:[-+]?[0-9.]+|-|–)\n[A-Z]+|\n--)+'
+    timeout: 10000
+- assertNotVisible: '(?is).*(NaN|Infinity|∞).*'

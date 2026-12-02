@@ -1,0 +1,41 @@
+# Target Studio workspace: Blinker Shot works on a video only. With a Longshot PHOTO open, the Blinker button is
+# disabled (greyed out): tapping it takes no snapshot and never starts a blink. On a video or the live camera the
+# second tap starts blinking (the Blinker copies in 12.target_view run on a video for that, env STUDIO_MEDIA='video').
+# Blinking hides the toolbar's "Frame Correction" label (pages/blinker/assertBlinking.yaml), so a blink that started
+# would show as "Frame Correction" missing right after the tap. It is checked at once, because a short blink ends and
+# the label comes back.
+# Test data: ensureLongshotPhotos captures Longshot photos when there are fewer than 3 (camera on its Wi-Fi).
+appId: com.targetvision.longshot
+name: "STUDIO-10 Blinker Is Disabled For An Image In The Workspace"
+tags: [target-studio, workspace, blinker, long-1744, visual-check, needs-camera, needs-longshot-wifi]
+---
+# 1. Open a Longshot photo in the workspace
+- runFlow: ../../../pages/targetStudio/openStudioWorkspace.yaml
+- extendedWaitUntil:
+    visible: 'Frame Correction'
+    timeout: 30000
+# 2. The Blinker button looks disabled
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'Blinker button greyed out on a photo'
+# 3. Tap it twice (on a video the 2nd tap starts blinking) -> no blink
+- runFlow: ../../../pages/blinker/tapBlinkerIcon.yaml
+- runFlow: ../../../pages/blinker/tapBlinkerIcon.yaml
+- runFlow:
+    when:
+      notVisible: 'Frame Correction'
+    commands:
+      - assertTrue:
+          condition: ${false}
+          label: 'Blinker started on a photo: it should be disabled for images'
+- runFlow: ../../../pages/blinker/assertNotBlinking.yaml
+# 4. The Blinker Shot Settings timeline has no snapshot either: a third tap still does not blink
+- runFlow: ../../../pages/blinker/tapBlinkerIcon.yaml
+- runFlow:
+    when:
+      notVisible: 'Frame Correction'
+    commands:
+      - assertTrue:
+          condition: ${false}
+          label: 'Blinker started on a photo: it should be disabled for images'

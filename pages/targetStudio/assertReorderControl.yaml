@@ -1,0 +1,7 @@
+# A control to reorder the selection (Qase TC-TS-035). NOT PRESENT on app 5.4.5 (checked 2026-11-11): neither the
+# selection bar, the Phone tab nor the workspace media list offers drag handles or move actions. Fails until it exists.
+# Used only by the retired retired/04.target_studio/09.reordering/LONGSHOT-243 (not in the LONG-1744 design).
+# TODO(selector): the reorder control's label once it ships.
+appId: com.targetvision.longshot
+---
+- assertVisible: '(?i).*(reorder|drag to|move (up|down|left|right)).*'

@@ -1,0 +1,57 @@
+# LONGSHOT-711 (LONG-1764): 10 minutes with both phone views open, a shot marker every 2 minutes; then the stream, the pictures and the menu
+# must still respond. Shots are undone at the end (LAYOUT=split on the shot and undo taps: Target View pane).
+# Needs a phone that can run the front and rear cameras at once (tag dual-camera-phone); on other phones it fails at
+# "Add Range View" (LONGSHOT-709 covers those phones).
+# Tap points: pages/multiLens/mlPoint.js - worked out from the Figma, NOT measured on the phone yet (tag
+# needs-measure). Readable checks: the Action Menu items are text, so the menu proves split view and which phone
+# view is open; panes and the preview have no labels, so they are checked with pixel compares (pixelcheck.bat
+# must run) and screenshots.
+appId: com.targetvision.longshot
+name: 'LONGSHOT-711 Both phone views stay stable over a 10-minute session'
+tags: [multi-lens-view, long-1764, dual-camera-phone, stability, long-run, visual-check, needs-camera, needs-longshot-wifi, needs-measure]
+onFlowComplete:
+  - runFlow:
+      when:
+        true: ${output.splitOpen}
+      file: ../../../pages/multiLens/closeSplitView.yaml
+---
+- runFlow: ../../../pages/multiLens/startTargetViewShooter.yaml
+- runFlow:
+    file: ../../../pages/multiLens/openSplitView.yaml
+    env:
+      PHONE_VIEW: 'both'
+# 1. 5 rounds: 2 minutes, then a shot marker
+- repeat:
+    times: 5
+    commands:
+      - repeat:
+          times: 12
+          commands:
+            - runFlow: ../../../pages/feedDisplay/watchFeed.yaml
+      - runFlow:
+          file: ../../../pages/targetView/placeShotMarker.yaml
+          env:
+            POINT: '50%,50%'
+            LAYOUT: 'split'
+# 2. Still responsive: stream, pictures, menu, both views open
+- runFlow: ../../../pages/cameraTab/assertLiveFeed.yaml
+- runFlow:
+    file: ../../../pages/common/pixelCheck.yaml
+    env:
+      PX: 'feed'
+      LABEL: 'pictures still shown after 10 minutes'
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'both phone views live after 10 minutes'
+- runFlow: ../../../pages/multiLens/openActionMenu.yaml
+- assertNotVisible: 'Add Range View'
+- runFlow: ../../../pages/multiLens/closeActionMenu.yaml
+- repeat:
+    times: 5
+    commands:
+      - runFlow:
+          file: ../../../pages/targetView/tapUndo.yaml
+          env:
+            LAYOUT: 'split'
+- runFlow: ../../../pages/multiLens/closeSplitView.yaml

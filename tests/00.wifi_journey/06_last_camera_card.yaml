@@ -1,0 +1,23 @@
+# The card follows the camera the phone last connected to: joins HAWK first, then leaves it.
+appId: com.targetvision.longshot
+name: "WIFI-6 Last connected camera card on non-Longshot Wi-Fi"
+tags: [wifi, real-device, needs-camera]
+---
+- runFlow:
+    file: ../../pages/wifi/connectSavedWifi.yaml
+    env:
+      WIFI_NAME: "HAWK00:81:fc:64:9e:bf"
+- runFlow:
+    file: ../../pages/wifi/assertConnectedWifiName.yaml
+    env:
+      WIFI_NAME: "HAWK00:81:fc:64:9e:bf"
+
+- runFlow:
+    file: ../../pages/wifi/connectSavedWifi.yaml
+    env:
+      WIFI_NAME: "BS23 - Guest"
+- runFlow: ../../pages/cameraTab/assertNotConnectedToLongshot.yaml
+- runFlow:
+    file: ../../pages/cameraTab/assertLastCameraCard.yaml
+    env:
+      CAMERA_NAME: "Hawk"

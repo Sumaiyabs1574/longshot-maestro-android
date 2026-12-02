@@ -1,0 +1,20 @@
+# Denying the camera permission keeps the front camera (Shooter View) overlay closed.
+appId: com.targetvision.longshot
+name: "LONGSHOT-65 Deny front camera permission"
+tags: [target-view, live-capture, no-split, needs-camera, needs-longshot-wifi]
+---
+# Join the camera Wi-Fi first: joining restarts the app, which gives the permission back
+- launchApp
+- runFlow: ../../../pages/common/ensureCameraWifi.yaml
+- runFlow: ../../../pages/capture/launchWithCameraPermissionUnset.yaml
+- runFlow: ../../../pages/cameraTab/openCameraTab.yaml
+- runFlow: ../../../pages/cameraTab/openFirstCamera.yaml
+- runFlow: ../../../pages/cameraTab/assertLiveFeed.yaml
+# 1. Tap Front Camera icon -> camera permission prompt
+- runFlow: ../../../pages/shooterView/tapShooterViewIcon.yaml
+- runFlow: ../../../pages/capture/assertCameraPermissionPrompt.yaml
+# 2. Select Deny -> denied
+- runFlow: ../../../pages/capture/denyCameraPermission.yaml
+# 3. Front camera does not activate
+- runFlow: ../../../pages/shooterView/assertShooterViewNotActive.yaml
+- runFlow: ../../../pages/cameraTab/assertLiveFeed.yaml

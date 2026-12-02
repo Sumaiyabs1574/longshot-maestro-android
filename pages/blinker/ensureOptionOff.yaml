@@ -1,0 +1,21 @@
+# Turns a Blinker Shot Settings option OFF (the sheet must be open). Env OPTION:
+#   'Infinite Blink'  -> taps the timer icon (timed Duration). Safe to repeat.
+#   'Capture on Mark' -> the switch, only if this flow turned it on (output.captureOnMark; setCaptureOnMark.yaml).
+appId: com.targetvision.longshot
+---
+- runFlow:
+    when:
+      true: ${OPTION == 'Infinite Blink'}
+    file: tapPanel.yaml
+    env:
+      NAME: 'timer'
+- runFlow:
+    when:
+      true: ${OPTION == 'Capture on Mark'}
+    file: setCaptureOnMark.yaml
+    env:
+      STATE: 'off'
+- runFlow:
+    file: ../common/visualCheck.yaml
+    env:
+      LABEL: '${OPTION} OFF'

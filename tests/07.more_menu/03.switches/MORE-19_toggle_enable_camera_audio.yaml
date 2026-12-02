@@ -1,0 +1,72 @@
+# The "Enable Camera Audio" switch: turning it ON asks "Enable Camera Audio?" (latency note, microphone line with
+# a Longshot Support link, Cancel / Confirm). Cancel keeps it OFF, Confirm turns it ON; turning it OFF asks
+# nothing. The other two switches do not change.
+appId: com.targetvision.longshot
+name: "MORE-19 Toggle Enable Camera Audio"
+tags: [more-menu, switches, pixel-check]
+onFlowComplete:
+  - runFlow: ../../../pages/more/resetSwitches.yaml
+---
+- runFlow: ../../../pages/more/resetLanguage.yaml
+- runFlow: ../../../pages/more/resetSwitches.yaml
+# ON -> confirmation dialog -> Cancel: stays OFF
+- runFlow:
+    file: ../../../pages/more/toggleSwitch.yaml
+    env:
+      SWITCH: audio
+- runFlow:
+    file: ../../../pages/more/assertCameraAudioDialog.yaml
+    env:
+      LANG: en
+- takeScreenshot: MORE-19_camera_audio_dialog
+- runFlow:
+    file: ../../../pages/more/answerCameraAudioDialog.yaml
+    env:
+      ANSWER: cancel
+      LANG: en
+- runFlow:
+    file: ../../../pages/more/assertSwitch.yaml
+    env:
+      SWITCH: audio
+      STATE: 'off'
+# ON -> Confirm: ON, the other switches untouched
+- runFlow:
+    file: ../../../pages/more/toggleSwitch.yaml
+    env:
+      SWITCH: audio
+- runFlow:
+    file: ../../../pages/more/assertCameraAudioDialog.yaml
+    env:
+      LANG: en
+- runFlow:
+    file: ../../../pages/more/answerCameraAudioDialog.yaml
+    env:
+      ANSWER: confirm
+      LANG: en
+- runFlow:
+    file: ../../../pages/more/assertSwitch.yaml
+    env:
+      SWITCH: audio
+      STATE: 'on'
+- runFlow:
+    file: ../../../pages/more/assertSwitch.yaml
+    env:
+      SWITCH: export
+      STATE: 'off'
+- runFlow:
+    file: ../../../pages/more/assertSwitch.yaml
+    env:
+      SWITCH: stats
+      STATE: 'off'
+- takeScreenshot: MORE-19_audio_on
+# OFF again, without a dialog
+- runFlow:
+    file: ../../../pages/more/toggleSwitch.yaml
+    env:
+      SWITCH: audio
+- assertNotVisible: '(?s)(.*\s)?Enable Camera Audio\?(\s.*)?'
+- runFlow:
+    file: ../../../pages/more/assertSwitch.yaml
+    env:
+      SWITCH: audio
+      STATE: 'off'

@@ -1,0 +1,37 @@
+# Qase case has no steps: derived from the title/description. Measurement enabled and only Group W/H ON
+# (Group Size, Adjustment to Zero OFF) -> card appears with W/H for new shots. Defaults restored at the end.
+appId: com.targetvision.longshot
+name: "LONGSHOT-132 Card shown when Measurement and Group W/H are enabled"
+tags: [target-view, group-wh, needs-camera, needs-longshot-wifi, no-qase-steps]
+onFlowComplete:
+  - runFlow: ../../../pages/measurement/restoreMeasurementDefaults.yaml
+---
+- runFlow: ../../../pages/common/openTargetView.yaml
+# Enable Measurement
+- runFlow: ../../../pages/common/setupMeasurement.yaml
+# Enable Group W/H only
+- runFlow: ../../../pages/measurement/openMeasurementMenu.yaml
+- runFlow:
+    file: ../../../pages/measurement/ensureOptionOff.yaml
+    env:
+      OPTION: 'Group Size'
+- runFlow:
+    file: ../../../pages/measurement/ensureOptionOff.yaml
+    env:
+      OPTION: 'Adjustment to Zero'
+- runFlow:
+    file: ../../../pages/measurement/ensureOptionOn.yaml
+    env:
+      OPTION: 'Group W/H'
+- runFlow:
+    file: ../../../pages/measurement/assertOptionOn.yaml
+    env:
+      OPTION: 'Group W/H'
+- runFlow: ../../../pages/measurement/closeMeasurementMenu.yaml
+# Shoot a group -> card visible with W/H, and it stays visible
+- runFlow: ../../../pages/common/placeShotMarkers.yaml
+- runFlow: ../../../pages/targetView/assertShotMarkerCard.yaml
+- runFlow:
+    file: ../../../pages/measurement/assertCardRow.yaml
+    env:
+      OPTION: 'Group W/H'

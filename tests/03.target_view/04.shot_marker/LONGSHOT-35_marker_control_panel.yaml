@@ -1,0 +1,21 @@
+# Opens the marker panel, checks Size / Colour / Opacity / Close, closes it; markers stay.
+appId: com.targetvision.longshot
+name: "LONGSHOT-35 Access marker control panel"
+tags: [target-view, shot-marker, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/common/openTargetViewWithShots.yaml
+# 1. Tap the Marker icon -> marker control panel opens
+- runFlow: ../../../pages/shotMarker/openMarkerPanel.yaml
+# 2. Options Size, Colour, Opacity, Close are visible
+- runFlow: ../../../pages/shotMarker/assertMarkerPanelOpen.yaml
+# 3. Tap Close -> panel closes, existing markers remain
+- runFlow: ../../../pages/shotMarker/closeMarkerPanel.yaml
+- runFlow: ../../../pages/shotMarker/assertMarkerPanelClosed.yaml
+- runFlow:
+    file: ../../../pages/shotMarker/assertMarkerNumber.yaml
+    env:
+      NUMBER: '1'
+- runFlow:
+    file: ../../../pages/shotMarker/assertMarkerNumber.yaml
+    env:
+      NUMBER: '3'

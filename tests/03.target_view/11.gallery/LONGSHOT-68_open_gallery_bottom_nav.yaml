@@ -1,0 +1,20 @@
+# Gallery icon in the bottom navigation opens the Gallery with its title and media.
+# Captures one image first so the Gallery is not empty.
+appId: com.targetvision.longshot
+name: "LONGSHOT-68 Open Gallery from bottom navigation"
+tags: [target-view, gallery, needs-camera, needs-longshot-wifi, visual-check]
+---
+- runFlow: ../../../pages/common/openTargetView.yaml
+- runFlow: ../../../pages/capture/captureImage.yaml
+- launchApp
+# 1. Bottom navigation -> Gallery icon visible
+- runFlow: ../../../pages/gallery/assertGalleryNavVisible.yaml
+# 2. Tap Gallery icon -> Gallery opens
+- runFlow: ../../../pages/gallery/tapGalleryTab.yaml
+- runFlow: ../../../pages/gallery/assertGalleryOpen.yaml
+# 3. Gallery title displayed
+- runFlow: ../../../pages/gallery/assertGalleryTitle.yaml
+# 4. Media items displayed
+- runFlow: ../../../pages/gallery/assertGalleryNotEmpty.yaml
+- takeScreenshot: LONGSHOT-68_gallery
+# Visual check: thumbnails are shown.

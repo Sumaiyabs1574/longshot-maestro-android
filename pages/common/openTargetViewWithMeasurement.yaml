@@ -1,0 +1,5 @@
+# Live feed with Measurement Active (no shot markers yet).
+appId: com.targetvision.longshot
+---
+- runFlow: openTargetView.yaml
+- runFlow: setupMeasurement.yaml

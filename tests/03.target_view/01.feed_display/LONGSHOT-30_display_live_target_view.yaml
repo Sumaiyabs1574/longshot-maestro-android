@@ -1,0 +1,34 @@
+# Live feed of the selected camera plays, and switches to the other camera.
+# Disconnect / reconnect are MANUAL.
+# With two cameras on, run with -e SECOND_CAMERA=true. With one camera it reselects that camera.
+appId: com.targetvision.longshot
+name: "LONGSHOT-30 Display live Target View"
+tags: [target-view, feed-display, needs-camera, needs-longshot-wifi, manual-step, visual-check]
+env:
+  SECOND_CAMERA: 'false'
+---
+# 1. Navigate to Camera tab -> opens
+# 2. Select a connected camera -> its live feed is displayed
+- runFlow: ../../../pages/common/openTargetView.yaml
+# 3. Observe for 10 seconds -> updates continuously, no freezing
+- takeScreenshot: LONGSHOT-30_feed_t0
+- runFlow: ../../../pages/feedDisplay/watchFeed.yaml
+- takeScreenshot: LONGSHOT-30_feed_t10
+# Visual check: the picture changed between t0 and t10 (feed is live, not frozen).
+# 4. Switch to another camera -> feed updates immediately
+- runFlow:
+    when:
+      true: ${SECOND_CAMERA == 'true'}
+    file: ../../../pages/feedDisplay/switchCamera.yaml
+    env:
+      TO: 'second'
+- runFlow:
+    when:
+      true: ${SECOND_CAMERA != 'true'}
+    file: ../../../pages/feedDisplay/switchCamera.yaml
+    env:
+      TO: 'first'
+- takeScreenshot: LONGSHOT-30_after_switch
+# Visual check: the picture is the selected camera's view.
+# 5. MANUAL: disconnect the camera -> "Target View interrupted" message
+# 6. MANUAL: reconnect the camera -> live feed resumes automatically

@@ -1,0 +1,10 @@
+# Makes sure unit env: UNIT is the selected chip in row env: OPTION.
+# The chip state cannot be read (no accessibility labels), so the chip is simply tapped: unit chips work
+# like radio buttons, so tapping the already-selected one keeps it selected.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: selectUnit.yaml
+    env:
+      OPTION: '${OPTION}'
+      UNIT: '${UNIT}'

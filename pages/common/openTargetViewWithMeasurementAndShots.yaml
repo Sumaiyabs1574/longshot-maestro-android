@@ -1,0 +1,7 @@
+# Live feed, Measurement Active, 3 shot markers -> the Group Shot Marker Card appears.
+# The card exposes nothing to accessibility, so this start point cannot check it; flows that need to
+# check the card call targetView/assertShotMarkerCard.yaml themselves.
+appId: com.targetvision.longshot
+---
+- runFlow: openTargetViewWithMeasurement.yaml
+- runFlow: placeShotMarkers.yaml

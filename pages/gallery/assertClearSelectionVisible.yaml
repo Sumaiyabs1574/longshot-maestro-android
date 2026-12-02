@@ -1,0 +1,5 @@
+# The Clear Selection (X) button sits at the left of the "N selected" header; it has no label,
+# so we check that header is shown.
+appId: com.targetvision.longshot
+---
+- assertVisible: '[0-9]+ selected'

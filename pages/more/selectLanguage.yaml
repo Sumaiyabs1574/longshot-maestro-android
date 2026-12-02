@@ -1,0 +1,21 @@
+# Changes the app language from the More page: Language row -> "Select Language" sheet -> LANG.
+# The sheet closes by itself and the Language row then shows the new language.
+#   env LANG = en | esMX | esES | vi | zh | ko | de | fr | it
+# Must start on the More page.
+appId: com.targetvision.longshot
+---
+- runFlow: openLanguageSheet.yaml
+- runScript:
+    file: strings.js
+    env:
+      LANG: ${LANG}
+- tapOn: ${output.lang.name}
+- runFlow: assertLanguageSheetClosed.yaml
+- runScript:
+    file: strings.js
+    env:
+      LANG: ${LANG}
+- extendedWaitUntil:
+    visible: ${output.more.currentLanguage}
+    timeout: 5000
+    label: 'Language row shows ${LANG}'

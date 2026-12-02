@@ -1,0 +1,8 @@
+# Android Back. On the picker with one item selected it clears the selection; with two or more it opens
+# "Discard selection?"; with nothing selected it leaves Target Studio for Home. In Review it goes back to the
+# picker.
+appId: com.targetvision.longshot
+---
+- back
+- waitForAnimationToEnd:
+    timeout: 1500

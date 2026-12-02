@@ -1,0 +1,8 @@
+# Starts playback of the opened video by tapping the middle of the viewer.
+# TODO(selector): the viewer exposes no play button label; VERIFY playback on the screenshot.
+appId: com.targetvision.longshot
+---
+- tapOn:
+    point: '50%,50%'
+- waitForAnimationToEnd:
+    timeout: 3000

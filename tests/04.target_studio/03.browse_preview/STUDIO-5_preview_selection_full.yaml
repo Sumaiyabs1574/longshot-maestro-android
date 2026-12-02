@@ -1,0 +1,65 @@
+# LONG-1744 Preview & Select: at 8 of 8, the Preview of an unselected item says "Selection full" and its SELECT cannot
+# add it. CONTINUE in Preview opens Streaming with the 8 items.
+# Test data: ensureLongshot* pages capture the Longshot media this flow needs when it is missing (camera on its Wi-Fi).
+appId: com.targetvision.longshot
+name: "STUDIO-5 Preview Shows Selection Full At The Limit"
+tags: [target-studio, browse-preview, long-1744, needs-phone-media, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/targetStudio/ensureLongshotPhotos.yaml
+# Images filter: a video item plays by itself and hides the viewer's header until it ends.
+- runFlow:
+    file: ../../../pages/targetStudio/selectFilter.yaml
+    env:
+      FILTER: 'Images'
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 2
+- runFlow:
+    file: ../../../pages/targetStudio/selectSource.yaml
+    env:
+      SOURCE: 'Phone'
+- runFlow: ../../../pages/targetStudio/openPhoneGallery.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/pickPhonePhotos.yaml
+    env:
+      COUNT: 6
+- runFlow: ../../../pages/targetStudio/confirmPhonePicker.yaml
+- runFlow: ../../../pages/targetStudio/assertSelectionFull.yaml
+# 1. Preview the unselected 3rd Longshot image
+- runFlow:
+    file: ../../../pages/targetStudio/selectSource.yaml
+    env:
+      SOURCE: 'Longshot'
+- runFlow:
+    file: ../../../pages/targetStudio/selectFilter.yaml
+    env:
+      FILTER: 'Images'
+- runScript:
+    file: ../../../pages/targetStudio/longshotPoints.js
+    env:
+      INDEX: 3
+      ACTION: 'tile'
+- tapOn:
+    point: '${output.tsPoint}'
+# 2. "Selection full", SELECT disabled
+- runFlow: ../../../pages/targetStudio/assertPreviewSelectionFull.yaml
+# 3. Tapping SELECT does not add it
+- tapOn: 'SELECT'
+- waitForAnimationToEnd:
+    timeout: 1500
+- runFlow: ../../../pages/targetStudio/assertPreviewSelectionFull.yaml
+# 4. CONTINUE in Preview -> Streaming with the 8 items
+- runFlow: ../../../pages/targetStudio/tapContinue.yaml
+- runFlow: ../../../pages/targetStudio/leaveToHome.yaml
+- runFlow: ../../../pages/targetStudio/tapTargetStudioStart.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/assertResumeSummary.yaml
+    env:
+      ITEMS: 8
+      MARKERS: 0
+- runFlow: ../../../pages/targetStudio/tapStartNew.yaml

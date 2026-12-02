@@ -1,0 +1,57 @@
+# Group Size OFF hides its value and disables its units; ON again keeps the last unit (CM is set first so
+# the kept unit is not just the default). Defaults restored at the end.
+appId: com.targetvision.longshot
+name: "LONGSHOT-105 Disabling Group Size toggle hides measurement"
+tags: [target-view, group-size, needs-camera, needs-longshot-wifi, visual-check]
+onFlowComplete:
+  - runFlow: ../../../pages/measurement/restoreMeasurementDefaults.yaml
+---
+- runFlow: ../../../pages/common/openTargetViewWithMeasurementAndShots.yaml
+- runFlow: ../../../pages/measurement/openMeasurementMenu.yaml
+- runFlow:
+    file: ../../../pages/measurement/selectUnit.yaml
+    env:
+      OPTION: 'Group Size'
+      UNIT: 'CM'
+# 1. Toggle OFF Group Size -> switch OFF
+- runFlow:
+    file: ../../../pages/measurement/toggleOption.yaml
+    env:
+      OPTION: 'Group Size'
+- runFlow:
+    file: ../../../pages/measurement/assertOptionOff.yaml
+    env:
+      OPTION: 'Group Size'
+# 3. Unit options become inactive / disabled
+- runFlow:
+    file: ../../../pages/measurement/assertUnitDisabled.yaml
+    env:
+      OPTION: 'Group Size'
+      UNIT: 'CM'
+- runFlow: ../../../pages/measurement/closeMeasurementMenu.yaml
+# 2. Target View -> Group Size measurement hidden
+- runFlow:
+    file: ../../../pages/measurement/assertCardRowHidden.yaml
+    env:
+      OPTION: 'Group Size'
+# 4. Enable again -> last setting (CM) persists
+- runFlow: ../../../pages/measurement/openMeasurementMenu.yaml
+- runFlow:
+    file: ../../../pages/measurement/toggleOption.yaml
+    env:
+      OPTION: 'Group Size'
+- runFlow:
+    file: ../../../pages/measurement/assertOptionOn.yaml
+    env:
+      OPTION: 'Group Size'
+- runFlow:
+    file: ../../../pages/measurement/assertUnitSelected.yaml
+    env:
+      OPTION: 'Group Size'
+      UNIT: 'CM'
+- runFlow: ../../../pages/measurement/closeMeasurementMenu.yaml
+- runFlow:
+    file: ../../../pages/measurement/assertCardValueUnit.yaml
+    env:
+      OPTION: 'Group Size'
+      UNIT: 'CM'

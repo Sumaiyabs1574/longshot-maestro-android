@@ -1,0 +1,8 @@
+# Refreshes the camera list with the round arrows button next to the gear (Camera tab, multi-camera
+# list). The icon has no label, so we tap its position (checked on SM-A135F, 1080x2408, 2026-11-13).
+appId: com.targetvision.longshot
+---
+- tapOn:
+    point: '91%,21%'
+- waitForAnimationToEnd:
+    timeout: 3000

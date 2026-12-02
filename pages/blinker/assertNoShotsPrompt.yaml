@@ -1,0 +1,11 @@
+# Blinker tapped without enough snapshots: app 5.4.5 shows the banner "Blinker baseline not yet established.
+# Tap blinker button again to see your next shot flashing." (there is no "No Shots Available" text). The banner
+# exposes nothing to accessibility (checked 2026-11-10), so this checks what is readable - no blink started,
+# the toolbar stays - and saves a screenshot of the banner.
+appId: com.targetvision.longshot
+---
+- runFlow: assertNotBlinking.yaml
+- runFlow:
+    file: ../common/visualCheck.yaml
+    env:
+      LABEL: 'baseline not yet established banner'

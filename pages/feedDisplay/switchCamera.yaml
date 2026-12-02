@@ -1,0 +1,21 @@
+# Switches the live feed with the cameras panel. Pass env: TO with the camera's place in the
+# panel, 'first' or 'second'. Its text cannot be read (see openCameraPanel.yaml), so we tap positions.
+# A switch from this panel shows NO "Resume Previous Session?" prompt: each camera just comes back with its own
+# values (confirmed by QA 2026-11-16). The prompt only shows when a camera is opened from the Camera tab
+# (../multiCamera/openCameraByName.yaml, env SESSION). Points checked with two cameras on 2026-11-16.
+appId: com.targetvision.longshot
+---
+- runFlow: openCameraPanel.yaml
+- runFlow:
+    when:
+      true: ${TO == 'first'}
+    commands:
+      - tapOn:
+          point: '26%,24%'
+- runFlow:
+    when:
+      true: ${TO == 'second'}
+    commands:
+      - tapOn:
+          point: '75%,24%'
+- runFlow: ../cameraTab/assertLiveFeed.yaml

@@ -1,0 +1,9 @@
+# Order of the snapshot timeline, by eye: env NEWER / OLDER describe two snapshots and EXPECT where the
+# newer must be ('left' | 'right'). Seen on app 5.4.5 (2026-11-10): OLDEST on the left, NEWEST on the right,
+# times rising left to right. Not readable by Maestro, so this saves a screenshot.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: assertShotTimeline.yaml
+    env:
+      LABEL: '${NEWER} must be ${EXPECT} of ${OLDER}'

@@ -1,0 +1,8 @@
+# The open Gallery tab lists media captured today (date header "Today"). Used by flows that cannot start
+# from an empty Gallery: clearing the app data on the camera Wi-Fi sends the first launch to Google Play
+# (seen 2026-11-06), so they check the new item is under "Today" in the right tab instead.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: 'Today'
+    timeout: 10000

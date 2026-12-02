@@ -1,0 +1,6 @@
+# Taps Camera on the Phone tab WITHOUT accepting a permission dialog (for the permission flows).
+appId: com.targetvision.longshot
+---
+- tapOn: 'Camera'
+- waitForAnimationToEnd:
+    timeout: 2000

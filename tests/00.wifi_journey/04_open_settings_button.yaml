@@ -1,0 +1,13 @@
+appId: com.targetvision.longshot
+name: "WIFI-4 OPEN SETTINGS opens Wi-Fi settings"
+tags: [wifi, real-device]
+---
+- runFlow:
+    file: ../../pages/wifi/connectSavedWifi.yaml
+    env:
+      WIFI_NAME: "BS23 - Guest"
+- runFlow: ../../pages/cameraTab/assertOpenSettingsVisible.yaml
+- runFlow: ../../pages/cameraTab/tapOpenSettings.yaml
+- runFlow: ../../pages/wifi/assertWifiSettingsOpen.yaml
+- runFlow: ../../pages/common/returnToApp.yaml
+- runFlow: ../../pages/cameraTab/assertNotConnectedToLongshot.yaml

@@ -1,0 +1,8 @@
+# Bottom navigation: the Camera tab is the first icon. The icons have no label in the app,
+# so we tap its position (checked on SM-A135F, 1080x2408).
+appId: com.targetvision.longshot
+---
+- tapOn:
+    point: '32%,94%'
+- waitForAnimationToEnd:
+    timeout: 2000

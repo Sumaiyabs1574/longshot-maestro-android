@@ -1,0 +1,20 @@
+# Opens the live feed of one camera by tapping its tile on the Camera tab (multi-camera list:
+# the tiles ARE the buttons, there is no OPEN button as on the single-camera card).
+# Pass the name with env: CAMERA_NAME
+# Optional env SESSION: 'keep' answers a "Resume Previous Session?" dialog with Resume (answerResumePrompt.yaml);
+# anything else / unset dismisses it as before.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '${CAMERA_NAME}'
+    timeout: 30000
+- tapOn: '${CAMERA_NAME}'
+- runFlow:
+    when:
+      true: ${typeof SESSION === 'undefined' || String(SESSION) != 'keep'}
+    file: ../cameraTab/dismissResumeSession.yaml
+- runFlow:
+    when:
+      true: ${typeof SESSION !== 'undefined' && String(SESSION) == 'keep'}
+    file: answerResumePrompt.yaml
+- runFlow: ../cameraTab/assertLiveFeed.yaml

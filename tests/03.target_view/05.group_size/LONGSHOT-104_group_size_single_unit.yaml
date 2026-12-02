@@ -1,0 +1,50 @@
+# Group Size: selecting MOA after Inches leaves only MOA active (as written in Qase).
+# VERIFY: conflicts with LONGSHOT-173/174 (separate distance IN/CM and angular MOA/MIL units, both on by default);
+# if 173 is right this flow fails at "Inches deselected" -> ask QA which case is current. Defaults restored at the end.
+appId: com.targetvision.longshot
+name: "LONGSHOT-104 Group Size single unit selection enforced"
+tags: [target-view, group-size, needs-camera, needs-longshot-wifi, visual-check]
+onFlowComplete:
+  - runFlow: ../../../pages/measurement/restoreMeasurementDefaults.yaml
+---
+- runFlow: ../../../pages/common/openTargetViewWithMeasurementAndShots.yaml
+- runFlow: ../../../pages/measurement/openMeasurementMenu.yaml
+# 1. Select Inches -> IN selected
+- runFlow:
+    file: ../../../pages/measurement/ensureUnitSelected.yaml
+    env:
+      OPTION: 'Group Size'
+      UNIT: 'IN'
+- runFlow:
+    file: ../../../pages/measurement/assertUnitSelected.yaml
+    env:
+      OPTION: 'Group Size'
+      UNIT: 'IN'
+# 2. Select MOA -> MOA selected
+- runFlow:
+    file: ../../../pages/measurement/ensureUnitSelected.yaml
+    env:
+      OPTION: 'Group Size'
+      UNIT: 'MOA'
+- runFlow:
+    file: ../../../pages/measurement/assertUnitSelected.yaml
+    env:
+      OPTION: 'Group Size'
+      UNIT: 'MOA'
+# 3. Inches automatically deselected
+- runFlow:
+    file: ../../../pages/measurement/assertUnitNotSelected.yaml
+    env:
+      OPTION: 'Group Size'
+      UNIT: 'IN'
+# 4. Only MOA remains active
+- runFlow:
+    file: ../../../pages/measurement/assertUnitNotSelected.yaml
+    env:
+      OPTION: 'Group Size'
+      UNIT: 'CM'
+- runFlow:
+    file: ../../../pages/measurement/assertUnitNotSelected.yaml
+    env:
+      OPTION: 'Group Size'
+      UNIT: 'MIL'

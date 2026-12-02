@@ -1,0 +1,31 @@
+# Camera stream screen is open (toolbar with the "Frame Correction" icon).
+# The "Resume Previous Session?" dialog can appear several seconds after OPEN and cover the stream,
+# so it is dismissed here too if it shows up late.
+# The video itself takes 10-20 s to appear and cannot be seen in the UI tree;
+# flows that need a frame (Frame Correction) retry until the app accepts it.
+# If the app shows "Camera Unavailable" (camera not answering yet), Go Back and OPEN again, up to 2 times
+# (reopenUnavailableCamera.yaml). A third "Camera Unavailable" fails at the wait below.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '(?s)Frame Correction|Dismiss|Camera Unavailable.*'
+    timeout: 30000
+- runFlow:
+    when:
+      visible: '(?s)Camera Unavailable.*'
+    file: reopenUnavailableCamera.yaml
+- runFlow:
+    when:
+      visible: '(?s)Camera Unavailable.*'
+    file: reopenUnavailableCamera.yaml
+- extendedWaitUntil:
+    visible: 'Frame Correction|Dismiss'
+    timeout: 30000
+- runFlow:
+    when:
+      visible: 'Dismiss'
+    commands:
+      - tapOn: 'Dismiss'
+- extendedWaitUntil:
+    visible: 'Frame Correction'
+    timeout: 30000

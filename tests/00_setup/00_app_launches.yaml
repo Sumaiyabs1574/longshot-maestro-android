@@ -1,0 +1,5 @@
+appId: com.targetvision.longshot
+name: "SETUP App launches"
+tags: [smoke, setup]
+---
+- launchApp

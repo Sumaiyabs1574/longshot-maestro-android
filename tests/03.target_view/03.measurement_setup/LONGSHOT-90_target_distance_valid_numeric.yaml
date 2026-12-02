@@ -1,0 +1,17 @@
+# Distance calibration dialog: a numeric Target Distance (100) is accepted without a validation error.
+# Wizard is driven up to the dialog by pages/measurement/openDistanceDialog.yaml (precondition).
+appId: com.targetvision.longshot
+name: "LONGSHOT-90 Target Distance accepts valid numeric input"
+tags: [target-view, measurement-setup, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/common/openTargetView.yaml
+- runFlow: ../../../pages/measurement/openDistanceDialog.yaml
+# 1. Enter 100 -> value accepted, no validation error
+- runFlow:
+    file: ../../../pages/measurement/enterTargetDistance.yaml
+    env:
+      VALUE: '100'
+- runFlow:
+    file: ../../../pages/measurement/assertInputAccepted.yaml
+    env:
+      VALUE: '100'

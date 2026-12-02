@@ -1,0 +1,10 @@
+# Tests the automatic scan: OPEN must appear by itself, without tapping SCAN.
+appId: com.targetvision.longshot
+name: "WIFI-15 Camera detected automatically on camera Wi-Fi"
+tags: [wifi, real-device, needs-camera]
+---
+- runFlow:
+    file: ../../pages/wifi/connectSavedWifi.yaml
+    env:
+      WIFI_NAME: "HAWK00:81:fc:64:9e:bf"
+- runFlow: ../../pages/wifi/assertOpenButtonVisible.yaml

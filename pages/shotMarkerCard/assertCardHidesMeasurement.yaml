@@ -1,0 +1,7 @@
+# The card does NOT show env: MEASUREMENT (see assertCardShowsMeasurement.yaml).
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: ../measurement/assertCardRowHidden.yaml
+    env:
+      OPTION: '${MEASUREMENT}'

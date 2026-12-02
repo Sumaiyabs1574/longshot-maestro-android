@@ -1,0 +1,24 @@
+# Turns a Blinker Shot Settings option ON (the sheet must be open). Env OPTION:
+#   'Infinite Blink'  -> taps the Infinite ("oo") icon. Selecting it again changes nothing, so this is safe.
+#   'Capture on Mark' -> the switch. Its state is not readable and the app KEEPS it across restarts
+#                        (default OFF), so the flow's own record output.captureOnMark decides whether to tap
+#                        (see setCaptureOnMark.yaml); flows must put it back OFF (restoreBlinkerDefaults.yaml).
+# The new state is saved as a screenshot.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    when:
+      true: ${OPTION == 'Infinite Blink'}
+    file: tapPanel.yaml
+    env:
+      NAME: 'infinite'
+- runFlow:
+    when:
+      true: ${OPTION == 'Capture on Mark'}
+    file: setCaptureOnMark.yaml
+    env:
+      STATE: 'on'
+- runFlow:
+    file: ../common/visualCheck.yaml
+    env:
+      LABEL: '${OPTION} ON'

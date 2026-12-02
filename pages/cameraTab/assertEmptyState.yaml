@@ -1,0 +1,18 @@
+# "No camera answered" state of the Camera tab on camera Wi-Fi (app 5.4.5). There is no separate empty screen
+# and no "Scan Now" / "Retry" / "Refresh" text: the tab keeps the last camera card but offers SCAN instead of
+# OPEN (seen 2026-11-10: Wi-Fi row "HAWK... Connected", card "Hawk" with SCAN, no OPEN for over 30 s).
+# Waits up to 20 s first so an automatic scan that is still running can finish.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: 'OPEN|SCAN'
+    timeout: 30000
+# Optional wait, used as a pause: if the camera answers, OPEN shows here and the check below fails
+- extendedWaitUntil:
+    visible: 'OPEN'
+    timeout: 20000
+    optional: true
+- assertVisible: 'SCAN'
+# OPEN visible here means a camera DID answer: the "no camera answered" precondition was not met
+- assertNotVisible: 'OPEN'
+- takeScreenshot: camera_tab_no_camera_answered

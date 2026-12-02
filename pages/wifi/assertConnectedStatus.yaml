@@ -1,0 +1,4 @@
+# TODO(selector): status text / green dot id of the connected state.
+appId: com.targetvision.longshot
+---
+- assertVisible: '.*\nConnected'

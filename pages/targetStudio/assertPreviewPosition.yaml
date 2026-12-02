@@ -1,0 +1,6 @@
+# Browse Preview shows item env: POS (e.g. '2 of 3') in its footer.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '.* · ${POS}'
+    timeout: 5000

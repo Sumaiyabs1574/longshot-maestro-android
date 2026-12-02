@@ -1,0 +1,5 @@
+# Cancel on the permission-denied message -> back to Choosing.
+appId: com.targetvision.longshot
+---
+- tapOn: '(?i)cancel|not now|close'
+- runFlow: assertChoosingOpen.yaml

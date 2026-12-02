@@ -1,0 +1,4 @@
+# The active ruler is no longer at neutral 0.
+appId: com.targetvision.longshot
+---
+- assertNotVisible: '(Straighten|Vertical perspective|Horizontal perspective), 0°?'

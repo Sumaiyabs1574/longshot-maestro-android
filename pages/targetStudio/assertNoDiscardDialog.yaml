@@ -1,0 +1,5 @@
+# No "Discard selection?" dialog is open.
+appId: com.targetvision.longshot
+---
+- assertNotVisible: '(?s)Discard selection\?.*'
+- assertNotVisible: 'KEEP EDITING'

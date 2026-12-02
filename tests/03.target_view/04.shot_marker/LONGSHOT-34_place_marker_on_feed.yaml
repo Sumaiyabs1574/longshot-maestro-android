@@ -1,0 +1,35 @@
+# Taps the live feed at 3 spots; each tap adds a new numbered marker (1, 2, 3) where it was tapped.
+appId: com.targetvision.longshot
+name: "LONGSHOT-34 Place marker on Target View"
+tags: [target-view, shot-marker, needs-camera, needs-longshot-wifi, visual-check]
+---
+- runFlow: ../../../pages/common/openTargetView.yaml
+# 1. Tap anywhere on the live feed -> a new marker appears at the tapped spot
+- runFlow:
+    file: ../../../pages/targetView/placeShotMarker.yaml
+    env:
+      POINT: '46%,46%'
+- runFlow:
+    file: ../../../pages/shotMarker/assertMarkerNumber.yaml
+    env:
+      NUMBER: '1'
+# 2. Tap multiple locations -> each tap creates a new marker
+- runFlow:
+    file: ../../../pages/targetView/placeShotMarker.yaml
+    env:
+      POINT: '54%,48%'
+- runFlow:
+    file: ../../../pages/targetView/placeShotMarker.yaml
+    env:
+      POINT: '50%,54%'
+- runFlow:
+    file: ../../../pages/shotMarker/assertMarkerNumber.yaml
+    env:
+      NUMBER: '2'
+- runFlow:
+    file: ../../../pages/shotMarker/assertMarkerNumber.yaml
+    env:
+      NUMBER: '3'
+# 3. Verify marker visibility and position
+- takeScreenshot: LONGSHOT-34_markers_placed
+# Visual check: 3 markers exactly at the tapped spots (46%,46% / 54%,48% / 50%,54%), in the active group colour.

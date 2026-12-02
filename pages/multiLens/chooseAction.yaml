@@ -1,0 +1,11 @@
+# Opens the split view Action Menu and taps env ITEM (its exact text: 'Switch to Range View', 'Swap sides',
+# 'Close', ...). Maestro matches the whole text, so 'Close' never hits an old 'Close selfie'. env: ITEM, ORIENT.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: openActionMenu.yaml
+    env:
+      ORIENT: "${typeof ORIENT !== 'undefined' ? ORIENT : 'portrait'}"
+- tapOn: '${ITEM}'
+- waitForAnimationToEnd:
+    timeout: 2500

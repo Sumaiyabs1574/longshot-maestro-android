@@ -1,0 +1,40 @@
+# Second half of ../common/setupMeasurement.yaml, from an open MEASUREMENT SETUP screen: Reference Point 1 + 2,
+# Point of Aim, CONFIRM, 1 in reference, target distance, SAVE, until Measurement is Active.
+# Optional env TARGET_DISTANCE: the target distance in yd (default '100'). The expanded Shot Marker Card
+# shows it in its header ("G1 100 YD"), see ../multiCamera/assertCardDistance.yaml.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: placeReferencePoint.yaml
+    env:
+      POINT: '40%,40%'
+- runFlow:
+    file: placeReferencePoint.yaml
+    env:
+      POINT: '60%,40%'
+- runFlow:
+    file: placePointOfAim.yaml
+    env:
+      POINT: '50%,50%'
+- runFlow: tapConfirm.yaml
+- runFlow:
+    file: enterReferenceDistance.yaml
+    env:
+      VALUE: '1.00'
+# The "Measurement" dialog sometimes closes right after the first value is typed (seen on device);
+# the points stay placed, so CONFIRM reopens it and the value is typed again.
+- runFlow:
+    when:
+      notVisible: 'Target Distance'
+    commands:
+      - runFlow: tapConfirm.yaml
+      - runFlow:
+          file: enterReferenceDistance.yaml
+          env:
+            VALUE: '1.00'
+- runFlow:
+    file: enterTargetDistance.yaml
+    env:
+      VALUE: "${typeof TARGET_DISTANCE !== 'undefined' && String(TARGET_DISTANCE) != '' ? String(TARGET_DISTANCE) : '100'}"
+- runFlow: tapSubmit.yaml
+- runFlow: assertMeasurementActive.yaml

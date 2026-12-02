@@ -1,0 +1,8 @@
+appId: com.targetvision.longshot
+name: "LONGSHOT-154 Single camera detected"
+tags: [camera, needs-camera, needs-longshot-wifi]
+---
+- launchApp
+- runFlow: ../../pages/cameraTab/openCameraTab.yaml
+- runFlow: ../../pages/common/ensureCameraWifi.yaml
+- runFlow: ../../pages/cameraTab/assertSingleCameraTile.yaml

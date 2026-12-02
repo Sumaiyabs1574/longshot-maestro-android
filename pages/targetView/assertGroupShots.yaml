@@ -1,0 +1,8 @@
+# Shot group env: GROUP (e.g. 'G2') is on the feed with env: SHOTS shot markers (e.g. '1').
+# Read from the group's Shot Marker Card, expanded ("<shots>\nG2 100 YD\n...") or collapsed ("<shots>\nG2").
+# The numbers drawn on the markers themselves are not in the accessibility tree (app 5.4.5).
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '(?s)${SHOTS}\n${GROUP}(?: [^\n]*\n.*)?'
+    timeout: 10000

@@ -1,0 +1,19 @@
+# Precondition for the input/unit cases (LONGSHOT-86..96): Start measurement -> Frame Correction ->
+# Measurement Setup -> REF 1, REF 2, POA -> CONFIRM -> "Measurement" dialog, WITHOUT saving.
+# Same points as pages/common/setupMeasurement.yaml.
+appId: com.targetvision.longshot
+---
+- runFlow: openSetupWizard.yaml
+- runFlow:
+    file: placeReferencePoint.yaml
+    env:
+      POINT: '40%,40%'
+- runFlow:
+    file: placeReferencePoint.yaml
+    env:
+      POINT: '60%,40%'
+- runFlow:
+    file: placePointOfAim.yaml
+    env:
+      POINT: '50%,50%'
+- runFlow: tapConfirm.yaml

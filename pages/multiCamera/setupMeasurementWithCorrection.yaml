@@ -1,0 +1,14 @@
+# Measurement setup with a Frame Correction made inside the wizard: Start measurement -> Frame Correction
+# (setCameraCorrection.yaml) -> CONFIRM -> Measurement Setup -> points and distances -> Measurement Active.
+# The correction is made here, not with the Frame Correction icon first, because Start measurement opens
+# Frame Correction afresh (see ../frameCorrection/openFromIcon.yaml), which could drop an earlier correction.
+# Env KEY, DIRECTION, optional CROP: setCameraCorrection.yaml. Optional env TARGET_DISTANCE (yd, default '100').
+appId: com.targetvision.longshot
+---
+- runFlow: ../measurement/tapMeasurementButton.yaml
+- runFlow: ../frameCorrection/waitForPhoto.yaml
+- runFlow: ../frameCorrection/assertFrameCorrectionOpen.yaml
+- runFlow: setCameraCorrection.yaml
+- runFlow: ../frameCorrection/tapProceed.yaml
+- runFlow: ../measurement/assertWizardInstructions.yaml
+- runFlow: ../measurement/completeSetupWizard.yaml

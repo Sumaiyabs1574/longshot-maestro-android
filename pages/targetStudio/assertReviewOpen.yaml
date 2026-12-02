@@ -1,0 +1,12 @@
+# Review: header "Your selection\n<file name>", footer "i of N selected · <source>" (Longshot, Phone gallery,
+# ...), REMOVE and CONTINUE. Review moves through the selected items only, across both tabs.
+# Waits up to 30 s: a selected video plays by itself and may hide the header and buttons until it ends.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '(?s)Your selection\n.+'
+    timeout: 30000
+- assertVisible: '[0-8] of [1-8] selected.*'
+- assertVisible: 'REMOVE'
+- assertVisible: 'CONTINUE'
+- assertNotVisible: 'SELECT|DESELECT'

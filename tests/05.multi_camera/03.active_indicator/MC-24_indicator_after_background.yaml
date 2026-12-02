@@ -1,0 +1,31 @@
+# FR-4.3: the active camera is still the right one after the app comes back from the background.
+appId: com.targetvision.longshot
+name: "MC-24 Active camera indicator is correct after returning from the background"
+tags: [multi-camera, camera, needs-camera, needs-longshot-wifi, needs-2-cameras, visual-check]
+env:
+  CAMERAS: '2'
+---
+- runScript: ../../../pages/common/cameras.js
+- runFlow: ../../../pages/multiCamera/openMultiCameraTab.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/openCameraByName.yaml
+    env:
+      CAMERA_NAME: '${output.CAMERA_1}'
+# 1. Switch to the second camera
+- runFlow:
+    file: ../../../pages/feedDisplay/switchCamera.yaml
+    env:
+      TO: 'second'
+# 2. Home and back: the feed is there, and the panel still marks the second camera
+- runFlow: ../../../pages/common/sendToBackgroundAndReturn.yaml
+- runFlow: ../../../pages/cameraTab/assertLiveFeed.yaml
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'feed after returning from the background, second camera active'
+- runFlow: ../../../pages/feedDisplay/openCameraPanel.yaml
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'CAMERAS panel after returning from the background, second camera marked'
+- runFlow: ../../../pages/multiCamera/closeCameraPanel.yaml

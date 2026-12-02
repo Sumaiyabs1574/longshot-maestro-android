@@ -1,0 +1,26 @@
+# Back to Home, keeping a non-empty selection as today's session (the next START then shows the Resume sheet).
+# On Choosing with items selected there is no way back that keeps them: the top-left button becomes the X
+# (clear selection) and Android Back asks "Discard selection?" (checked 2026-11-11). The session is kept by
+# going on with CONTINUE to the workspace and leaving from there, so that is what this does.
+# From the workspace or an empty Choosing the unlabelled back arrow (top left) goes Home.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    when:
+      visible: 'KEEP EDITING'
+    commands:
+      - tapOn: 'KEEP EDITING'
+- runFlow:
+    when:
+      visible: '[0-9]+ selected'
+    file: tapContinue.yaml
+- repeat:
+    while:
+      notVisible: 'START'
+    times: 3
+    commands:
+      - tapOn:
+          point: '7%,6%'
+      - waitForAnimationToEnd:
+          timeout: 2000
+- assertVisible: 'START'

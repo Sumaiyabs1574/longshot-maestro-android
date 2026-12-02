@@ -1,0 +1,31 @@
+# RETIRED 2026-11-12: the LONG-1744 design has no reordering, so TC-TS-035 no longer applies. Kept here, outside tests/,
+# so no run picks it up; move it back to tests/04.target_studio/09.reordering/ if reordering ships. App
+# 5.4.6 has no way to reorder the selection (no drag handles in the selection bar, Review or the workspace list), so this
+# fails at step 2. The order kept is the selection order (LONGSHOT-426).
+# Test data: ensureLongshot* pages capture the Longshot media this flow needs when it is missing (camera on its Wi-Fi).
+# Qase duplicates: LONGSHOT-277, LONGSHOT-311, LONGSHOT-379, LONGSHOT-424 (same case)
+appId: com.targetvision.longshot
+name: "LONGSHOT-243 Reorder Selected Media"
+tags: [target-studio, reordering, retired, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/targetStudio/ensureLongshotPhotos.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 2
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 3
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 3
+# 1. Selected media in current order
+# 2. Reorder the items
+- runFlow: ../../../pages/targetStudio/assertReorderControl.yaml
+# 3-5. New order shown and kept after going back

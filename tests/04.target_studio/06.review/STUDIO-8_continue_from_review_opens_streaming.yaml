@@ -1,0 +1,49 @@
+# LONG-1744 Review & Continue: CONTINUE in Review opens Streaming with the selection, and reaching Streaming saves the
+# session (the next START offers to resume it).
+# Test data: ensureLongshot* pages capture the Longshot media this flow needs when it is missing (camera on its Wi-Fi).
+appId: com.targetvision.longshot
+name: "STUDIO-8 Continue From Review Opens Streaming"
+tags: [target-studio, review, long-1744, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/targetStudio/ensureLongshotPhotos.yaml
+# Images filter: a video item plays by itself and hides the viewer's header until it ends.
+- runFlow:
+    file: ../../../pages/targetStudio/selectFilter.yaml
+    env:
+      FILTER: 'Images'
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 2
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 2
+# 1. Review from the second thumbnail
+- runFlow:
+    file: ../../../pages/targetStudio/openReview.yaml
+    env:
+      INDEX: 2
+- runFlow:
+    file: ../../../pages/targetStudio/assertReviewPosition.yaml
+    env:
+      POS: '2 of 2'
+      SOURCE: 'Longshot'
+# 2. CONTINUE -> Streaming
+- runFlow: ../../../pages/targetStudio/tapContinue.yaml
+# 3. The session holds both items
+- runFlow: ../../../pages/targetStudio/leaveToHome.yaml
+- runFlow: ../../../pages/targetStudio/tapTargetStudioStart.yaml
+- runFlow: ../../../pages/targetStudio/assertResumeSheet.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/assertResumeSummary.yaml
+    env:
+      ITEMS: 2
+      MARKERS: 0
+# 4. START NEW -> nothing selected
+- runFlow: ../../../pages/targetStudio/tapStartNew.yaml
+- runFlow: ../../../pages/targetStudio/assertNothingSelected.yaml

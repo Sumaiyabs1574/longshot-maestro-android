@@ -1,0 +1,13 @@
+# While blinking, a long-press on a marker spot must not open anything to change the marker colour.
+# The shot markers are hidden while blinking and nothing about them is readable, so this saves a screenshot
+# (nothing must have opened) and checks the blink is still running or has ended normally (stream toolbar back
+# within the blink duration, i.e. no menu or page is covering the stream).
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: ../common/visualCheck.yaml
+    env:
+      LABEL: 'no colour menu after long-press while blinking'
+- extendedWaitUntil:
+    visible: 'Frame Correction'
+    timeout: 25000

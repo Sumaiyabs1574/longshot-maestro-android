@@ -1,0 +1,15 @@
+# Like openActionMenu.yaml but never fails: taps the divider and waits briefly for "Swap sides".
+# For clean-up steps and for flows that check the menu is NOT there. env: ORIENT.
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: mlPoint.js
+    env:
+      NAME: 'divider'
+      ORIENT: "${typeof ORIENT !== 'undefined' ? ORIENT : 'portrait'}"
+- tapOn:
+    point: '${output.mlPoint}'
+- extendedWaitUntil:
+    visible: 'Swap sides'
+    timeout: 3000
+    optional: true

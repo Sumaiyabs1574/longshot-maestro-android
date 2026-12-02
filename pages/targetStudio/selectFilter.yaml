@@ -1,0 +1,10 @@
+# Longshot tab filter. Pass env: FILTER = 'All' | 'Images' | 'Videos' | 'Favorites'.
+appId: com.targetvision.longshot
+---
+- tapOn: '(?s)${FILTER}\nTab [1-4] of 4'
+- waitForAnimationToEnd:
+    timeout: 1500
+- runFlow:
+    file: assertFilterSelected.yaml
+    env:
+      FILTER: '${FILTER}'

@@ -1,0 +1,9 @@
+appId: com.targetvision.longshot
+name: "LONGSHOT-12 Camera auto-detected on Longshot Wi-Fi"
+tags: [camera, needs-camera, needs-longshot-wifi]
+---
+- launchApp
+- runFlow: ../../pages/cameraTab/openCameraTab.yaml
+- runFlow: ../../pages/common/ensureCameraWifi.yaml
+- runFlow: ../../pages/cameraTab/assertSingleCameraTile.yaml
+- runFlow: ../../pages/cameraTab/assertCameraOnline.yaml

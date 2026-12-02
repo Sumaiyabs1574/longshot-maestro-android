@@ -1,0 +1,36 @@
+# LONGSHOT-699 (LONG-1764): "Add Range View" opens both phone views; afterwards the menu has no Add/Switch item (both open).
+# Needs a phone that can run the front and rear cameras at once (tag dual-camera-phone); on other phones it fails at
+# "Add Range View" (LONGSHOT-709 covers those phones).
+# Tap points: pages/multiLens/mlPoint.js - worked out from the Figma, NOT measured on the phone yet (tag
+# needs-measure). Readable checks: the Action Menu items are text, so the menu proves split view and which phone
+# view is open; panes and the preview have no labels, so they are checked with pixel compares (pixelcheck.bat
+# must run) and screenshots.
+appId: com.targetvision.longshot
+name: 'LONGSHOT-699 Action Menu offers "Add Range View" on a supported phone'
+tags: [multi-lens-view, long-1764, dual-camera-phone, action-menu, visual-check, needs-camera, needs-longshot-wifi, needs-measure]
+onFlowComplete:
+  - runFlow:
+      when:
+        true: ${output.splitOpen}
+      file: ../../../pages/multiLens/closeSplitView.yaml
+---
+- runFlow: ../../../pages/multiLens/startTargetViewShooter.yaml
+- runFlow:
+    file: ../../../pages/multiLens/openSplitView.yaml
+# 1. Menu includes Add Range View
+- runFlow: ../../../pages/multiLens/openActionMenu.yaml
+- assertVisible: 'Add Range View'
+# 2. Tap it -> Range View next to Shooter View
+- tapOn: 'Add Range View'
+- waitForAnimationToEnd:
+    timeout: 2500
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'Target View top, Shooter View and Range View share the bottom half'
+- runFlow: ../../../pages/multiLens/openActionMenu.yaml
+- assertNotVisible: 'Add Range View'
+- assertNotVisible: 'Switch to Range View'
+- tapOn: 'Close'
+- waitForAnimationToEnd:
+    timeout: 2500

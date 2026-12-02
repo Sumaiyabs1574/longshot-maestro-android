@@ -1,0 +1,23 @@
+# TC-MS-024: leaving Measurement Setup keeps all values; Frame Correction shows them when reopened.
+# VERIFY: the case expects Back to return straight to Frame Correction, the app has no such route:
+# X goes to the live feed and system Back goes to the Camera tab. So this uses X and then the toolbar icon.
+# Qase duplicates: LONGSHOT-499 (same case)
+appId: com.targetvision.longshot
+name: "LONGSHOT-466 Back from Measurement Setup preserves corrections"
+tags: [target-view, frame-correction, needs-camera, needs-longshot-wifi, visual-check]
+---
+- runFlow: ../../../pages/common/openFrameCorrection.yaml
+# Pre: on Measurement Setup after corrections
+- runFlow: ../../../pages/frameCorrection/applyAllCorrections.yaml
+- takeScreenshot: LONGSHOT-466_crop_before
+- runFlow: ../../../pages/frameCorrection/tapProceed.yaml
+- runFlow: ../../../pages/measurement/assertWizardInstructions.yaml
+# 1. Tap Back (X) -> live feed, then reopen -> Frame Correction displayed
+- runFlow: ../../../pages/measurement/tapCloseWizard.yaml
+- runFlow: ../../../pages/cameraTab/assertLiveFeed.yaml
+- runFlow: ../../../pages/frameCorrection/openFromIcon.yaml
+- runFlow: ../../../pages/frameCorrection/assertFrameCorrectionOpen.yaml
+# 2. Straighten, Vertical perspective and Crop -> values preserved
+- runFlow: ../../../pages/frameCorrection/assertCorrectionsPreserved.yaml
+- takeScreenshot: LONGSHOT-466_crop_after
+# Visual check: crop frame in LONGSHOT-466_crop_after is the same as in LONGSHOT-466_crop_before.

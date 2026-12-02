@@ -1,0 +1,7 @@
+# Clear Selection = X at the left of the "N selected" header (no label, tapped by position).
+appId: com.targetvision.longshot
+---
+- tapOn:
+    point: '8%,6%'
+- waitForAnimationToEnd:
+    timeout: 2000

@@ -1,0 +1,13 @@
+# Tap and hold the preview: resize mode (scrim + white corner handles). env: ORIENT, AT (preview centre).
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: mlPoint.js
+    env:
+      NAME: 'previewAt'
+      ORIENT: "${typeof ORIENT !== 'undefined' ? ORIENT : 'portrait'}"
+      AT: "${typeof AT !== 'undefined' ? AT : ''}"
+- longPressOn:
+    point: '${output.mlPoint}'
+- waitForAnimationToEnd:
+    timeout: 1500

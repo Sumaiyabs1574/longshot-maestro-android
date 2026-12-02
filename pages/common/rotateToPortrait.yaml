@@ -1,0 +1,6 @@
+# Needs Maestro 1.39+ (setOrientation). Use in onFlowComplete after landscape tests.
+appId: com.targetvision.longshot
+---
+- setOrientation: PORTRAIT
+- waitForAnimationToEnd:
+    timeout: 3000

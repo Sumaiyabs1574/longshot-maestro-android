@@ -1,0 +1,12 @@
+# Others > "Longshot Advisor Portal" opens advisor.longshotcameras.com/app in the browser; back in Longshot the More page is still open.
+appId: com.targetvision.longshot
+name: "MORE-24 Longshot Advisor Portal opens its page"
+tags: [more-menu, links, needs-internet]
+---
+- runFlow: ../../../pages/more/resetLanguage.yaml
+- runFlow:
+    file: ../../../pages/more/openLink.yaml
+    env:
+      LINK: portal
+      LANG: en
+- runFlow: ../../../pages/more/backToMoreFromBrowser.yaml

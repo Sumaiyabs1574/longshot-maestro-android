@@ -1,0 +1,6 @@
+appId: com.targetvision.longshot
+---
+- setAirplaneMode: enabled
+- launchApp:
+    appId: com.targetvision.longshot
+    stopApp: true

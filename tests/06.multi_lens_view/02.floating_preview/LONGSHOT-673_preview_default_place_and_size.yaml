@@ -1,0 +1,33 @@
+# LONGSHOT-673 (LONG-1763): Default place and size: left edge, 16 px above the Streaming Toolbar, 144 x 192, picture cropped to fill,
+# no icons. Size and the 16 px gap are checked on the screenshot; the strict part is that the preview's split
+# action is where the default place puts it (split view opens -> Action Menu). A true "first time" needs a
+# fresh install (see LONGSHOT-670).
+# Tap points: pages/multiLens/mlPoint.js - worked out from the Figma, NOT measured on the phone yet (tag
+# needs-measure). Readable checks: the Action Menu items are text, so the menu proves split view and which phone
+# view is open; panes and the preview have no labels, so they are checked with pixel compares (pixelcheck.bat
+# must run) and screenshots.
+appId: com.targetvision.longshot
+name: 'LONGSHOT-673 Preview first opens at the left edge above the Streaming Toolbar at its default size'
+tags: [multi-lens-view, long-1763, preview, visual-check, needs-camera, needs-longshot-wifi, needs-measure]
+onFlowComplete:
+  - runFlow:
+      when:
+        true: ${output.splitOpen}
+      file: ../../../pages/multiLens/closeSplitView.yaml
+---
+- runFlow: ../../../pages/multiLens/startTargetViewShooter.yaml
+# 1. Camera button -> preview at the left edge, 16 px above the toolbar (not bottom right)
+- runFlow: ../../../pages/multiLens/openPreview.yaml
+# 2.-4. 144 x 192, picture fills the frame (cropped, no bars), no icons
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'preview 144x192 at the left edge 16px above the toolbar, picture fills it, no icons'
+- runFlow:
+    file: ../../../pages/multiLens/tapPreviewAction.yaml
+    env:
+      ACTION: 'split'
+- runFlow: ../../../pages/multiLens/openActionMenu.yaml
+- tapOn: 'Close'
+- waitForAnimationToEnd:
+    timeout: 2500

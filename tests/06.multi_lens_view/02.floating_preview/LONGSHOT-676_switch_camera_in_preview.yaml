@@ -1,0 +1,80 @@
+# LONGSHOT-676 (LONG-1763): Switch camera flips the preview between Shooter View and Range View without leaving Target View. Pixel compare:
+# the preview picture changes at each switch; the stream toolbar stays. After 7 switches from Shooter View the
+# Action Menu must offer "Switch to Shooter View" (Range View open).
+# Tap points: pages/multiLens/mlPoint.js - worked out from the Figma, NOT measured on the phone yet (tag
+# needs-measure). Readable checks: the Action Menu items are text, so the menu proves split view and which phone
+# view is open; panes and the preview have no labels, so they are checked with pixel compares (pixelcheck.bat
+# must run) and screenshots.
+appId: com.targetvision.longshot
+name: 'LONGSHOT-676 Switch camera changes between Shooter View and Range View'
+tags: [multi-lens-view, long-1763, preview, switch-camera, needs-camera, needs-longshot-wifi, needs-measure]
+onFlowComplete:
+  - runFlow:
+      when:
+        true: ${output.splitOpen}
+      file: ../../../pages/multiLens/closeSplitView.yaml
+---
+- runFlow: ../../../pages/multiLens/startTargetViewShooter.yaml
+- runFlow: ../../../pages/multiLens/openPreview.yaml
+- runFlow:
+    file: ../../../pages/multiLens/paneCompare.yaml
+    env:
+      SAVE: 'front'
+      LABEL: 'preview: Shooter View'
+# 1. Switch -> Range View, Target View still on screen
+- runFlow: ../../../pages/multiLens/switchPreviewCamera.yaml
+- extendedWaitUntil:
+    visible: 'longshot-maestro-wait-marker-never-shown'
+    timeout: 4000
+    optional: true
+- runFlow:
+    file: ../../../pages/multiLens/paneCompare.yaml
+    env:
+      WITH: 'front'
+      REGION: '5%,72%,37%,90%'
+      EXPECT: 'changed'
+      LABEL: 'preview now shows the rear camera'
+- runFlow: ../../../pages/cameraTab/assertLiveFeed.yaml
+- runFlow:
+    file: ../../../pages/multiLens/paneCompare.yaml
+    env:
+      SAVE: 'rear'
+      LABEL: 'preview: Range View'
+# 2. Switch -> Shooter View
+- runFlow: ../../../pages/multiLens/switchPreviewCamera.yaml
+- extendedWaitUntil:
+    visible: 'longshot-maestro-wait-marker-never-shown'
+    timeout: 4000
+    optional: true
+- runFlow:
+    file: ../../../pages/multiLens/paneCompare.yaml
+    env:
+      WITH: 'rear'
+      REGION: '5%,72%,37%,90%'
+      EXPECT: 'changed'
+      LABEL: 'preview back on the front camera'
+# 3. Five more switches -> stable, never black, still on Target View
+- repeat:
+    times: 5
+    commands:
+      - runFlow:
+          file: ../../../pages/multiLens/switchPreviewCamera.yaml
+- runFlow: ../../../pages/cameraTab/assertLiveFeed.yaml
+- runFlow:
+    file: ../../../pages/common/pixelCheck.yaml
+    env:
+      PX: 'feed'
+      LABEL: 'pictures still shown after 7 switches'
+- runFlow:
+    file: ../../../pages/multiLens/tapPreviewAction.yaml
+    env:
+      ACTION: 'split'
+- runFlow: ../../../pages/multiLens/openActionMenu.yaml
+- assertVisible: 'Switch to Shooter View'
+- tapOn: 'Switch to Shooter View'
+- waitForAnimationToEnd:
+    timeout: 2500
+- runFlow: ../../../pages/multiLens/openActionMenu.yaml
+- tapOn: 'Close'
+- waitForAnimationToEnd:
+    timeout: 2500

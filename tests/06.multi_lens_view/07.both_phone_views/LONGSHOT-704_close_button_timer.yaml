@@ -1,0 +1,100 @@
+# LONGSHOT-704 (LONG-1764): The x hides 2 s after the last touch, and at once on a tap elsewhere (pixel compares on the Range View pane).
+# NOTE: the Figma behaviour note says 3 seconds; the ticket and the Figma frame say 2 s - this follows 2 s.
+# Needs a phone that can run the front and rear cameras at once (tag dual-camera-phone); on other phones it fails at
+# "Add Range View" (LONGSHOT-709 covers those phones).
+# Tap points: pages/multiLens/mlPoint.js - worked out from the Figma, NOT measured on the phone yet (tag
+# needs-measure). Readable checks: the Action Menu items are text, so the menu proves split view and which phone
+# view is open; panes and the preview have no labels, so they are checked with pixel compares (pixelcheck.bat
+# must run) and screenshots.
+appId: com.targetvision.longshot
+name: 'LONGSHOT-704 Close button hides after 2 seconds, restarts on touch, hides at once on a tap elsewhere'
+tags: [multi-lens-view, long-1764, dual-camera-phone, close-button, needs-camera, needs-longshot-wifi, needs-measure]
+onFlowComplete:
+  - runFlow:
+      when:
+        true: ${output.splitOpen}
+      file: ../../../pages/multiLens/closeSplitView.yaml
+---
+- runFlow: ../../../pages/multiLens/startTargetViewShooter.yaml
+- runFlow:
+    file: ../../../pages/multiLens/openSplitView.yaml
+    env:
+      PHONE_VIEW: 'both'
+# 1. Tap Range View, wait -> x and scrim gone after ~2 s
+- runFlow:
+    file: ../../../pages/multiLens/tapPane.yaml
+    env:
+      PANE: 'rangePane'
+- runFlow:
+    file: ../../../pages/multiLens/paneCompare.yaml
+    env:
+      SAVE: 'dim'
+      LABEL: 'Range View dimmed'
+- extendedWaitUntil:
+    visible: 'longshot-maestro-wait-marker-never-shown'
+    timeout: 2500
+    optional: true
+- runFlow:
+    file: ../../../pages/multiLens/paneCompare.yaml
+    env:
+      WITH: 'dim'
+      REGION: '52%,52%,98%,88%'
+      EXPECT: 'changed'
+      LABEL: 'x and scrim gone after 2 s'
+# 2. Tap, touch the dimmed view again after ~1.5 s -> still dimmed 1 s later, gone ~2 s after the 2nd touch
+- runFlow:
+    file: ../../../pages/multiLens/tapPane.yaml
+    env:
+      PANE: 'rangePane'
+- extendedWaitUntil:
+    visible: 'longshot-maestro-wait-marker-never-shown'
+    timeout: 1200
+    optional: true
+- tapOn:
+    point: '62%,60%'
+- runFlow:
+    file: ../../../pages/multiLens/paneCompare.yaml
+    env:
+      SAVE: 'dim2'
+      LABEL: 'still dimmed after the second touch'
+- extendedWaitUntil:
+    visible: 'longshot-maestro-wait-marker-never-shown'
+    timeout: 1000
+    optional: true
+- runFlow:
+    file: ../../../pages/multiLens/paneCompare.yaml
+    env:
+      WITH: 'dim2'
+      REGION: '52%,52%,98%,88%'
+      EXPECT: 'same'
+      LABEL: 'still dimmed 1 s after the second touch'
+- extendedWaitUntil:
+    visible: 'longshot-maestro-wait-marker-never-shown'
+    timeout: 2000
+    optional: true
+- runFlow:
+    file: ../../../pages/multiLens/paneCompare.yaml
+    env:
+      WITH: 'dim2'
+      REGION: '52%,52%,98%,88%'
+      EXPECT: 'changed'
+      LABEL: 'gone 2 s after the second touch'
+# 3. Tap Range View, then elsewhere -> gone at once
+- runFlow:
+    file: ../../../pages/multiLens/tapPane.yaml
+    env:
+      PANE: 'rangePane'
+- runFlow:
+    file: ../../../pages/multiLens/paneCompare.yaml
+    env:
+      SAVE: 'dim3'
+      LABEL: 'dimmed'
+- runFlow: ../../../pages/multiLens/tapOutside.yaml
+- runFlow:
+    file: ../../../pages/multiLens/paneCompare.yaml
+    env:
+      WITH: 'dim3'
+      REGION: '52%,52%,98%,88%'
+      EXPECT: 'changed'
+      LABEL: 'gone at once after a tap elsewhere'
+- runFlow: ../../../pages/multiLens/closeSplitView.yaml

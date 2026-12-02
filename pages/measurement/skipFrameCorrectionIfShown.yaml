@@ -1,0 +1,11 @@
+# Start measurement always opens Frame Correction first; SKIP goes on to Measurement Setup
+# without corrections. Does nothing when Frame Correction is not shown.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    when:
+      visible: 'Straighten, fix perspective, crop'
+    commands:
+      - tapOn: 'SKIP'
+      - waitForAnimationToEnd:
+          timeout: 3000

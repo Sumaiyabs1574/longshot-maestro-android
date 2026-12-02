@@ -1,0 +1,6 @@
+# Android system share sheet ("Share" / "Nearby Share" / "Copy" ...). VERIFY on your phone brand.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '(?i).*(share|nearby|quick share|copy).*'
+    timeout: 10000

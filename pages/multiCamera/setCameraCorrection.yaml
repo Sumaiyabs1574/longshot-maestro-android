@@ -1,0 +1,42 @@
+# On an open Frame Correction screen: drags Straighten and Vertical perspective one step and remembers both
+# values under the camera's key, so assertCameraCorrection.yaml can check them after switching cameras.
+# Env KEY 'T1' | 'T2' (which camera the values belong to), DIRECTION 'plus' | 'minus' (one ruler step, about 2;
+# use the opposite direction on the other camera to give it different values).
+# Optional env CROP 'yes': also moves the top-left crop handle in (the crop is only checked on a screenshot).
+# Does not confirm: the caller taps CONFIRM (../frameCorrection/tapProceed.yaml).
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: ../frameCorrection/selectTool.yaml
+    env:
+      TOOL: 'Straighten'
+- runFlow:
+    file: ../frameCorrection/dragSlider.yaml
+    env:
+      DIRECTION: '${DIRECTION}'
+- runFlow:
+    file: ../frameCorrection/rememberSliderValue.yaml
+    env:
+      TOOL: 'Straighten ${KEY}'
+- runFlow:
+    file: ../frameCorrection/selectTool.yaml
+    env:
+      TOOL: 'Vertical perspective'
+- runFlow:
+    file: ../frameCorrection/dragSlider.yaml
+    env:
+      DIRECTION: '${DIRECTION}'
+- runFlow:
+    file: ../frameCorrection/rememberSliderValue.yaml
+    env:
+      TOOL: 'Vertical perspective ${KEY}'
+- runFlow:
+    when:
+      true: ${typeof CROP !== 'undefined' && String(CROP) == 'yes'}
+    file: ../frameCorrection/dragCropHandle.yaml
+    env:
+      HANDLE: 'topLeft'
+      MOVE: 'in'
+# Neither tool may still be at 0 (button "0°, Straighten"), or the per-camera comparison would prove nothing
+- assertNotVisible: '(?s)0°?, Straighten.*'
+- assertNotVisible: '(?s)0°?, Vertical perspective.*'

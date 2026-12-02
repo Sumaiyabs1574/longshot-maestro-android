@@ -1,0 +1,22 @@
+# FR-4.3: the active camera is marked in the CAMERAS panel.
+# The panel exposes no text to Maestro (pages/feedDisplay/openCameraPanel.yaml), so the mark can only
+# be seen on the screenshot. What the flow can check: the panel opens and closes again.
+appId: com.targetvision.longshot
+name: "MC-21 Active camera is marked in the camera drop-down"
+tags: [multi-camera, camera, needs-camera, needs-longshot-wifi, needs-2-cameras, visual-check]
+env:
+  CAMERAS: '2'
+---
+- runScript: ../../../pages/common/cameras.js
+- runFlow: ../../../pages/multiCamera/openMultiCameraTab.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/openCameraByName.yaml
+    env:
+      CAMERA_NAME: '${output.CAMERA_1}'
+# 1-2. Open the panel: both cameras listed, the first one marked as selected
+- runFlow: ../../../pages/feedDisplay/openCameraPanel.yaml
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'CAMERAS panel, both cameras listed and the first one marked as selected'
+- runFlow: ../../../pages/multiCamera/closeCameraPanel.yaml

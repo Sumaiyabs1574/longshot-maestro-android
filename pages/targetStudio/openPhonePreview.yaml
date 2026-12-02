@@ -1,0 +1,12 @@
+# Taps Phone item env: INDEX (1 = first; 3 per row) in the middle of its tile, away from the x -> Preview of
+# that phone item (REMOVE instead of SELECT).
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: phonePoints.js
+    env:
+      INDEX: '${INDEX}'
+      ACTION: 'tile'
+- tapOn:
+    point: '${output.tsPoint}'
+- runFlow: assertPhonePreviewOpen.yaml

@@ -1,0 +1,12 @@
+# Leaves the live feed and lands on the Camera tab with the camera list.
+# VERIFY: Back on the live feed goes straight to the Camera tab on app 5.4.5; the tap on the Camera
+# tab icon afterwards is there in case it lands somewhere else, and does nothing when it is already there.
+appId: com.targetvision.longshot
+---
+- back
+- waitForAnimationToEnd:
+    timeout: 3000
+- runFlow: ../cameraTab/openCameraTab.yaml
+- extendedWaitUntil:
+    visible: '(?s)Camera\n\d+ Cameras Found'
+    timeout: 30000

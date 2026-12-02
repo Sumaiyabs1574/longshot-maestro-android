@@ -1,0 +1,27 @@
+# FR-4.1: refreshing the list repeatedly must not list a camera twice.
+appId: com.targetvision.longshot
+name: "MC-07 Each camera is listed only once after repeated refreshes"
+tags: [multi-camera, camera, needs-camera, needs-longshot-wifi, needs-2-cameras]
+env:
+  CAMERAS: '2'
+---
+- runScript: ../../../pages/common/cameras.js
+- runFlow: ../../../pages/multiCamera/openMultiCameraTab.yaml
+# 2. Refresh 5 times in a row
+- repeat:
+    times: 5
+    commands:
+      - runFlow: ../../../pages/multiCamera/tapRefreshCameras.yaml
+# 3. Each camera exactly once, and still 2 found
+- runFlow:
+    file: ../../../pages/multiCamera/assertCameraListedOnce.yaml
+    env:
+      CAMERA_NAME: '${output.CAMERA_1}'
+- runFlow:
+    file: ../../../pages/multiCamera/assertCameraListedOnce.yaml
+    env:
+      CAMERA_NAME: '${output.CAMERA_2}'
+- runFlow:
+    file: ../../../pages/multiCamera/assertCameraCount.yaml
+    env:
+      COUNT: '2'

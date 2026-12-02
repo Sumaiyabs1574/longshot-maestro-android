@@ -1,0 +1,24 @@
+# LONG-1777 final build, area D2: ", Favorite" at the end of a Gallery thumbnail label (item 13).
+# Starts in Gallery selection mode with the video selected. Marks it Favorite, checks, then un-marks it.
+appId: com.targetvision.longshot
+---
+- runFlow: ../../pages/gallery/tapFavorite.yaml
+- extendedWaitUntil:
+    visible: 'Video, \d{1,2} [A-Z][a-z]{2} \d{4} \d{1,2}:\d\d (AM|PM), Favorite'
+    timeout: 3000
+    optional: true
+- assertVisible:
+    text: 'Image, \d{1,2} [A-Z][a-z]{2} \d{4} \d{1,2}:\d\d (AM|PM)'
+    optional: true
+- takeScreenshot: final_D2_favorite
+# un-mark: select it again and tap the star
+- runFlow:
+    when:
+      notVisible: '\d+ selected'
+    commands:
+      - longPressOn: 'Video, .*'
+- runFlow: ../../pages/gallery/tapFavorite.yaml
+- extendedWaitUntil:
+    visible: 'Video, \d{1,2} [A-Z][a-z]{2} \d{4} \d{1,2}:\d\d (AM|PM)'
+    timeout: 3000
+    optional: true

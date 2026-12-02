@@ -1,0 +1,14 @@
+# Long-presses a point on the feed (e.g. an existing shot marker). Pass env: POINT
+# Does NOT delete a marker (app 5.4.5: holding shows a magnifier and a trash can, and releasing in place
+# deletes nothing); to delete one use deleteMarker.yaml.
+# POINT is a portrait feed point; with env LAYOUT=split it is moved into the camera panel (../common/feedPoint.js).
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: ../common/feedPoint.js
+    env:
+      P: '${POINT}'
+- longPressOn:
+    point: '${output.feedPoint}'
+- waitForAnimationToEnd:
+    timeout: 2000

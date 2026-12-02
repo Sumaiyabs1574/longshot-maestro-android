@@ -1,0 +1,12 @@
+# Blinking a shot does not move the shot markers (compare screenshots before / after the blink).
+appId: com.targetvision.longshot
+name: "LONGSHOT-53 Blinker Shot independence"
+tags: [target-view, blinker, needs-camera, needs-longshot-wifi, visual-check]
+---
+- runFlow: ../../../pages/common/openTargetViewWithShots.yaml
+- takeScreenshot: LONGSHOT-53_markers_before
+# 1. Activate Blinker Shot -> shot blinks; marker positions unchanged after the blink finished by itself
+- runFlow: ../../../pages/blinker/startBlinking.yaml
+- runFlow: ../../../pages/blinker/waitForBlinkToEnd.yaml
+- takeScreenshot: LONGSHOT-53_markers_after
+# Visual check: the 3 markers are at exactly the same spots in both screenshots.

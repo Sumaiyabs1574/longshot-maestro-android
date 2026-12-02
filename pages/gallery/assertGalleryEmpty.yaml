@@ -1,0 +1,8 @@
+# Empty state of the Gallery (no images / videos). SRS text: "No media found".
+# The pattern also accepts close variants ("No images", "No videos", ...) used by single tabs.
+# VERIFY on first passing run: the exact on-screen text (not yet seen on the phone, app 5.4.5).
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '(?i).*no (media|images|videos|photos|items).*'
+    timeout: 10000

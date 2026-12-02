@@ -1,0 +1,44 @@
+# A recording started on the Live Feed can be stopped while the Blinker is running, and the video is saved.
+# Jira LONG-1783 (2026-11-23): on the Live Feed with the camera connected, tapping Capture to stop the recording
+# while the Blinker runs does nothing; the recording keeps going. The flow stays strict, so it fails while the
+# bug is open: after the tap it stops the blink and expects the recording timer to be gone.
+# Run 2026-11-23 (SM-A135F): the timer stays visible during the blink, the Capture tap is ignored, the timer is
+# still running after the blink stops, and a Capture tap after the blink stops it (onFlowComplete does that).
+# "Not recording" is checked once the blink has stopped. Infinite Blink is used so the blink cannot end by
+# itself before the stop tap; timed is put back at the end.
+appId: com.targetvision.longshot
+name: "LONGSHOT-714 Stop recording while Blinker Shot is running"
+tags: [target-view, blinker, live-capture, needs-camera, needs-longshot-wifi, long-1783]
+onFlowComplete:
+  # Stop the blink (if any), then the recording (if still running), then put the Blinker settings back.
+  - runFlow:
+      when:
+        notVisible: 'Frame Correction'
+      file: ../../../pages/blinker/tapBlinkerIcon.yaml
+  - runFlow:
+      when:
+        visible: '(Recording )?[0-9]{2}:[0-9]{2}:[0-9]{2}'
+      file: ../../../pages/capture/tapCapture.yaml
+  - runFlow: ../../../pages/blinker/restoreBlinkerDefaults.yaml
+---
+- runFlow: ../../../pages/common/openTargetView.yaml
+- runFlow: ../../../pages/blinker/openBlinkerPanel.yaml
+- runFlow:
+    file: ../../../pages/blinker/ensureOptionOn.yaml
+    env:
+      OPTION: 'Infinite Blink'
+- runFlow: ../../../pages/blinker/closeBlinkerPanel.yaml
+# 1. Long press Capture -> recording starts, timer shown
+- runFlow: ../../../pages/capture/startRecording.yaml
+# 2. Start the Blinker while recording -> blinks, recording keeps running
+- runFlow: ../../../pages/blinker/startBlinking.yaml
+- takeScreenshot: LONGSHOT-714_blinking_while_recording
+# 3. Tap Capture while blinking -> the recording stops
+- runFlow: ../../../pages/capture/tapCapture.yaml
+- takeScreenshot: LONGSHOT-714_after_stop_tap
+# 4. Stop the Blinker -> no recording timer (LONG-1783: the timer is still running)
+- runFlow: ../../../pages/blinker/stopBlinking.yaml
+- runFlow: ../../../pages/capture/assertNotRecording.yaml
+# 5. Open the Gallery -> the video is there
+- runFlow: ../../../pages/common/openGallery.yaml
+- runFlow: ../../../pages/gallery/assertGalleryNotEmpty.yaml

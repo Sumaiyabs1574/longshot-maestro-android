@@ -1,0 +1,15 @@
+# Probe for the LONG-1777 accessibility build: shows the markers again, turns on Infinite Blink and starts
+# blinking, then stays blinking so the tree can be read.
+appId: com.targetvision.longshot
+---
+- longPressOn:
+    point: '27%,96%'
+- waitForAnimationToEnd:
+    timeout: 2000
+- runFlow: ../../pages/blinker/openBlinkerPanel.yaml
+- runFlow:
+    file: ../../pages/blinker/ensureOptionOn.yaml
+    env:
+      OPTION: 'Infinite Blink'
+- runFlow: ../../pages/blinker/closeBlinkerPanel.yaml
+- runFlow: ../../pages/blinker/startBlinking.yaml

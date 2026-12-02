@@ -1,0 +1,6 @@
+# Opens a phone view from the stream: since LONG-1763 that is the round CAMERA BUTTON at the bottom left (before it
+# was a front-camera icon at the bottom right, 91 %,89 %). It opens the LAST-USED phone view (Shooter View the
+# first time), so it can be Range View. Kept under this name for the flows that use it (LONGSHOT-64/65/440).
+appId: com.targetvision.longshot
+---
+- runFlow: ../multiLens/tapCameraButton.yaml

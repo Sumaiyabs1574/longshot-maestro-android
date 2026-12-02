@@ -1,0 +1,16 @@
+# Start point for every Target View test (our "login").
+# Default: app restarted (clears unsaved corrections) -> portrait -> Camera tab -> OPEN first camera -> stream
+# (openLiveTargetView.yaml).
+# With env FEED=studio (run_studio.bat) the same flows run in Target Studio instead: a Longshot photo is
+# selected and CONTINUE opens the workspace (../targetStudio/openStudioWorkspace.yaml). The workspace has the
+# stream's toolbar, bottom bar and picture area, so every page after this one works unchanged on the photo.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    when:
+      true: ${typeof FEED !== 'undefined' && String(FEED).toLowerCase() == 'studio'}
+    file: ../targetStudio/openStudioWorkspace.yaml
+- runFlow:
+    when:
+      true: ${typeof FEED === 'undefined' || String(FEED).toLowerCase() != 'studio'}
+    file: openLiveTargetView.yaml

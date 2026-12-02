@@ -1,0 +1,60 @@
+# TC-MS-032: Frame Correction stays responsive with a high-resolution photo.
+# Setup: set the camera to its highest resolution before the run. Smoothness / lag must be judged by eye.
+# Qase duplicates: LONGSHOT-507 (same case)
+appId: com.targetvision.longshot
+name: "LONGSHOT-474 High-resolution photo performance"
+tags: [target-view, frame-correction, needs-camera, needs-longshot-wifi, visual-check, manual-step]
+---
+# MANUAL: make sure the camera streams at its highest resolution -> a high-resolution photo is captured.
+# 1. Open Frame Correction -> photo loads without crash
+- runFlow: ../../../pages/common/openFrameCorrection.yaml
+# 2. Adjust Straighten and Perspective -> preview updates smoothly
+- runFlow:
+    file: ../../../pages/frameCorrection/selectTool.yaml
+    env:
+      TOOL: 'Straighten'
+- runFlow:
+    file: ../../../pages/frameCorrection/dragSlider.yaml
+    env:
+      DIRECTION: 'plus'
+- runFlow:
+    file: ../../../pages/frameCorrection/dragSlider.yaml
+    env:
+      DIRECTION: 'minus'
+- runFlow:
+    file: ../../../pages/frameCorrection/selectTool.yaml
+    env:
+      TOOL: 'Vertical perspective'
+- runFlow:
+    file: ../../../pages/frameCorrection/dragSlider.yaml
+    env:
+      DIRECTION: 'plus'
+- runFlow:
+    file: ../../../pages/frameCorrection/dragSlider.yaml
+    env:
+      DIRECTION: 'minus'
+- takeScreenshot: LONGSHOT-474_after_sliders
+# MANUAL: watch the preview while dragging -> it follows the finger smoothly.
+# 3. Drag crop handles -> respond without noticeable lag
+- runFlow:
+    file: ../../../pages/frameCorrection/selectTool.yaml
+    env:
+      TOOL: 'Crop'
+- runFlow:
+    file: ../../../pages/frameCorrection/dragCropHandle.yaml
+    env:
+      HANDLE: 'topLeft'
+      MOVE: 'in'
+- runFlow:
+    file: ../../../pages/frameCorrection/dragCropHandle.yaml
+    env:
+      HANDLE: 'topLeft'
+      MOVE: 'out'
+- runFlow:
+    file: ../../../pages/frameCorrection/dragCropHandle.yaml
+    env:
+      HANDLE: 'bottomRight'
+      MOVE: 'in'
+- runFlow: ../../../pages/frameCorrection/assertFrameCorrectionOpen.yaml
+- takeScreenshot: LONGSHOT-474_after_crop
+# MANUAL: watch the handles while dragging -> no noticeable lag.

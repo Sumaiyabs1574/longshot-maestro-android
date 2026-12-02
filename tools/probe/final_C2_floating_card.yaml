@@ -1,0 +1,21 @@
+# LONG-1777 final build, area C2: the group card floats (long press + drag) and stays in the tree (item 8).
+# Starts in Target View, Measurement active, 3 shots, card docked. Every check is optional.
+appId: com.targetvision.longshot
+---
+- runFlow: ../../pages/shotMarkerCard/longPressCard.yaml
+- runFlow: ../../pages/shotMarkerCard/dragCard.yaml
+- assertVisible:
+    text: 'Floating'
+    optional: true
+- assertNotVisible:
+    text: 'Docked'
+    optional: true
+- assertVisible:
+    text: '.*G1, Green.*'
+    optional: true
+- assertVisible:
+    text: '(Up|Down) \d+\.\d\d MOA'
+    optional: true
+- assertVisible:
+    text: '(Left|Right) \d+\.\d\d MOA'
+    optional: true

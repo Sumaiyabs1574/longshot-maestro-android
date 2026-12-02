@@ -1,0 +1,12 @@
+# Exactly ONE shot marker is labelled env: NUMBER (no duplicate number).
+# VISUAL CHECK: the numbers are drawn on the markers and nothing inside the photo is in the
+# accessibility tree (app 5.4.5), so this saves a screenshot named <flow>_check<n>_<label>
+# (../common/visualCheck.yaml) and does not fail by itself. (The old text match could hit other
+# numbers on screen, such as the PoA counter, and the "gone" checks always passed.)
+# With Measurement Active, also check the group counts with ../targetView/assertGroupShots.yaml.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: ../common/visualCheck.yaml
+    env:
+      LABEL: 'marker ${NUMBER} once'

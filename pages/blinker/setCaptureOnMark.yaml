@@ -1,0 +1,25 @@
+# Sets the Capture on Mark switch of the open Blinker Shot Settings sheet. Env STATE 'on' | 'off'.
+# The switch has no label and its state is not readable; the app keeps it across restarts and it is OFF
+# on the test phone (baseline, 2026-11-10). This flow's record output.captureOnMark (unset = OFF) says what
+# it is, and the switch is only tapped when it has to change. Every flow that turns it on must turn it
+# off again, also when it fails (onFlowComplete -> restoreBlinkerDefaults.yaml).
+appId: com.targetvision.longshot
+---
+- runFlow:
+    when:
+      true: ${STATE == 'on' && !output.captureOnMark}
+    commands:
+      - runFlow:
+          file: tapPanel.yaml
+          env:
+            NAME: 'captureOnMark'
+      - evalScript: ${output.captureOnMark = true}
+- runFlow:
+    when:
+      true: ${STATE == 'off' && output.captureOnMark}
+    commands:
+      - runFlow:
+          file: tapPanel.yaml
+          env:
+            NAME: 'captureOnMark'
+      - evalScript: ${output.captureOnMark = false}

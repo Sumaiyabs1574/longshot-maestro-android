@@ -1,0 +1,12 @@
+# NOTE "+" at the bottom of the Group Shot Marker Card (by position; the card has no accessibility labels).
+# Optional env LAYOUT: portrait (default) | landscape | split (../common/layoutPoint.js NAME noteToggle).
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: ../common/layoutPoint.js
+    env:
+      NAME: 'noteToggle'
+- tapOn:
+    point: '${output.layoutPoint}'
+- waitForAnimationToEnd:
+    timeout: 2000

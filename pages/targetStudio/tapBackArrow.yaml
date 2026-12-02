@@ -1,0 +1,7 @@
+# The unlabelled back arrow at the top left (Choosing, Browse Preview, workspace).
+appId: com.targetvision.longshot
+---
+- tapOn:
+    point: '7%,6%'
+- waitForAnimationToEnd:
+    timeout: 2000

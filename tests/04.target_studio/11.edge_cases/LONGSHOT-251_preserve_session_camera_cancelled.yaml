@@ -1,0 +1,42 @@
+# TC-TS-043: Closing the camera without capturing keeps all 3 selected items.
+# Test data: ensureLongshot* pages capture the Longshot media this flow needs when it is missing (camera on its Wi-Fi).
+# Qase duplicates: LONGSHOT-285, LONGSHOT-319, LONGSHOT-387, LONGSHOT-432 (same case)
+appId: com.targetvision.longshot
+name: "LONGSHOT-251 Preserve Session When Native Camera Is Cancelled"
+tags: [target-studio, edge-cases, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/targetStudio/ensureLongshotPhotos.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 2
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 3
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 3
+- runFlow:
+    file: ../../../pages/targetStudio/selectSource.yaml
+    env:
+      SOURCE: 'Phone'
+# 1. Open Camera
+- runFlow: ../../../pages/targetStudio/openCamera.yaml
+# 2-3. Cancel without capturing -> Choosing
+- runFlow: ../../../pages/targetStudio/closeCamera.yaml
+# 4. Existing 3 unchanged
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 3
+- runFlow:
+    file: ../../../pages/targetStudio/assertSourceBadge.yaml
+    env:
+      SOURCE: 'Longshot'
+      COUNT: 3

@@ -1,0 +1,44 @@
+# FR-4.4: the name of the other camera must not be accepted.
+appId: com.targetvision.longshot
+name: "MC-32 Duplicate camera name is not accepted"
+tags: [multi-camera, camera, rename, needs-camera, needs-longshot-wifi, needs-2-cameras, visual-check]
+env:
+  CAMERAS: '2'
+# Always leave the bench names right, even when the app wrongly saved a bad name or the flow failed
+# half way: openMultiCameraTab repairs any missing bench name (resetCameraNames).
+onFlowComplete:
+  - runFlow: ../../../pages/multiCamera/openMultiCameraTab.yaml
+---
+- runScript: ../../../pages/common/cameras.js
+- runFlow: ../../../pages/multiCamera/openMultiCameraTab.yaml
+- runFlow: ../../../pages/multiCamera/resetCameraNames.yaml
+# 1-2. Give camera 1 the name of camera 2 and save
+- runFlow: ../../../pages/multiCamera/openCameraSettings.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/startRename.yaml
+    env:
+      ROW: '1'
+- runFlow:
+    file: ../../../pages/multiCamera/typeCameraName.yaml
+    env:
+      ROW: '1'
+      NEW_NAME: '${output.CAMERA_2}'
+- runFlow:
+    file: ../../../pages/multiCamera/saveRename.yaml
+    env:
+      ROW: '1'
+# The message about the name being in use is only visible on the picture
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'Camera Settings after trying to save the name of the other camera'
+- runFlow: ../../../pages/multiCamera/closeCameraSettings.yaml
+# The first camera keeps its name and the second one is still listed exactly once
+- runFlow:
+    file: ../../../pages/multiCamera/assertCameraListed.yaml
+    env:
+      CAMERA_NAME: '${output.CAMERA_1}'
+- runFlow:
+    file: ../../../pages/multiCamera/assertCameraListedOnce.yaml
+    env:
+      CAMERA_NAME: '${output.CAMERA_2}'

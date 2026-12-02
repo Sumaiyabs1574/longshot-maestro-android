@@ -1,0 +1,16 @@
+# Qase case has no steps; the title ("Turning Off Blinking Does  Create a Marker") seems to miss a word.
+# Derived from LONGSHOT-79: turning blinking off with a feed tap creates a marker at the tap point
+# (seen 2026-11-10). VERIFY intent.
+appId: com.targetvision.longshot
+name: "LONGSHOT-205 Turning off blinking creates a marker"
+tags: [target-view, blinker, needs-camera, needs-longshot-wifi, no-qase-steps, visual-check]
+---
+- runFlow: ../../../pages/common/openTargetViewWithShots.yaml
+- runFlow: ../../../pages/blinker/startBlinking.yaml
+- runFlow:
+    file: ../../../pages/targetView/placeShotMarker.yaml
+    env:
+      POINT: '40%,60%'
+- runFlow: ../../../pages/blinker/assertNotBlinking.yaml
+- takeScreenshot: LONGSHOT-205_marker_after_blink_off
+# Visual check: one new marker at 40%,60% (4 markers in total).

@@ -1,0 +1,25 @@
+# Starts on BS23 - Guest, switches to the camera Wi-Fi in Settings, then returns
+# to the app WITHOUT restarting it, so the app must notice the change by itself.
+appId: com.targetvision.longshot
+name: "LONGSHOT-8 Switch from non-Longshot to Longshot Wi-Fi"
+tags: [camera, wifi, real-device, needs-camera]
+---
+- runFlow:
+    file: ../../pages/wifi/connectSavedWifi.yaml
+    env:
+      WIFI_NAME: "BS23 - Guest"
+- runFlow: ../../pages/cameraTab/openCameraTab.yaml
+- runFlow: ../../pages/cameraTab/assertNotConnectedToLongshot.yaml
+
+- runFlow:
+    file: ../../pages/wifi/selectSavedWifi.yaml
+    env:
+      WIFI_NAME: "HAWK00:81:fc:64:9e:bf"
+- runFlow: ../../pages/common/returnToApp.yaml
+
+- runFlow:
+    file: ../../pages/wifi/assertConnectedWifiName.yaml
+    env:
+      WIFI_NAME: "HAWK00:81:fc:64:9e:bf"
+- runFlow: ../../pages/wifi/assertConnectedStatus.yaml
+- runFlow: ../../pages/cameraTab/assertNotConnectedToLongshotGone.yaml

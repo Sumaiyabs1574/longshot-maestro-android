@@ -1,0 +1,21 @@
+# TC-SCS-004: Capture in split view saves an image that opens in the Gallery. Updated for LONG-1763 (split view entry).
+appId: com.targetvision.longshot
+name: "LONGSHOT-439 Capture image in split screen"
+tags: [target-view, shooter-view-split, needs-camera, needs-longshot-wifi, needs-measure, visual-check]
+onFlowComplete:
+  - runFlow:
+      when:
+        true: ${output.splitOpen}
+      file: ../../../pages/shooterView/exitSplitScreen.yaml
+---
+- runFlow: ../../../pages/common/openTargetView.yaml
+- runFlow: ../../../pages/shooterView/enterSplitScreen.yaml
+# 1. Tap Capture -> image saved
+- runFlow: ../../../pages/capture/tapCapture.yaml
+- runFlow: ../../../pages/capture/assertImageCaptured.yaml
+- runFlow: ../../../pages/shooterView/exitSplitScreen.yaml
+# 2. Open the captured image -> opens
+- runFlow: ../../../pages/common/openGallery.yaml
+- runFlow: ../../../pages/gallery/openLatestMedia.yaml
+- takeScreenshot: LONGSHOT-439_image
+# Visual check: the image opens full screen and shows the split view content.

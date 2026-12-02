@@ -1,0 +1,23 @@
+# FR-4.1: both powered cameras are listed on the Camera tab.
+appId: com.targetvision.longshot
+name: "MC-01 All powered cameras are listed on the Camera tab"
+tags: [multi-camera, camera, needs-camera, needs-longshot-wifi, needs-2-cameras]
+env:
+  CAMERAS: '2'
+---
+- runScript: ../../../pages/common/cameras.js
+# 1-3. Launch, Camera tab, wait for detection
+- runFlow: ../../../pages/multiCamera/openMultiCameraTab.yaml
+# Both cameras are listed and the heading counts them
+- runFlow:
+    file: ../../../pages/multiCamera/assertCameraListed.yaml
+    env:
+      CAMERA_NAME: '${output.CAMERA_1}'
+- runFlow:
+    file: ../../../pages/multiCamera/assertCameraListed.yaml
+    env:
+      CAMERA_NAME: '${output.CAMERA_2}'
+- runFlow:
+    file: ../../../pages/multiCamera/assertCameraCount.yaml
+    env:
+      COUNT: '2'

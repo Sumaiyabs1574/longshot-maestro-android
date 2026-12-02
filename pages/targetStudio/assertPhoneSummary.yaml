@@ -1,0 +1,7 @@
+# Phone tab summary line, e.g. "2 from gallery" or "4 from gallery · 1 from camera". Pass env: TEXT
+# (a part of it, regex).
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '.*${TEXT}.*'
+    timeout: 10000

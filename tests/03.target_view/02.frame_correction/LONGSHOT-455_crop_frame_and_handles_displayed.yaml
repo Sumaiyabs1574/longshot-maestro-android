@@ -1,0 +1,28 @@
+# TC-MS-013: selecting Crop shows the crop frame, its handles and a dimmed outside area.
+# Qase duplicates: LONGSHOT-488 (same case)
+appId: com.targetvision.longshot
+name: "LONGSHOT-455 Crop frame and handles are displayed"
+tags: [target-view, frame-correction, needs-camera, needs-longshot-wifi, visual-check]
+---
+- runFlow: ../../../pages/common/openFrameCorrection.yaml
+# 1. Select Crop -> crop frame over the photo
+- runFlow:
+    file: ../../../pages/frameCorrection/selectTool.yaml
+    env:
+      TOOL: 'Crop'
+- runFlow:
+    file: ../../../pages/frameCorrection/assertToolSelected.yaml
+    env:
+      TOOL: 'Crop'
+# Shrink the crop a little so the dimmed outside area can be seen
+- runFlow:
+    file: ../../../pages/frameCorrection/dragCropHandle.yaml
+    env:
+      HANDLE: 'topLeft'
+      MOVE: 'in'
+- takeScreenshot: LONGSHOT-455_crop_frame
+# Visual check: crop frame drawn over the photo.
+# 2. Observe handles -> draggable handles on the corners / edges
+# Visual check (same screenshot): handles on all corners / edges.
+# 3. Observe outside area -> dimmed
+# Visual check (same screenshot): the area outside the crop frame is dimmed.

@@ -1,0 +1,11 @@
+# The setup wizard shows the step env: STEP = 'Reference Point 1' | 'Reference Point 2' | 'Point of Aim' | 'Confirm'.
+# The app labels the steps "REF 1", "REF 2", "POA" (always all three; the active one is only shown by colour,
+# which is not in the UI tree) and CONFIRM. We check we are in the wizard and the step label exists.
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: stepLabel.js
+- extendedWaitUntil:
+    visible: 'MEASUREMENT SETUP'
+    timeout: 10000
+- assertVisible: '${output.stepLabel}'

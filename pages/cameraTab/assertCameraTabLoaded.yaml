@@ -1,0 +1,10 @@
+# Something that only exists on the Camera tab, in any Wi-Fi state.
+# Not connected to a camera: one of the texts in the first group.
+# Connected to a camera Wi-Fi with a camera card: that card's button, exactly "OPEN" or "SCAN"
+# (matched as the whole text, so it does not pick up other text that merely contains "open").
+# TODO(selector): replace with the id of the Camera tab root view.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '(?is)(.*(how to connect|scan now|longshot cameras|target 1|enable wi-?fi|cameras found).*|open|scan)'
+    timeout: 30000

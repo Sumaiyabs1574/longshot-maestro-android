@@ -1,0 +1,26 @@
+# TC-TS-023: Video mode in Target Studio's camera: the recording is added as one item (its tile shows a duration).
+# Qase duplicates: LONGSHOT-265, LONGSHOT-299, LONGSHOT-367, LONGSHOT-412 (same case)
+appId: com.targetvision.longshot
+name: "LONGSHOT-231 Capture Video Using Phone Camera"
+tags: [target-studio, phone-camera]
+---
+- runFlow: ../../../pages/targetStudio/openChoosing.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/selectSource.yaml
+    env:
+      SOURCE: 'Phone'
+# 1. Open Camera
+- runFlow: ../../../pages/targetStudio/openCamera.yaml
+# 2-4. Video mode, start and stop recording
+- runFlow: ../../../pages/targetStudio/recordCameraVideo.yaml
+# 5-6. Video appears under From phone
+- runFlow:
+    file: ../../../pages/targetStudio/assertPhoneSummary.yaml
+    env:
+      TEXT: '1 from camera'
+- runFlow: ../../../pages/targetStudio/assertPhoneVideoTile.yaml
+# 7. One selected asset
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 1

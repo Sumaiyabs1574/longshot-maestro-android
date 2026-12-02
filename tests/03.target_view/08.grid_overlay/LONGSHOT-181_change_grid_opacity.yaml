@@ -1,0 +1,26 @@
+# Qase case has no steps: derived from the title. Drags the grid opacity slider down and checks the grid fades.
+# onFlowComplete drags it back to full opacity. VERIFY: default opacity may not be 100%.
+appId: com.targetvision.longshot
+name: "LONGSHOT-181 Change grid opacity"
+tags: [target-view, grid-overlay, needs-camera, needs-longshot-wifi, no-qase-steps, visual-check]
+onFlowComplete:
+  - runFlow: ../../../pages/grid/openGridSettings.yaml
+  - runFlow:
+      file: ../../../pages/grid/setGridOpacity.yaml
+      env:
+        DIRECTION: 'RIGHT'
+  - runFlow: ../../../pages/measurement/closeMeasurementMenu.yaml
+---
+- runFlow: ../../../pages/common/openTargetViewWithMeasurement.yaml
+- takeScreenshot: LONGSHOT-181_grid_before
+# Open Grid Overlay settings and lower the opacity
+- runFlow: ../../../pages/grid/openGridSettings.yaml
+- runFlow:
+    file: ../../../pages/grid/setGridOpacity.yaml
+    env:
+      DIRECTION: 'LEFT'
+- runFlow: ../../../pages/measurement/closeMeasurementMenu.yaml
+# Grid is more transparent
+- runFlow: ../../../pages/grid/assertGridOverlayVisible.yaml
+- takeScreenshot: LONGSHOT-181_grid_faded
+# Visual check: grid lines are fainter than in LONGSHOT-181_grid_before, still visible, feed unchanged

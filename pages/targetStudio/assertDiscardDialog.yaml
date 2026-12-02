@@ -1,0 +1,8 @@
+# "Discard selection?" dialog for env: COUNT items, with KEEP EDITING and DISCARD.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '(?s)Discard selection\?\nYou have ${COUNT} items selected.*'
+    timeout: 5000
+- assertVisible: 'KEEP EDITING'
+- assertVisible: 'DISCARD'

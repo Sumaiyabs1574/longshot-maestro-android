@@ -1,0 +1,55 @@
+# LONG-1744 Choose & Combine: with two or more items selected, Android Back and the X both ask "Discard selection?".
+# KEEP EDITING keeps the selection; DISCARD empties it and stays on the picker.
+# Test data: ensureLongshot* pages capture the Longshot media this flow needs when it is missing (camera on its Wi-Fi).
+appId: com.targetvision.longshot
+name: "STUDIO-3 Back Or X With Several Items Asks To Discard"
+tags: [target-studio, selection, long-1744, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/targetStudio/ensureLongshotPhotos.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 2
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 2
+# 1. Android Back -> "Discard selection?" for 2 items
+- runFlow: ../../../pages/targetStudio/pressBack.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/assertDiscardDialog.yaml
+    env:
+      COUNT: 2
+# 2. KEEP EDITING -> selection kept
+- tapOn: 'KEEP EDITING'
+- runFlow: ../../../pages/targetStudio/assertNoDiscardDialog.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 2
+# 3. The X asks the same
+- runFlow: ../../../pages/targetStudio/tapClearX.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/assertDiscardDialog.yaml
+    env:
+      COUNT: 2
+- tapOn: 'KEEP EDITING'
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 2
+# 4. Android Back, DISCARD -> selection empty, still on the picker
+- runFlow: ../../../pages/targetStudio/pressBack.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/assertDiscardDialog.yaml
+    env:
+      COUNT: 2
+- tapOn: 'DISCARD'
+- waitForAnimationToEnd:
+    timeout: 1500
+- runFlow: ../../../pages/targetStudio/assertChoosingOpen.yaml
+- runFlow: ../../../pages/targetStudio/assertNothingSelected.yaml

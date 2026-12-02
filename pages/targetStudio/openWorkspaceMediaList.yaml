@@ -1,0 +1,8 @@
+# Opens the workspace media drop-down (top right; lists the selected items in order). The list has no
+# accessibility labels, so its content is checked on a screenshot.
+appId: com.targetvision.longshot
+---
+- tapOn:
+    point: '90%,6%'
+- waitForAnimationToEnd:
+    timeout: 1500

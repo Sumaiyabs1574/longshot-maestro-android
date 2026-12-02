@@ -1,0 +1,122 @@
+# Per-camera settings, end to end: Frame Correction, Measurement Setup, shot markers and Blinker snapshots of
+# both cameras survive 5 switches. Target 1: correction +, 100 yd, 3 markers, 3 snapshots. Target 2: correction -,
+# 200 yd, 2 markers, 2 snapshots. The correction is made in Start measurement's Frame Correction step.
+# Readable: correction values, card distance and shot count, and the Blinker starting on Target 1 at once.
+# Screenshots: crop, timelines.
+# The Blinker compares SNAPSHOTS, one per Blinker tap (shot markers are not snapshots unless Capture on Mark
+# is ON), so the "shots" of the Qase case are Blinker taps here (pages/blinker/takeSnapshots.yaml). With fewer
+# than 2 snapshots a tap shows a banner and does not blink: that is the readable proof of each camera's count.
+# Target 1 / Target 2 of the Qase case = the first / second camera of the bench (output.CAMERA_1 / CAMERA_2 in
+# pages/common/cameras.js); the flow opens the first by name, and the CAMERAS panel on the feed switches by
+# position (first / second). Switching with the CAMERAS panel shows no "Resume Previous
+# Session?" prompt (only opening a camera from the Camera tab does), so each camera simply keeps its own values.
+appId: com.targetvision.longshot
+name: "MC-60 All per-camera settings are kept through repeated switching"
+tags: [multi-camera, per-camera-settings, frame-correction, measurement-setup, shot-marker, blinker, e2e, needs-camera, needs-longshot-wifi, needs-2-cameras, visual-check]
+env:
+  CAMERAS: '2'
+---
+- runScript: ../../../pages/common/cameras.js
+- runFlow: ../../../pages/multiCamera/openMultiCameraTab.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/openCameraByName.yaml
+    env:
+      CAMERA_NAME: '${output.CAMERA_1}'
+# 1. Target 1: Frame Correction, Measurement Setup, 3 markers (and 3 Blinker snapshots)
+- runFlow:
+    file: ../../../pages/multiCamera/setupMeasurementWithCorrection.yaml
+    env:
+      KEY: 'T1'
+      DIRECTION: 'plus'
+      TARGET_DISTANCE: '100'
+- runFlow: ../../../pages/common/placeShotMarkers.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/assertCardDistance.yaml
+    env:
+      SHOTS: '3'
+      DISTANCE: '100'
+- runFlow:
+    file: ../../../pages/blinker/takeSnapshots.yaml
+    env:
+      COUNT: '3'
+# 2. Target 2: a different Frame Correction, Measurement Setup, 2 markers (and 2 snapshots)
+- runFlow:
+    file: ../../../pages/feedDisplay/switchCamera.yaml
+    env:
+      TO: 'second'
+- runFlow:
+    file: ../../../pages/multiCamera/setupMeasurementWithCorrection.yaml
+    env:
+      KEY: 'T2'
+      DIRECTION: 'minus'
+      TARGET_DISTANCE: '200'
+- runFlow: ../../../pages/multiCamera/placeTwoShotMarkers.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/assertCardDistance.yaml
+    env:
+      SHOTS: '2'
+      DISTANCE: '200'
+- runFlow:
+    file: ../../../pages/blinker/takeSnapshots.yaml
+    env:
+      COUNT: '2'
+# 3. Switch between the cameras 5 times -> every switch completes (ends on Target 1)
+- runFlow:
+    file: ../../../pages/feedDisplay/switchCamera.yaml
+    env:
+      TO: 'first'
+- runFlow:
+    file: ../../../pages/feedDisplay/switchCamera.yaml
+    env:
+      TO: 'second'
+- runFlow:
+    file: ../../../pages/feedDisplay/switchCamera.yaml
+    env:
+      TO: 'first'
+- runFlow:
+    file: ../../../pages/feedDisplay/switchCamera.yaml
+    env:
+      TO: 'second'
+- runFlow:
+    file: ../../../pages/feedDisplay/switchCamera.yaml
+    env:
+      TO: 'first'
+# 4. Target 1 -> its correction, measurement, markers and timeline
+- runFlow:
+    file: ../../../pages/multiCamera/assertCardDistance.yaml
+    env:
+      SHOTS: '3'
+      DISTANCE: '100'
+- runFlow:
+    file: ../../../pages/multiCamera/assertCameraCorrection.yaml
+    env:
+      KEY: 'T1'
+- runFlow: ../../../pages/blinker/openBlinkerPanel.yaml
+- runFlow:
+    file: ../../../pages/blinker/assertTimelineHasShot.yaml
+    env:
+      SHOT: 'the 3 snapshots of Target 1'
+- runFlow: ../../../pages/blinker/closeBlinkerPanel.yaml
+- runFlow: ../../../pages/blinker/tapBlinkerIcon.yaml
+- runFlow: ../../../pages/blinker/assertBlinking.yaml
+- runFlow: ../../../pages/blinker/stopBlinking.yaml
+# 5. Target 2 -> its correction, measurement, markers and timeline
+- runFlow:
+    file: ../../../pages/feedDisplay/switchCamera.yaml
+    env:
+      TO: 'second'
+- runFlow:
+    file: ../../../pages/multiCamera/assertCardDistance.yaml
+    env:
+      SHOTS: '2'
+      DISTANCE: '200'
+- runFlow:
+    file: ../../../pages/multiCamera/assertCameraCorrection.yaml
+    env:
+      KEY: 'T2'
+- runFlow: ../../../pages/blinker/openBlinkerPanel.yaml
+- runFlow:
+    file: ../../../pages/blinker/assertTimelineHasShot.yaml
+    env:
+      SHOT: 'the 2 snapshots of Target 2'
+- runFlow: ../../../pages/blinker/closeBlinkerPanel.yaml

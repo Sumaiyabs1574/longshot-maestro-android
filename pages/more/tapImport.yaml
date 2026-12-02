@@ -1,0 +1,13 @@
+# Taps "Import" on the Transfer Legacy Media row and waits for the "Transfer Legacy Media?" dialog.
+#   env LANG = the app language (default en)
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: strings.js
+    env:
+      LANG: ${LANG}
+- tapOn: ${output.more.importBtn}
+- extendedWaitUntil:
+    visible: ${output.more.transferTitle}
+    timeout: 5000
+    label: '"Transfer Legacy Media?" dialog opens (${LANG})'

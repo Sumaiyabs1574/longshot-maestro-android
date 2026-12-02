@@ -1,0 +1,15 @@
+# The submit button of the "Measurement" dialog is SAVE (enabled once both values are filled).
+# With the keyboard open the first tap can be used up closing the keyboard (the dialog then moves down),
+# so SAVE is tapped again while the dialog is still on screen.
+appId: com.targetvision.longshot
+---
+- tapOn: 'SAVE'
+- waitForAnimationToEnd:
+    timeout: 3000
+- runFlow:
+    when:
+      visible: 'SAVE'
+    commands:
+      - tapOn: 'SAVE'
+      - waitForAnimationToEnd:
+          timeout: 3000

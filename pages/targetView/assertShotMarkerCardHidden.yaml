@@ -1,0 +1,8 @@
+# Group Shot Marker Card is not shown, expanded or collapsed. Same card text as assertShotMarkerCard.yaml.
+# Note (app 5.4.5): with Group Size, W/H and Adjustment to Zero all OFF the card stays, showing only
+# "<shots>\nG<n> <distance>\n<PoA count>" and NOTE.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    notVisible: '(?s)[^\n]*\nG\d+(?: [^\n]*\n.*)?'
+    timeout: 10000

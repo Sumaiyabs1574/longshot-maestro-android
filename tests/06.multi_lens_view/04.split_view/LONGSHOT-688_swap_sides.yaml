@@ -1,0 +1,65 @@
+# LONGSHOT-688 (LONG-1763): Swap sides moves Target View to the bottom and back (pixel compare); the menu stays on the Target View side.
+# Tap points: pages/multiLens/mlPoint.js - worked out from the Figma, NOT measured on the phone yet (tag
+# needs-measure). Readable checks: the Action Menu items are text, so the menu proves split view and which phone
+# view is open; panes and the preview have no labels, so they are checked with pixel compares (pixelcheck.bat
+# must run) and screenshots.
+appId: com.targetvision.longshot
+name: 'LONGSHOT-688 Swap sides trades Target View with the phone side'
+tags: [multi-lens-view, long-1763, split-view, swap, visual-check, needs-camera, needs-longshot-wifi, needs-measure]
+onFlowComplete:
+  - runFlow:
+      when:
+        true: ${output.splitOpen}
+      file: ../../../pages/multiLens/closeSplitView.yaml
+---
+- runFlow: ../../../pages/multiLens/startTargetViewShooter.yaml
+- runFlow:
+    file: ../../../pages/multiLens/openSplitView.yaml
+- runFlow:
+    file: ../../../pages/multiLens/paneCompare.yaml
+    env:
+      SAVE: 'normal'
+      LABEL: 'Target View on top'
+# 1. Swap sides -> Target View bottom, Shooter View top
+- runFlow:
+    file: ../../../pages/multiLens/chooseAction.yaml
+    env:
+      ITEM: 'Swap sides'
+- runFlow:
+    file: ../../../pages/multiLens/paneCompare.yaml
+    env:
+      WITH: 'normal'
+      REGION: '0%,15%,100%,90%'
+      EXPECT: 'changed'
+      LABEL: 'halves traded'
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'Target View bottom half, Shooter View top half'
+- runFlow:
+    file: ../../../pages/multiLens/paneCompare.yaml
+    env:
+      SAVE: 'swapped'
+      LABEL: 'swapped'
+# 2. Divider -> menu on the Target View side (bottom)
+- runFlow: ../../../pages/multiLens/openActionMenu.yaml
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'Action Menu on the Target View side (bottom half)'
+# 3. Swap sides -> back
+- tapOn: 'Swap sides'
+- waitForAnimationToEnd:
+    timeout: 2500
+- runFlow:
+    file: ../../../pages/multiLens/paneCompare.yaml
+    env:
+      WITH: 'swapped'
+      REGION: '0%,15%,100%,90%'
+      EXPECT: 'changed'
+      LABEL: 'halves traded back'
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'Target View top half again'
+- runFlow: ../../../pages/multiLens/closeSplitView.yaml

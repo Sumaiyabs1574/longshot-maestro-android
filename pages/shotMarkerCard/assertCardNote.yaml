@@ -1,0 +1,36 @@
+# The (expanded) card shows the saved note env: NOTE.
+# A saved note is folded away: the NOTE row shows a "v" and the text is only on screen (as an editable
+# text field) after that "v" is tapped (app 5.4.5). So the note section is opened if the text is not
+# visible, checked, and folded again if it was opened here.
+# Optional env LAYOUT: portrait (default) | landscape | split - NOTE point of the first card from
+# ../common/layoutPoint.js (noteToggle). CARD second is measured in portrait only.
+# Optional env CARD: 'second' = the second docked card (expanded below the first; its NOTE row is at 45 %
+# instead of 30 %). Default: the first (top) card. Each group keeps its own note.
+appId: com.targetvision.longshot
+---
+- evalScript: ${output.noteOpened = false}
+- runScript:
+    file: ../common/layoutPoint.js
+    env:
+      NAME: 'noteToggle'
+- evalScript: "${output.notePoint = (typeof CARD !== 'undefined' && CARD == 'second') ? '93%,45%' : output.layoutPoint}"
+- runFlow:
+    when:
+      notVisible: '.*${NOTE}.*'
+    commands:
+      - tapOn:
+          point: '${output.notePoint}'
+      - waitForAnimationToEnd:
+          timeout: 2000
+      - evalScript: ${output.noteOpened = true}
+- extendedWaitUntil:
+    visible: '.*${NOTE}.*'
+    timeout: 5000
+- runFlow:
+    when:
+      true: ${output.noteOpened}
+    commands:
+      - tapOn:
+          point: '${output.notePoint}'
+      - waitForAnimationToEnd:
+          timeout: 2000

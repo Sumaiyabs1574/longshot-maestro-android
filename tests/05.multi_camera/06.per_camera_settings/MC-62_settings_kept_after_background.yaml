@@ -1,0 +1,72 @@
+# Per-camera settings: 10 s in the background on Target 2 keeps Target 2's and Target 1's settings.
+# Target 1: 100 yd and 3 markers, Target 2: 200 yd and 2 markers, read from the Shot Marker Card.
+# Target 1 / Target 2 of the Qase case = the first / second camera of the bench (output.CAMERA_1 / CAMERA_2 in
+# pages/common/cameras.js); the flow opens the first by name, and the CAMERAS panel on the feed switches by
+# position (first / second). Switching with the CAMERAS panel shows no "Resume Previous
+# Session?" prompt (only opening a camera from the Camera tab does), so each camera simply keeps its own values.
+appId: com.targetvision.longshot
+name: "MC-62 Per-camera settings are kept after the app is backgrounded"
+tags: [multi-camera, per-camera-settings, measurement-setup, shot-marker, background, needs-camera, needs-longshot-wifi, needs-2-cameras]
+env:
+  CAMERAS: '2'
+---
+- runScript: ../../../pages/common/cameras.js
+- runFlow: ../../../pages/multiCamera/openMultiCameraTab.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/openCameraByName.yaml
+    env:
+      CAMERA_NAME: '${output.CAMERA_1}'
+# 1. Different Measurement Setup and markers on Target 1 and Target 2
+- runFlow:
+    file: ../../../pages/common/setupMeasurement.yaml
+    env:
+      TARGET_DISTANCE: '100'
+- runFlow: ../../../pages/common/placeShotMarkers.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/assertCardDistance.yaml
+    env:
+      SHOTS: '3'
+      DISTANCE: '100'
+- runFlow:
+    file: ../../../pages/feedDisplay/switchCamera.yaml
+    env:
+      TO: 'second'
+- runFlow:
+    file: ../../../pages/common/setupMeasurement.yaml
+    env:
+      TARGET_DISTANCE: '200'
+- runFlow: ../../../pages/multiCamera/placeTwoShotMarkers.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/assertCardDistance.yaml
+    env:
+      SHOTS: '2'
+      DISTANCE: '200'
+# 2. On Target 2: background for 10 s, back -> Target 2's settings
+- pressKey: Home
+- extendedWaitUntil:
+    visible: 'longshot-maestro-wait-marker-never-shown'
+    timeout: 10000
+    optional: true
+- runFlow: ../../../pages/common/returnToApp.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/answerResumePrompt.yaml
+    env:
+      SESSION: 'keep'
+- runFlow: ../../../pages/cameraTab/assertLiveFeed.yaml
+- runFlow: ../../../pages/measurement/assertMeasurementActive.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/assertCardDistance.yaml
+    env:
+      SHOTS: '2'
+      DISTANCE: '200'
+# 3. Switch to Target 1 -> its settings unchanged
+- runFlow:
+    file: ../../../pages/feedDisplay/switchCamera.yaml
+    env:
+      TO: 'first'
+- runFlow: ../../../pages/measurement/assertMeasurementActive.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/assertCardDistance.yaml
+    env:
+      SHOTS: '3'
+      DISTANCE: '100'

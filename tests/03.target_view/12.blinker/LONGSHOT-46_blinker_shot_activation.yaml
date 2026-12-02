@@ -1,0 +1,17 @@
+# Tapping the Blinker Shot button blinks the most recent shot; the live feed keeps running.
+# App 5.4.5: the Blinker compares SNAPSHOTS (one per Blinker tap; shot markers only with Capture on Mark ON).
+# After the app (re)start there are none, so the first tap shows "baseline not yet established" and the
+# second starts the blink (startBlinking.yaml). While blinking the toolbar and markers are hidden.
+appId: com.targetvision.longshot
+name: "LONGSHOT-46 Blinker Shot activation"
+tags: [target-view, blinker, needs-camera, needs-longshot-wifi, visual-check]
+---
+- runFlow: ../../../pages/common/openTargetViewWithShots.yaml
+# 1. Tap the Blinker Shot icon -> blinking starts on the most recent shot
+- runFlow: ../../../pages/blinker/startBlinking.yaml
+# 2. Observe blinking -> blinks for the current duration
+- takeScreenshot: LONGSHOT-46_blinking
+# Visual check: the Blinker icon is orange/flashing, toolbar and markers hidden, the latest snapshot flashes.
+# 3. Live feed remains active (checked once the blink is stopped: the toolbar is hidden while it blinks)
+- runFlow: ../../../pages/blinker/stopBlinking.yaml
+- runFlow: ../../../pages/cameraTab/assertLiveFeed.yaml

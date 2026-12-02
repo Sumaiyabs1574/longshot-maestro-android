@@ -1,0 +1,12 @@
+# Records a LONG video on the live stream and stops it: env DURATION_MS (default 120000 = 2 min).
+# Used for the Target Studio Blinker cases: the Blinker only works while a video plays, and its baseline needs a
+# while of playback, so the ~16 s videos of recordShortVideo.yaml end before a blink can start.
+# Start on the live stream (../common/openLiveTargetView.yaml).
+appId: com.targetvision.longshot
+---
+- runFlow: startRecording.yaml
+- extendedWaitUntil:
+    visible: 'longshot-maestro-wait-marker-never-shown'
+    timeout: "${typeof DURATION_MS !== 'undefined' ? DURATION_MS : 120000}"
+    optional: true
+- runFlow: stopRecording.yaml

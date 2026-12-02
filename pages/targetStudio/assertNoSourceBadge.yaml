@@ -1,0 +1,5 @@
+# Source tab env: SOURCE ('Longshot' | 'Phone') shows no count badge (nothing selected from it):
+# the label is "Longshot\nTab 1 of 2" with no number line.
+appId: com.targetvision.longshot
+---
+- assertVisible: '${SOURCE}\nTab [12] of 2'

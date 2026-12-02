@@ -1,0 +1,7 @@
+# Error shown when the image cannot be saved (storage full / unavailable).
+# TODO(selector): exact error text.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '(?i).*(storage|space).*'
+    timeout: 10000

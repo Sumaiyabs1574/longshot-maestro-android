@@ -1,0 +1,10 @@
+# Taps a source tab. Pass env: SOURCE = 'Longshot' | 'Phone'. Labels read "Longshot\n[count\n]Tab 1 of 2".
+appId: com.targetvision.longshot
+---
+- tapOn: '(?s)${SOURCE}\n.*Tab [12] of 2'
+- waitForAnimationToEnd:
+    timeout: 1500
+- runFlow:
+    file: assertSourceSelected.yaml
+    env:
+      SOURCE: '${SOURCE}'

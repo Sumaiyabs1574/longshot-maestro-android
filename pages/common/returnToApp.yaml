@@ -1,0 +1,8 @@
+# Brings Longshot back to the front WITHOUT restarting it
+# (so we can see the app react to a change made in Settings).
+appId: com.targetvision.longshot
+---
+# The Android Wi-Fi panel (opened by tapping the Wi-Fi row) stays on top of the app: close it first
+- runFlow: ../wifi/closeWifiPanel.yaml
+- launchApp:
+    stopApp: false

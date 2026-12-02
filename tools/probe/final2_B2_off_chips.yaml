@@ -1,0 +1,101 @@
+# LONG-1777 final build 2: the two Group Size OFF chips each turn off only their own row. Starts with the
+# Measurement menu open (final2_B1_open_menu), IN and MOA selected. Restores IN + MOA and closes the menu.
+# Every check is optional: COMPLETED = pass, WARNED = fail.
+appId: com.targetvision.longshot
+---
+- assertNotVisible:
+    text: 'GROUP SIZE OFF'
+    optional: true
+# angular OFF
+- tapOn: 'GROUP SIZE MOA/MIL OFF'
+- assertVisible:
+    text: 'GROUP SIZE MOA/MIL OFF'
+    selected: true
+    optional: true
+- assertVisible:
+    text: 'GROUP SIZE MOA'
+    selected: false
+    optional: true
+- assertVisible:
+    text: 'GROUP SIZE IN'
+    selected: true
+    optional: true
+- assertVisible:
+    text: 'GROUP SIZE IN/CM OFF'
+    selected: false
+    optional: true
+- takeScreenshot: final2_angular_off
+- tapOn: 'GROUP SIZE MOA'
+- assertVisible:
+    text: 'GROUP SIZE MOA'
+    selected: true
+    optional: true
+- assertVisible:
+    text: 'GROUP SIZE MOA/MIL OFF'
+    selected: false
+    optional: true
+# linear OFF
+- tapOn: 'GROUP SIZE IN/CM OFF'
+- assertVisible:
+    text: 'GROUP SIZE IN/CM OFF'
+    selected: true
+    optional: true
+- assertVisible:
+    text: 'GROUP SIZE IN'
+    selected: false
+    optional: true
+- assertVisible:
+    text: 'GROUP SIZE MOA'
+    selected: true
+    optional: true
+- assertVisible:
+    text: 'GROUP SIZE MOA/MIL OFF'
+    selected: false
+    optional: true
+- takeScreenshot: final2_linear_off
+- tapOn: 'GROUP SIZE IN'
+- assertVisible:
+    text: 'GROUP SIZE IN'
+    selected: true
+    optional: true
+- assertVisible:
+    text: 'GROUP SIZE IN/CM OFF'
+    selected: false
+    optional: true
+# both OFF at once, then restore
+- tapOn: 'GROUP SIZE IN/CM OFF'
+- tapOn: 'GROUP SIZE MOA/MIL OFF'
+- assertVisible:
+    text: 'GROUP SIZE IN/CM OFF'
+    selected: true
+    optional: true
+- assertVisible:
+    text: 'GROUP SIZE MOA/MIL OFF'
+    selected: true
+    optional: true
+- tapOn: 'GROUP SIZE IN'
+- tapOn: 'GROUP SIZE MOA'
+- assertVisible:
+    text: 'GROUP SIZE IN'
+    selected: true
+    optional: true
+- assertVisible:
+    text: 'GROUP SIZE MOA'
+    selected: true
+    optional: true
+# other options still have one OFF each
+- scrollUntilVisible:
+    element: 'GRID OVERLAY'
+    direction: DOWN
+    optional: true
+- assertVisible:
+    text: 'GROUP W/H OFF'
+    optional: true
+- assertVisible:
+    text: 'ADJUSTMENT TO ZERO OFF'
+    optional: true
+- tapOn: 'Close'
+- extendedWaitUntil:
+    notVisible: 'GROUP SIZE MOA'
+    timeout: 3000
+    optional: true

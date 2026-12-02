@@ -1,0 +1,9 @@
+# Empty selection: 0 of 8, "Nothing selected yet" / "Tap a circle ..." hint, CONTINUE disabled.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: assertSelectionCount.yaml
+    env:
+      COUNT: 0
+- assertVisible: 'Nothing selected yet. Up to 8.|Tap a circle to add a photo or video. Up to 8.'
+- runFlow: assertContinueDisabled.yaml

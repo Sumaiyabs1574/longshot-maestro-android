@@ -1,0 +1,11 @@
+appId: com.android.settings
+---
+- runFlow:
+    file: selectSavedWifi.yaml
+    env:
+      WIFI_NAME: "${WIFI_NAME}"
+
+# Return to Longshot
+- launchApp:
+    appId: com.targetvision.longshot
+    stopApp: true

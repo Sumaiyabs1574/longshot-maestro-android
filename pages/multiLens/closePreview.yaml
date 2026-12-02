@@ -1,0 +1,9 @@
+# Closes the floating preview with its close action. env: ORIENT, AT (see tapPreviewAction.yaml).
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: tapPreviewAction.yaml
+    env:
+      ACTION: 'close'
+      ORIENT: "${typeof ORIENT !== 'undefined' ? ORIENT : 'portrait'}"
+      AT: "${typeof AT !== 'undefined' ? AT : ''}"

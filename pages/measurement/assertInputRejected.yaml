@@ -1,0 +1,12 @@
+# The typed value env: VALUE was rejected: EITHER a validation message is shown,
+# OR (no message) the value does not appear in the field (the numeric field dropped it).
+# VALUE is matched literally (regex characters such as $ are escaped).
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: valueRegex.js
+- runFlow:
+    when:
+      notVisible: '(?i).*(invalid|not valid|error|must be|enter a valid).*'
+    commands:
+      - assertNotVisible: '${output.valueRe}'

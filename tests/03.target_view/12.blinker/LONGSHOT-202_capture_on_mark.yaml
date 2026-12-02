@@ -1,0 +1,35 @@
+# With Capture on Mark ON, placing a marker adds a snapshot to the shot timeline (seen 2026-11-10).
+# Readable proof: after the app start the timeline is empty; with Capture on Mark ON one placed marker adds a
+# snapshot, so the FIRST Blinker tap (2nd snapshot) already blinks. Without it the first tap only shows the
+# "baseline not yet established" banner. The timeline itself is also saved as a screenshot.
+# Capture on Mark is kept by the app across restarts and is OFF on the test phone: it is switched OFF again
+# at the end (onFlowComplete).
+appId: com.targetvision.longshot
+name: "LONGSHOT-202 Capture on Mark option"
+tags: [target-view, blinker, needs-camera, needs-longshot-wifi, visual-check]
+onFlowComplete:
+  - runFlow: ../../../pages/blinker/restoreBlinkerDefaults.yaml
+---
+- runFlow: ../../../pages/common/openTargetView.yaml
+# 1. Enable Capture on Mark -> enabled
+- runFlow: ../../../pages/blinker/openBlinkerPanel.yaml
+- runFlow:
+    file: ../../../pages/blinker/ensureOptionOn.yaml
+    env:
+      OPTION: 'Capture on Mark'
+- runFlow: ../../../pages/blinker/closeBlinkerPanel.yaml
+# 2. Place a shot marker -> created
+- runFlow:
+    file: ../../../pages/targetView/placeShotMarker.yaml
+    env:
+      POINT: '50%,50%'
+# 3. Observe the shot timeline -> snapshot added automatically
+- runFlow: ../../../pages/blinker/openBlinkerPanel.yaml
+- runFlow:
+    file: ../../../pages/blinker/assertTimelineHasShot.yaml
+    env:
+      SHOT: '1 snapshot (from the marker)'
+- runFlow: ../../../pages/blinker/closeBlinkerPanel.yaml
+- runFlow: ../../../pages/blinker/tapBlinkerIcon.yaml
+- runFlow: ../../../pages/blinker/assertBlinking.yaml
+- runFlow: ../../../pages/blinker/stopBlinking.yaml

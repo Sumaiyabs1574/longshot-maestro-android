@@ -1,0 +1,7 @@
+# In the Resume sheet the item remembered as env: FIRST is listed before (left of) the one remembered as
+# env: SECOND (names from rememberPreviewName.yaml).
+appId: com.targetvision.longshot
+---
+- assertVisible:
+    text: '(?s)${output.tsNames[FIRST]}.*'
+    leftOf: '(?s)${output.tsNames[SECOND]}.*'

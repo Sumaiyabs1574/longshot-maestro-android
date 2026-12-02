@@ -1,0 +1,83 @@
+# LONGSHOT-682 (LONG-1763): A drag in resize mode moves the preview; it stops above the Streaming Toolbar. Strict parts: the split action
+# works at the new place, and the toolbar pixels do not change when the preview is dragged onto it.
+# Tap points: pages/multiLens/mlPoint.js - worked out from the Figma, NOT measured on the phone yet (tag
+# needs-measure). Readable checks: the Action Menu items are text, so the menu proves split view and which phone
+# view is open; panes and the preview have no labels, so they are checked with pixel compares (pixelcheck.bat
+# must run) and screenshots.
+appId: com.targetvision.longshot
+name: 'LONGSHOT-682 Dragging in resize mode moves the preview but not over the Streaming Toolbar'
+tags: [multi-lens-view, long-1763, resize, visual-check, needs-camera, needs-longshot-wifi, needs-measure]
+onFlowComplete:
+  - runFlow:
+      when:
+        true: ${output.splitOpen}
+      file: ../../../pages/multiLens/closeSplitView.yaml
+  - runFlow: ../../../pages/common/rotateToPortrait.yaml
+  - runFlow:
+      when:
+        true: ${typeof output.mlPreviewAt !== 'undefined' && output.mlPreviewAt != ''}
+      file: ../../../pages/multiLens/movePreviewBack.yaml
+      env:
+        BUTTON: '${output.mlButtonAt}'
+        AT: '${output.mlPreviewAt}'
+---
+- runFlow: ../../../pages/multiLens/startTargetViewShooter.yaml
+- runFlow: ../../../pages/multiLens/openPreview.yaml
+# 1. Drag to the top right -> follows the finger
+- runFlow:
+    file: ../../../pages/multiLens/dragInResizeMode.yaml
+    env:
+      HOLD: '21%,81%'
+      FROM: '21%,81%'
+      TO: '79%,22%'
+      ORIENT: 'portrait'
+- evalScript: ${output.mlPreviewAt = '79%,22%'; output.mlButtonAt = '91%,13%'}
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'preview at the top right'
+- runFlow:
+    file: ../../../pages/multiLens/tapPreviewAction.yaml
+    env:
+      ACTION: 'split'
+      AT: '79%,22%'
+- runFlow: ../../../pages/multiLens/openActionMenu.yaml
+- tapOn: 'Close'
+- waitForAnimationToEnd:
+    timeout: 2500
+# 2. Drag it onto the Streaming Toolbar -> stops above it
+- runFlow:
+    file: ../../../pages/multiLens/openPreview.yaml
+    env:
+      AT: '91%,13%'
+- runFlow:
+    file: ../../../pages/multiLens/paneCompare.yaml
+    env:
+      SAVE: 'toolbar'
+      LABEL: 'toolbar with the preview at the top right'
+- runFlow:
+    file: ../../../pages/multiLens/dragInResizeMode.yaml
+    env:
+      HOLD: '79%,22%'
+      FROM: '79%,22%'
+      TO: '79%,99%'
+      ORIENT: 'portrait'
+- evalScript: ${output.mlPreviewAt = '79%,81%'; output.mlButtonAt = '91%,89%'}
+- runFlow:
+    file: ../../../pages/multiLens/paneCompare.yaml
+    env:
+      WITH: 'toolbar'
+      REGION: '0%,93%,100%,100%'
+      EXPECT: 'same'
+      LABEL: 'Streaming Toolbar not covered'
+# 3. Stays where it was dropped
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'preview just above the toolbar, toolbar fully visible'
+- runFlow:
+    file: ../../../pages/multiLens/movePreviewBack.yaml
+    env:
+      BUTTON: '91%,89%'
+      AT: '79%,81%'
+- evalScript: ${output.mlPreviewAt = ''; output.mlButtonAt = ''}

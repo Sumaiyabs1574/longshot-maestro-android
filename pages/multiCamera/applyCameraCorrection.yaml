@@ -1,0 +1,11 @@
+# Live feed -> Frame Correction icon -> setCameraCorrection.yaml -> CONFIRM -> back on the live feed with the
+# correction applied to the camera on screen. Env KEY, DIRECTION and optional CROP: see setCameraCorrection.yaml.
+appId: com.targetvision.longshot
+---
+- runFlow: ../frameCorrection/openFromIcon.yaml
+- runFlow: ../frameCorrection/assertFrameCorrectionOpen.yaml
+- runFlow: setCameraCorrection.yaml
+- runFlow: ../frameCorrection/tapProceed.yaml
+- extendedWaitUntil:
+    visible: 'Frame Correction'
+    timeout: 15000

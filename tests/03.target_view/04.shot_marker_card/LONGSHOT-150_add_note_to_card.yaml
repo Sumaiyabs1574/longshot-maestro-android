@@ -1,0 +1,26 @@
+# Adds a note to the card, closes and reopens the card; the note is still shown.
+# A saved note is folded under NOTE ("v"); assertCardNote.yaml opens that section to read the text.
+appId: com.targetvision.longshot
+name: "LONGSHOT-150 Add note to Group Shot Marker Card"
+tags: [target-view, shot-marker-card, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/common/openTargetViewWithMeasurementAndShots.yaml
+- runFlow: ../../../pages/shotMarkerCard/expandCardIfCollapsed.yaml
+# 1. Open the notes section -> note input shown
+- runFlow: ../../../pages/shotMarkerCard/openCardNotes.yaml
+# 2. Enter text and save -> note saved
+- runFlow:
+    file: ../../../pages/shotMarkerCard/saveNote.yaml
+    env:
+      NOTE: 'QA note 150'
+- runFlow:
+    file: ../../../pages/shotMarkerCard/assertCardNote.yaml
+    env:
+      NOTE: 'QA note 150'
+# 3. Reopen the card -> saved note displayed
+- runFlow: ../../../pages/shotMarkerCard/collapseCardIfExpanded.yaml
+- runFlow: ../../../pages/shotMarkerCard/expandCardIfCollapsed.yaml
+- runFlow:
+    file: ../../../pages/shotMarkerCard/assertCardNote.yaml
+    env:
+      NOTE: 'QA note 150'

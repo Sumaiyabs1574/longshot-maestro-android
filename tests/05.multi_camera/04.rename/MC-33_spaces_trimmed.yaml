@@ -1,0 +1,36 @@
+# FR-4.4: spaces before and after the name are removed when it is saved.
+# Maestro matches the WHOLE text, so a tile that still had the spaces would not match "QA Cam 1".
+appId: com.targetvision.longshot
+name: "MC-33 Leading and trailing spaces are removed from the name"
+tags: [multi-camera, camera, rename, needs-camera, needs-longshot-wifi, needs-2-cameras]
+env:
+  CAMERAS: '2'
+# Always leave the bench names right, even when the app wrongly saved a bad name or the flow failed
+# half way: openMultiCameraTab repairs any missing bench name (resetCameraNames).
+onFlowComplete:
+  - runFlow: ../../../pages/multiCamera/openMultiCameraTab.yaml
+---
+- runScript: ../../../pages/common/cameras.js
+- runFlow: ../../../pages/multiCamera/openMultiCameraTab.yaml
+- runFlow: ../../../pages/multiCamera/resetCameraNames.yaml
+# 1-2. Save a name with spaces around it
+- runFlow:
+    file: ../../../pages/multiCamera/renameCamera.yaml
+    env:
+      ROW: '1'
+      NEW_NAME: '  QA Cam 1  '
+# 3. The tile shows the name without the extra spaces
+- runFlow:
+    file: ../../../pages/multiCamera/assertCameraListed.yaml
+    env:
+      CAMERA_NAME: 'QA Cam 1'
+# Put the bench name back
+- runFlow:
+    file: ../../../pages/multiCamera/renameCamera.yaml
+    env:
+      ROW: '1'
+      NEW_NAME: '${output.CAMERA_1}'
+- runFlow:
+    file: ../../../pages/multiCamera/assertCameraListed.yaml
+    env:
+      CAMERA_NAME: '${output.CAMERA_1}'

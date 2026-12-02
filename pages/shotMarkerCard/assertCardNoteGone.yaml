@@ -1,0 +1,25 @@
+# The card does NOT show note env: NOTE.
+# The note text is only on screen while the note section is open (see assertCardNote.yaml), so the
+# section is opened, checked and folded again. Assumes the section starts folded, which is how
+# saveNote.yaml and assertCardNote.yaml leave it, and that no other card has its note section open.
+# Optional env LAYOUT: portrait (default) | landscape | split - NOTE point of the first card from
+# ../common/layoutPoint.js (noteToggle). CARD second is measured in portrait only.
+# Optional env CARD: 'second' (see assertCardNote.yaml).
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: ../common/layoutPoint.js
+    env:
+      NAME: 'noteToggle'
+- evalScript: "${output.notePoint = (typeof CARD !== 'undefined' && CARD == 'second') ? '93%,45%' : output.layoutPoint}"
+- tapOn:
+    point: '${output.notePoint}'
+- waitForAnimationToEnd:
+    timeout: 2000
+- extendedWaitUntil:
+    notVisible: '.*${NOTE}.*'
+    timeout: 5000
+- tapOn:
+    point: '${output.notePoint}'
+- waitForAnimationToEnd:
+    timeout: 2000

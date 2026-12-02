@@ -1,0 +1,7 @@
+# Measurement Active: opens the measurement menu and shows the Grid Overlay settings
+# (toggle, unit MOA/MIL, step / density, colour, opacity).
+# TODO(selector): if Grid Overlay settings are a separate sub-screen, tap the row here.
+appId: com.targetvision.longshot
+---
+- runFlow: ../measurement/openMeasurementMenu.yaml
+- runFlow: scrollToGridSettings.yaml

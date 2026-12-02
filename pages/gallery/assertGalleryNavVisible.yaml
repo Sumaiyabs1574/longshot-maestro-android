@@ -1,0 +1,5 @@
+# The Gallery icon in the bottom navigation has no accessibility label, so it cannot be asserted by itself.
+# We check the screen with the bottom navigation (the camera stream or the Camera tab) is shown.
+appId: com.targetvision.longshot
+---
+- assertVisible: 'Frame Correction|OPEN|SCAN'

@@ -1,0 +1,29 @@
+# Images / Videos / Favorites tabs are shown and filter the media.
+appId: com.targetvision.longshot
+name: "LONGSHOT-70 Gallery tabs availability"
+tags: [target-view, gallery, needs-camera, needs-longshot-wifi, visual-check]
+---
+- runFlow: ../../../pages/gallery/openGalleryWithImageAndVideo.yaml
+# 1. Top tab bar -> Images, Videos, Favorites
+- runFlow: ../../../pages/gallery/assertGalleryTabs.yaml
+# 2. Images tab -> only images
+- runFlow:
+    file: ../../../pages/gallery/selectGalleryTab.yaml
+    env:
+      TAB: 'Images'
+- takeScreenshot: LONGSHOT-70_images
+# Visual check: only still images (no video duration / play badge).
+# 3. Videos tab -> only videos
+- runFlow:
+    file: ../../../pages/gallery/selectGalleryTab.yaml
+    env:
+      TAB: 'Videos'
+- takeScreenshot: LONGSHOT-70_videos
+# Visual check: only videos.
+# 4. Favorites tab -> favorite items
+- runFlow:
+    file: ../../../pages/gallery/selectGalleryTab.yaml
+    env:
+      TAB: 'Favorites'
+- takeScreenshot: LONGSHOT-70_favorites
+# Visual check: only items marked as favorite (may be empty).

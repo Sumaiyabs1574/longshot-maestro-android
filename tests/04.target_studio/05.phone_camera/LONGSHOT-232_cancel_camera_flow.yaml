@@ -1,0 +1,30 @@
+# TC-TS-024: Closing the camera with X adds nothing and keeps the selection.
+# Test data: ensureLongshot* pages capture the Longshot media this flow needs when it is missing (camera on its Wi-Fi).
+# Qase duplicates: LONGSHOT-266, LONGSHOT-300, LONGSHOT-368, LONGSHOT-413 (same case)
+appId: com.targetvision.longshot
+name: "LONGSHOT-232 Cancel Camera Flow"
+tags: [target-studio, phone-camera, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/targetStudio/ensureLongshotPhotos.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 1
+- runFlow:
+    file: ../../../pages/targetStudio/selectSource.yaml
+    env:
+      SOURCE: 'Phone'
+# 1. Open Camera
+- runFlow: ../../../pages/targetStudio/openCamera.yaml
+# 2. Cancel (X)
+- runFlow: ../../../pages/targetStudio/closeCamera.yaml
+# 3. Selection unchanged
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 1
+- runFlow: ../../../pages/targetStudio/assertPhoneEmpty.yaml

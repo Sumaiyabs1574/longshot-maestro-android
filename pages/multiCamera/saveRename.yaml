@@ -1,0 +1,8 @@
+# Taps the green tick of a row being renamed. Pass the row with env: ROW ('1' or '2')
+appId: com.targetvision.longshot
+---
+- runScript: rowPoint.js
+- tapOn:
+    point: '81%,${output.rowY}'
+- waitForAnimationToEnd:
+    timeout: 3000

@@ -1,0 +1,8 @@
+# Checks the recording timer only when env RECORDING is 'true' (used by flows that run with or without
+# a recording, e.g. common/runFullFlow.yaml). Does nothing otherwise.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    when:
+      true: ${typeof RECORDING !== 'undefined' && String(RECORDING) == 'true'}
+    file: assertRecording.yaml

@@ -1,0 +1,24 @@
+# Distance calibration dialog: very small (0.01, Reference Size) and very large (100000, Target Distance)
+# values are accepted or rejected gracefully; the app does not crash.
+appId: com.targetvision.longshot
+name: "LONGSHOT-96 Boundary value validation"
+tags: [target-view, measurement-setup, needs-camera, needs-longshot-wifi, visual-check]
+---
+- runFlow: ../../../pages/common/openTargetView.yaml
+- runFlow: ../../../pages/measurement/openDistanceDialog.yaml
+# 1. Enter a very small value (0.01)
+- runFlow:
+    file: ../../../pages/measurement/enterReferenceDistance.yaml
+    env:
+      VALUE: '0.01'
+- runFlow: ../../../pages/measurement/assertDistanceDialog.yaml
+# 2. Enter a very large value (100000) -> accepted or graceful validation error, no crash
+- runFlow:
+    file: ../../../pages/measurement/enterTargetDistance.yaml
+    env:
+      VALUE: '100000'
+- runFlow: ../../../pages/measurement/assertDistanceDialog.yaml
+- runFlow: ../../../pages/measurement/tapSubmit.yaml
+- runFlow: ../../../pages/measurement/assertSubmitHandled.yaml
+- takeScreenshot: LONGSHOT-96_boundary_result
+# Visual check: either Measurement Active or a clear validation message; no crash, no frozen UI

@@ -1,0 +1,37 @@
+# Fixture: makes sure the Longshot tab has at least 3 photos. If it has fewer, opens the camera stream,
+# takes 3 captures and comes back (needs the Hawk camera on its Wi-Fi). Ends on a clean Choosing, All filter.
+# Counts by opening the first item's preview ("1 of N") so 1-2 existing items are topped up too.
+# Counts under the Images filter: item 1 of All can be a video, and a video in Browse Preview hides the
+# header and footer while it plays (one ran over 35 s on 2026-11-11, LONGSHOT-468), so it can't be read.
+appId: com.targetvision.longshot
+---
+- runFlow: openChoosing.yaml
+- runFlow:
+    file: selectFilter.yaml
+    env:
+      FILTER: 'Images'
+- runFlow:
+    when:
+      notVisible: '(?i)no .*yet'
+    commands:
+      - runFlow:
+          file: openLongshotPreview.yaml
+          env:
+            INDEX: 1
+      - copyTextFrom: '.* · [0-9]+ of [0-9]+'
+      - runScript: previewTotal.js
+      - runFlow: closePreview.yaml
+- runFlow:
+    file: selectFilter.yaml
+    env:
+      FILTER: 'All'
+- runFlow:
+    when:
+      true: ${!output.tsTotal || output.tsTotal < 3}
+    commands:
+      - runFlow: ../common/openLiveTargetView.yaml
+      - runFlow: ../capture/captureImage.yaml
+      - runFlow: ../capture/captureImage.yaml
+      - runFlow: ../capture/captureImage.yaml
+      - runFlow: openChoosing.yaml
+- runFlow: assertLongshotHasMedia.yaml

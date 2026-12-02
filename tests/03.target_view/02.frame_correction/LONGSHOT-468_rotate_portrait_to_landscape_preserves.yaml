@@ -1,0 +1,21 @@
+# TC-MS-026: corrections made in portrait are kept after rotating to landscape.
+# Rotates the device; portrait is always restored at the end.
+# Qase duplicates: LONGSHOT-501 (same case)
+appId: com.targetvision.longshot
+name: "LONGSHOT-468 Rotate portrait to landscape preserves corrections"
+tags: [target-view, frame-correction, needs-camera, needs-longshot-wifi, landscape, visual-check]
+onFlowComplete:
+  - runFlow: ../../../pages/common/rotateToPortrait.yaml
+---
+- runFlow: ../../../pages/common/openFrameCorrection.yaml
+# Pre: portrait Frame Correction with corrections applied
+- runFlow: ../../../pages/frameCorrection/applyAllCorrections.yaml
+- takeScreenshot: LONGSHOT-468_portrait
+# 1. Rotate to landscape -> layout switches to landscape
+- runFlow: ../../../pages/common/rotateToLandscape.yaml
+- runFlow: ../../../pages/frameCorrection/assertFrameCorrectionOpen.yaml
+# 2. Observe values -> Straighten, Vertical perspective and Crop preserved
+- runFlow: ../../../pages/frameCorrection/assertCorrectionsPreserved.yaml
+# 3. Observe the photo -> not reset or distorted
+- takeScreenshot: LONGSHOT-468_landscape
+# Visual check: same rotation, perspective and crop as LONGSHOT-468_portrait; photo not stretched.

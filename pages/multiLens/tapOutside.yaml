@@ -1,0 +1,13 @@
+# Taps an empty app-bar spot, outside the preview and the Target View picture, which must change nothing else
+# (a tap on the picture would place a shot marker). env: ORIENT. TODO(measure) the spot.
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: mlPoint.js
+    env:
+      NAME: 'neutral'
+      ORIENT: "${typeof ORIENT !== 'undefined' ? ORIENT : 'portrait'}"
+- tapOn:
+    point: '${output.mlPoint}'
+- waitForAnimationToEnd:
+    timeout: 1500

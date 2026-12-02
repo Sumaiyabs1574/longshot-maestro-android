@@ -1,0 +1,61 @@
+# Per-camera settings: going back to the Camera tab and opening the other camera by name keeps each camera's
+# settings apart.
+# Target 1 / Target 2 of the Qase case = the first / second camera of the bench (output.CAMERA_1 / CAMERA_2 in
+# pages/common/cameras.js), opened by name from the Camera tab.
+# "Resume Previous Session?" (confirmed by QA 2026-11-16): it shows when a camera is opened from the Camera tab,
+# not after a switch in the CAMERAS panel. Only the very first opening in this flow answers Dismiss, so a
+# session left by an earlier flow cannot leak in. Every later opening (Target 2, then Target 1 again) answers
+# Resume: Dismiss there ends today's session, and Target 1 then came back with no measurement or markers
+# (runs of 2026-11-16 before this change). A screenshot of each prompt is saved (answerResumePrompt.yaml).
+appId: com.targetvision.longshot
+name: "MC-61 Per-camera settings are kept when switching through the Camera tab"
+tags: [multi-camera, per-camera-settings, frame-correction, measurement-setup, shot-marker, needs-camera, needs-longshot-wifi, needs-2-cameras, visual-check]
+env:
+  CAMERAS: '2'
+---
+- runScript: ../../../pages/common/cameras.js
+- runFlow: ../../../pages/multiCamera/openMultiCameraTab.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/openCameraByName.yaml
+    env:
+      CAMERA_NAME: '${output.CAMERA_1}'
+# 1. Target 1: Frame Correction, Measurement Setup, 3 markers
+- runFlow:
+    file: ../../../pages/multiCamera/setupMeasurementWithCorrection.yaml
+    env:
+      KEY: 'T1'
+      DIRECTION: 'plus'
+      TARGET_DISTANCE: '100'
+- runFlow: ../../../pages/common/placeShotMarkers.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/assertCardDistance.yaml
+    env:
+      SHOTS: '3'
+      DISTANCE: '100'
+# 2. Camera tab -> open Target 2 (prompt -> Resume) -> none of Target 1's settings
+- runFlow: ../../../pages/multiCamera/backToCameraTab.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/openCameraByName.yaml
+    env:
+      CAMERA_NAME: '${output.CAMERA_2}'
+      SESSION: 'keep'
+- runFlow: ../../../pages/measurement/assertMeasurementInactive.yaml
+- runFlow: ../../../pages/targetView/assertShotMarkerCardHidden.yaml
+- runFlow: ../../../pages/multiCamera/assertNoCorrection.yaml
+# 3. Camera tab -> open Target 1 (prompt -> Resume) -> its correction, measurement and markers as in step 1
+- runFlow: ../../../pages/multiCamera/backToCameraTab.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/openCameraByName.yaml
+    env:
+      CAMERA_NAME: '${output.CAMERA_1}'
+      SESSION: 'keep'
+- runFlow: ../../../pages/measurement/assertMeasurementActive.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/assertCardDistance.yaml
+    env:
+      SHOTS: '3'
+      DISTANCE: '100'
+- runFlow:
+    file: ../../../pages/multiCamera/assertCameraCorrection.yaml
+    env:
+      KEY: 'T1'

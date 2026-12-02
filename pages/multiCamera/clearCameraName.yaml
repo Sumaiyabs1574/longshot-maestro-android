@@ -1,0 +1,18 @@
+# Empties the open name field of a row without typing anything. Pass the row with env: ROW
+appId: com.targetvision.longshot
+---
+- runScript: rowPoint.js
+# The pencil opens the field for editing but does NOT focus it: this tap focuses it and opens the keyboard,
+# and puts the cursor where the tap lands - in the middle of a long name. Dpad Down moves the cursor to the
+# end of the one-line field, so eraseText then empties the whole name (checked on the phone 2026-11-16).
+# Do not tap the row again after this: with the keyboard open the sheet moves up (row 1 from y 76% to ~37%),
+# so a second tap at the row's y lands on the keyboard.
+- tapOn:
+    point: '46%,${output.rowY}'
+- waitForAnimationToEnd:
+    timeout: 1500
+- pressKey: Remote Dpad Down
+- eraseText: 120
+- hideKeyboard
+- waitForAnimationToEnd:
+    timeout: 2000

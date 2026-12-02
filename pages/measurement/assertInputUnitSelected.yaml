@@ -1,0 +1,10 @@
+# Unit chip env: UNIT of field env: FIELD ('Reference Size' | 'Target Distance') is highlighted.
+# VISUAL CHECK: the chips (In / Cm, YD / M) report selected=false and checked=false whatever is chosen;
+# the selected chip only turns orange (app 5.4.5). So this saves a screenshot named
+# <flow>_check<n>_<label> (../common/visualCheck.yaml) and does not fail by itself.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: ../common/visualCheck.yaml
+    env:
+      LABEL: '${FIELD} ${UNIT} selected'

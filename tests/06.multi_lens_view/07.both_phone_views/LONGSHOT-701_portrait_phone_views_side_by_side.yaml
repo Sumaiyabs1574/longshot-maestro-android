@@ -1,0 +1,37 @@
+# LONGSHOT-701 (LONG-1764): Portrait layout with both open: Target View top half, the phone views side by side below; no labels.
+# Needs a phone that can run the front and rear cameras at once (tag dual-camera-phone); on other phones it fails at
+# "Add Range View" (LONGSHOT-709 covers those phones).
+# Tap points: pages/multiLens/mlPoint.js - worked out from the Figma, NOT measured on the phone yet (tag
+# needs-measure). Readable checks: the Action Menu items are text, so the menu proves split view and which phone
+# view is open; panes and the preview have no labels, so they are checked with pixel compares (pixelcheck.bat
+# must run) and screenshots.
+appId: com.targetvision.longshot
+name: 'LONGSHOT-701 Portrait: phone views share their half side by side'
+tags: [multi-lens-view, long-1764, dual-camera-phone, layout, visual-check, needs-camera, needs-longshot-wifi, needs-measure]
+onFlowComplete:
+  - runFlow:
+      when:
+        true: ${output.splitOpen}
+      file: ../../../pages/multiLens/closeSplitView.yaml
+---
+- runFlow: ../../../pages/multiLens/startTargetViewShooter.yaml
+- runFlow:
+    file: ../../../pages/multiLens/openSplitView.yaml
+    env:
+      PHONE_VIEW: 'both'
+# 1. Layout
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'Target View top half, Shooter View left and Range View right in the bottom half'
+# 2. Both live
+- runFlow: ../../../pages/feedDisplay/watchFeed.yaml
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'both phone views live 10 s later'
+# 3. No labels
+- assertNotVisible: '(?i)shooter view'
+- assertNotVisible: '(?i)range view'
+- assertNotVisible: '(?i)target view'
+- runFlow: ../../../pages/multiLens/closeSplitView.yaml

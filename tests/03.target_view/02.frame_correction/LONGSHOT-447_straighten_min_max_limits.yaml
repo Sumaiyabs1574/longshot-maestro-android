@@ -1,0 +1,48 @@
+# TC-MS-005: Straighten stops at its max / min angle; dragging further does not change the value.
+appId: com.targetvision.longshot
+name: "LONGSHOT-447 Straighten respects min and max limits"
+tags: [target-view, frame-correction, needs-camera, needs-longshot-wifi, visual-check]
+---
+- runFlow: ../../../pages/common/openFrameCorrection.yaml
+- runFlow:
+    file: ../../../pages/frameCorrection/selectTool.yaml
+    env:
+      TOOL: 'Straighten'
+# 1. Drag to the maximum positive value -> rotation stops at the max angle
+- runFlow:
+    file: ../../../pages/frameCorrection/dragSlider.yaml
+    env:
+      DIRECTION: 'max'
+- runFlow:
+    file: ../../../pages/frameCorrection/rememberSliderValue.yaml
+    env:
+      TOOL: 'Straighten max'
+- takeScreenshot: LONGSHOT-447_max
+# 2. Drag to the maximum negative value -> rotation stops at the min angle
+- runFlow:
+    file: ../../../pages/frameCorrection/dragSlider.yaml
+    env:
+      DIRECTION: 'min'
+- runFlow:
+    file: ../../../pages/frameCorrection/rememberSliderValue.yaml
+    env:
+      TOOL: 'Straighten min'
+- takeScreenshot: LONGSHOT-447_min
+# 3. Try to go beyond the limits -> value stays the same
+- runFlow:
+    file: ../../../pages/frameCorrection/dragSlider.yaml
+    env:
+      DIRECTION: 'min'
+- runFlow:
+    file: ../../../pages/frameCorrection/assertSliderValue.yaml
+    env:
+      TOOL: 'Straighten min'
+- runFlow:
+    file: ../../../pages/frameCorrection/dragSlider.yaml
+    env:
+      DIRECTION: 'max'
+- runFlow:
+    file: ../../../pages/frameCorrection/assertSliderValue.yaml
+    env:
+      TOOL: 'Straighten max'
+# Visual check (LONGSHOT-447_max / _min): the values are the documented max / min angles.

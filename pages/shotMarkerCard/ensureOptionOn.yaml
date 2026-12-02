@@ -1,0 +1,9 @@
+# In the open measurement menu: makes sure env: OPTION is ON.
+# The switches cannot be read (the menu exposes nothing to accessibility), so this is the same as
+# ../measurement/ensureOptionOn.yaml: it relies on the fresh-setup default (all options ON).
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: ../measurement/ensureOptionOn.yaml
+    env:
+      OPTION: '${OPTION}'

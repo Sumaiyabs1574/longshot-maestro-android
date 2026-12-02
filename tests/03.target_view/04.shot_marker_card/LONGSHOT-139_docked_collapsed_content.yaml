@@ -1,0 +1,18 @@
+# Docked collapsed card shows only the shot count and group identifier (e.g. "3  G1"): no target distance
+# and no measurement values; those appear when the card is expanded (app 5.4.5, confirmed as intended).
+appId: com.targetvision.longshot
+name: "LONGSHOT-139 Docked collapsed card content"
+tags: [target-view, shot-marker-card, needs-camera, needs-longshot-wifi, visual-check]
+---
+- runFlow: ../../../pages/common/openTargetViewWithMeasurementAndShots.yaml
+# 1. Ensure the card is collapsed
+- runFlow: ../../../pages/shotMarkerCard/collapseCardIfExpanded.yaml
+# 2. Observe content -> only shot count and group identifier
+- runFlow: ../../../pages/shotMarkerCard/assertCardCollapsed.yaml
+- runFlow:
+    file: ../../../pages/targetView/assertGroupShots.yaml
+    env:
+      GROUP: 'G1'
+      SHOTS: '3'
+- takeScreenshot: LONGSHOT-139_collapsed_card
+# Visual check: card is docked top right and shows only the shot count (3, in the group colour) and "G1".

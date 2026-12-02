@@ -1,0 +1,9 @@
+# Opens the Shooter View from the live feed. Accepts the camera permission dialog if it shows up.
+appId: com.targetvision.longshot
+---
+- runFlow: tapShooterViewIcon.yaml
+- runFlow:
+    when:
+      visible: '(?i).*take pictures and record video.*'
+    file: ../capture/allowCameraPermission.yaml
+- runFlow: assertShooterView.yaml

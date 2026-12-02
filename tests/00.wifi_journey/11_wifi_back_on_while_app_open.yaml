@@ -1,0 +1,18 @@
+# The app stays open while Wi-Fi comes back: the message must go away without a restart.
+appId: com.targetvision.longshot
+name: "WIFI-11 Wi-Fi back on while the app is open"
+tags: [wifi, real-device]
+onFlowComplete:
+  - runFlow: ../../pages/wifi/wifiOn.yaml
+---
+- runFlow: ../../pages/wifi/wifiOff.yaml
+- runFlow: ../../pages/cameraTab/openCameraTab.yaml
+- runFlow: ../../pages/cameraTab/assertWifiOffMessage.yaml
+- runFlow: ../../pages/wifi/wifiOn.yaml
+- runFlow:
+    file: ../../pages/wifi/selectSavedWifi.yaml
+    env:
+      WIFI_NAME: "BS23 - Guest"
+- runFlow: ../../pages/common/returnToApp.yaml
+- runFlow: ../../pages/cameraTab/assertWifiOffMessageGone.yaml
+- runFlow: ../../pages/cameraTab/assertNotConnectedToLongshot.yaml

@@ -1,0 +1,24 @@
+# FR-4.2: tapping a camera in the list opens the live feed of that camera.
+# In the multi-camera list the tile IS the button (no OPEN button, that is the single-camera card).
+appId: com.targetvision.longshot
+name: "MC-10 Open a selected camera from the Camera tab list"
+tags: [multi-camera, camera, needs-camera, needs-longshot-wifi, needs-2-cameras, visual-check]
+env:
+  CAMERAS: '2'
+---
+- runScript: ../../../pages/common/cameras.js
+# 1. Both cameras listed
+- runFlow: ../../../pages/multiCamera/openMultiCameraTab.yaml
+# 2. Tap the second camera -> its live feed opens
+- runFlow:
+    file: ../../../pages/multiCamera/openCameraByName.yaml
+    env:
+      CAMERA_NAME: '${output.CAMERA_2}'
+# 3. Which camera is active can only be seen in the CAMERAS panel, and that panel exposes no text
+#    to Maestro (see pages/feedDisplay/openCameraPanel.yaml), so the check is a screenshot.
+- runFlow: ../../../pages/feedDisplay/openCameraPanel.yaml
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'CAMERAS panel, second camera is the active one'
+- runFlow: ../../../pages/multiCamera/closeCameraPanel.yaml

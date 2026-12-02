@@ -1,0 +1,8 @@
+# Makes sure option env: OPTION is ON in the open MEASUREMENT menu.
+# The menu cannot be read (no accessibility labels), so the switch state is unknown. Every flow starts
+# from a fresh measurement setup, where all four options are ON (default, LONGSHOT-172), so nothing is
+# tapped here; tapping blindly would switch an ON option OFF.
+appId: com.targetvision.longshot
+---
+- waitForAnimationToEnd:
+    timeout: 500

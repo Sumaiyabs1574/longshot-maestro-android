@@ -1,0 +1,9 @@
+# Taps one Gallery tab. Pass env: TAB = 'All' | 'Images' | 'Videos' | 'Favorites'
+# (the app labels them All / Image / Video / Favorites).
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: galleryTabLabel.js
+- tapOn: '${output.galleryTab}'
+- waitForAnimationToEnd:
+    timeout: 2000

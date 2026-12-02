@@ -1,0 +1,38 @@
+# Measurement Active: all 4 options are ON by default and a shot marker shows calculated data in the card.
+# The MEASUREMENT menu exposes nothing to accessibility (app 5.4.5: six empty nodes), so the switches
+# cannot be read and are a visual check. Group Size, Group W/H and Adjustment to Zero each add a row to
+# the Shot Marker Card, so the card's third row (Adjustment to Zero) is only there when all three are ON.
+# The grid overlay is only drawn on the photo (no accessibility node): visual check.
+appId: com.targetvision.longshot
+name: "LONGSHOT-172 Default measurement options and calculation data"
+tags: [target-view, measurement-setup, needs-camera, needs-longshot-wifi, visual-check]
+---
+- runFlow: ../../../pages/common/openTargetViewWithMeasurement.yaml
+# 1. Open the Measurement section -> interface displayed
+- runFlow: ../../../pages/measurement/openMeasurementMenu.yaml
+# 2-3. Group Size, Group W/H, Adjustment to Zero, Grid Overlay are ON by default
+- takeScreenshot: LONGSHOT-172_menu_defaults
+# Visual check: the switches of Group Size, Group W/H, Adjustment to Zero and Grid Overlay are all ON (orange).
+- runFlow: ../../../pages/measurement/closeMeasurementMenu.yaml
+# 4. Place a shot marker -> marker and Shot Marker card displayed
+- runFlow:
+    file: ../../../pages/targetView/placeShotMarker.yaml
+    env:
+      POINT: '46%,46%'
+- runFlow: ../../../pages/targetView/assertShotMarkerCard.yaml
+# 5-6. Card shows calculated values for the enabled options (all three rows -> all three options ON)
+- runFlow:
+    file: ../../../pages/measurement/assertCardRow.yaml
+    env:
+      OPTION: 'Group Size'
+- runFlow:
+    file: ../../../pages/measurement/assertCardRow.yaml
+    env:
+      OPTION: 'Group W/H'
+- runFlow:
+    file: ../../../pages/measurement/assertCardRow.yaml
+    env:
+      OPTION: 'Adjustment to Zero'
+# 7. Measurement overlays stay visible and aligned
+- takeScreenshot: LONGSHOT-172_default_overlays
+# Visual check: grid overlay, PoA and shot marker overlays are aligned with the targetuu

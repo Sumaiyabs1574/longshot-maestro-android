@@ -1,0 +1,12 @@
+# Taps the live feed to place one shot marker. Pass the screen point with env: POINT (e.g. '50%,50%')
+# POINT is a portrait feed point; with env LAYOUT=split it is moved into the camera panel (../common/feedPoint.js).
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: ../common/feedPoint.js
+    env:
+      P: '${POINT}'
+- tapOn:
+    point: '${output.feedPoint}'
+- waitForAnimationToEnd:
+    timeout: 2000

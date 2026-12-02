@@ -1,0 +1,41 @@
+# The "Stream Stats" switch on the More page turns ON with one tap and OFF with a second tap; the other two
+# switches do not change.
+appId: com.targetvision.longshot
+name: "MORE-20 Toggle Stream Stats"
+tags: [more-menu, switches, pixel-check]
+onFlowComplete:
+  - runFlow: ../../../pages/more/resetSwitches.yaml
+---
+- runFlow: ../../../pages/more/resetLanguage.yaml
+- runFlow: ../../../pages/more/resetSwitches.yaml
+# ON
+- runFlow:
+    file: ../../../pages/more/toggleSwitch.yaml
+    env:
+      SWITCH: stats
+- runFlow:
+    file: ../../../pages/more/assertSwitch.yaml
+    env:
+      SWITCH: stats
+      STATE: 'on'
+- runFlow:
+    file: ../../../pages/more/assertSwitch.yaml
+    env:
+      SWITCH: export
+      STATE: 'off'
+- runFlow:
+    file: ../../../pages/more/assertSwitch.yaml
+    env:
+      SWITCH: audio
+      STATE: 'off'
+- takeScreenshot: MORE-20_stats_on
+# OFF again
+- runFlow:
+    file: ../../../pages/more/toggleSwitch.yaml
+    env:
+      SWITCH: stats
+- runFlow:
+    file: ../../../pages/more/assertSwitch.yaml
+    env:
+      SWITCH: stats
+      STATE: 'off'

@@ -1,0 +1,6 @@
+# Preview of a phone item shows item env: POS (e.g. '1 of 2') of the phone items in its footer.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '.*${POS}.*Phone'
+    timeout: 5000

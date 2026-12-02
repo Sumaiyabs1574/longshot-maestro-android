@@ -1,0 +1,38 @@
+# Group Size: distance unit turned OFF (null), angular kept on MOA -> card shows only the angular value.
+# Defaults restored at the end.
+appId: com.targetvision.longshot
+name: "LONGSHOT-174 Group Size distance unit off shows angular only"
+tags: [target-view, group-size, needs-camera, needs-longshot-wifi, visual-check]
+onFlowComplete:
+  - runFlow: ../../../pages/measurement/restoreMeasurementDefaults.yaml
+---
+- runFlow: ../../../pages/common/openTargetViewWithMeasurementAndShots.yaml
+- runFlow: ../../../pages/measurement/openMeasurementMenu.yaml
+# 1. Turn the distance unit OFF (null)
+- runFlow:
+    file: ../../../pages/measurement/turnUnitOff.yaml
+    env:
+      OPTION: 'Group Size'
+      UNIT: 'IN'
+- runFlow:
+    file: ../../../pages/measurement/assertUnitNotSelected.yaml
+    env:
+      OPTION: 'Group Size'
+      UNIT: 'IN'
+# 2. Keep angular = MOA -> card row shows only the angular value
+- runFlow:
+    file: ../../../pages/measurement/assertUnitSelected.yaml
+    env:
+      OPTION: 'Group Size'
+      UNIT: 'MOA'
+- runFlow: ../../../pages/measurement/closeMeasurementMenu.yaml
+- runFlow:
+    file: ../../../pages/measurement/assertCardValueUnit.yaml
+    env:
+      OPTION: 'Group Size'
+      UNIT: 'MOA'
+- runFlow:
+    file: ../../../pages/measurement/assertCardValueUnitHidden.yaml
+    env:
+      OPTION: 'Group Size'
+      UNIT: 'IN'

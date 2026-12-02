@@ -1,0 +1,9 @@
+# The "Select Language" sheet is gone (no language list on screen) and the More page shows again.
+appId: com.targetvision.longshot
+---
+- runScript: strings.js
+- extendedWaitUntil:
+    notVisible: ${output.langNames.esMX}
+    timeout: 5000
+- assertNotVisible: ${output.anySheetTitle}
+- runFlow: assertMorePageOpen.yaml

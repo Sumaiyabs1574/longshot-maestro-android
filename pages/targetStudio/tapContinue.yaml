@@ -1,0 +1,6 @@
+# CONTINUE (picker, Preview or Review) -> Streaming (the measurement workspace) with the selected media.
+# Reaching Streaming with a selection is what saves the session for the Resume sheet.
+appId: com.targetvision.longshot
+---
+- tapOn: 'CONTINUE'
+- runFlow: assertWorkspaceOpen.yaml

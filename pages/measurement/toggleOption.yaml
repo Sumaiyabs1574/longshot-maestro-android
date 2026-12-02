@@ -1,0 +1,19 @@
+# Flips the ON/OFF switch of one option in the open MEASUREMENT menu.
+# Pass env: OPTION = 'Group Size' | 'Group W/H' | 'Adjustment to Zero' | 'Grid Overlay'
+# The menu has no accessibility labels, so the switch is tapped by position (menuPoints.js); the flip is
+# recorded (menuToggled.js) because an OFF option moves the rows below it.
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: menuPoints.js
+    env:
+      OPTION: '${OPTION}'
+      UNIT: ''
+- tapOn:
+    point: '${output.menuPoint}'
+- runScript:
+    file: menuToggled.js
+    env:
+      OPTION: '${OPTION}'
+- waitForAnimationToEnd:
+    timeout: 2000

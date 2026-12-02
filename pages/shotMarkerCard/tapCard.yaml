@@ -1,0 +1,14 @@
+# Taps the Group Shot Marker Card (docked, top right of the stream; tapped by position because the card
+# exposes no labels). The point is inside both the expanded card and the collapsed "G<n>" chip, so a tap
+# toggles between the two (SM-A135F, app 5.4.5). Optional env LAYOUT: portrait (default) | landscape | split
+# (points in ../common/layoutPoint.js: portrait 90%,21% = first value row; landscape 91%,22% = header).
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: ../common/layoutPoint.js
+    env:
+      NAME: 'card'
+- tapOn:
+    point: '${output.layoutPoint}'
+- waitForAnimationToEnd:
+    timeout: 2000

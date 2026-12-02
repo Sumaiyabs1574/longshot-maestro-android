@@ -1,0 +1,66 @@
+# Both Reference Points on the same spot (pixel reference distance 0): app must not crash, values show 0 or "-".
+# A 2nd tap on RP1's spot does not place RP2 (app 5.4.5), so RP2 is placed beside it and, once all three
+# points are placed, dragged onto RP1. Markers move only after a press-and-hold: a fast swipe does
+# nothing, so the drag is a slow 5 s swipe (the finger barely moves during the first half second).
+appId: com.targetvision.longshot
+name: "LONGSHOT-162 Identical reference points give 0 instead of a crash"
+tags: [target-view, measurement-setup, needs-camera, needs-longshot-wifi, visual-check]
+---
+- runFlow: ../../../pages/common/openTargetView.yaml
+- runFlow: ../../../pages/measurement/tapMeasurementButton.yaml
+- runFlow: ../../../pages/measurement/skipFrameCorrectionIfShown.yaml
+- runFlow: ../../../pages/measurement/assertWizardInstructions.yaml
+# 1. Place Reference Point 1
+- runFlow:
+    file: ../../../pages/measurement/placeReferencePoint.yaml
+    env:
+      POINT: '50%,40%'
+# 2. Place Reference Point 2 at the exact same point (placed beside RP1, then dragged onto it)
+- runFlow:
+    file: ../../../pages/measurement/placeReferencePoint.yaml
+    env:
+      POINT: '60%,40%'
+- runFlow:
+    file: ../../../pages/measurement/placePointOfAim.yaml
+    env:
+      POINT: '50%,55%'
+- runFlow: ../../../pages/measurement/tapAdjustMarkers.yaml
+- swipe:
+    start: '60%,40%'
+    end: '50%,40%'
+    duration: 5000
+- waitForAnimationToEnd:
+    timeout: 2000
+- takeScreenshot: LONGSHOT-162_identical_points
+# Visual check: only one Reference Point marker is visible (RP2 sits on RP1).
+- runFlow: ../../../pages/measurement/tapConfirm.yaml
+# 3. Complete setup with 1 IN reference, 100 YD distance -> no crash
+- runFlow:
+    file: ../../../pages/measurement/enterReferenceDistance.yaml
+    env:
+      VALUE: '1'
+- runFlow:
+    file: ../../../pages/measurement/selectInputUnit.yaml
+    env:
+      FIELD: 'Reference Size'
+      UNIT: 'IN'
+- runFlow:
+    file: ../../../pages/measurement/enterTargetDistance.yaml
+    env:
+      VALUE: '100'
+- runFlow:
+    file: ../../../pages/measurement/selectInputUnit.yaml
+    env:
+      FIELD: 'Target Distance'
+      UNIT: 'YD'
+- runFlow: ../../../pages/measurement/tapSubmit.yaml
+- runFlow: ../../../pages/measurement/assertSubmitHandled.yaml
+#    -> values default to 0: Group spread / W / H show 0 or "-"
+# The swipe leaves RP2 about 1 px from RP1, so the card shows large finite values rather than 0
+# (an exact overlap, done by hand with a hold-then-drag, showed 0.00 everywhere on 2026-11-03).
+# Automated: no crash and every card value is a finite number. Exact 0: manual check.
+- runFlow: ../../../pages/common/placeShotMarkers.yaml
+- runFlow: ../../../pages/targetView/assertShotMarkerCard.yaml
+- runFlow: ../../../pages/measurement/assertCardValuesFinite.yaml
+- takeScreenshot: LONGSHOT-162_zero_values
+# Visual check: no NaN / Infinity, app still running. If RP2 sits exactly on RP1, Group Size and W/H show 0.

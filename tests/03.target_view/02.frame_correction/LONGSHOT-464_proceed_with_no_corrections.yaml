@@ -1,0 +1,14 @@
+# TC-MS-022: proceeding without touching anything shows the original, uncropped photo in Measurement Setup.
+# Qase duplicates: LONGSHOT-497 (same case)
+appId: com.targetvision.longshot
+name: "LONGSHOT-464 Proceed with no corrections"
+tags: [target-view, frame-correction, needs-camera, needs-longshot-wifi, visual-check]
+---
+- runFlow: ../../../pages/common/openFrameCorrection.yaml
+- takeScreenshot: LONGSHOT-464_untouched
+# 1. Tap proceed -> Measurement Setup opens
+- runFlow: ../../../pages/frameCorrection/tapProceed.yaml
+- runFlow: ../../../pages/measurement/assertWizardInstructions.yaml
+# 2. Observe the image -> original, uncropped photo
+- takeScreenshot: LONGSHOT-464_measurement_setup
+# Visual check: the image is not rotated, skewed or cropped (same framing as LONGSHOT-464_untouched).

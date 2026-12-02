@@ -1,0 +1,6 @@
+# A row of the open "Camera Settings" sheet shows this name. Pass the name with env: CAMERA_NAME
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '${CAMERA_NAME}'
+    timeout: 10000

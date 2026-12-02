@@ -1,0 +1,8 @@
+# Camera name shown on the stream screen header or in the camera drop down.
+# Pass the name with env: CAMERA_NAME
+# TODO(selector): scope this to the header / drop down id so it can't match a tile behind it.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '${CAMERA_NAME}'
+    timeout: 15000

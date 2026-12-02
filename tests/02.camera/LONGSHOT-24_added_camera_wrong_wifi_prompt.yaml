@@ -1,0 +1,20 @@
+# Adds the camera first (open it once on HAWK), then moves to BS23 - Guest.
+appId: com.targetvision.longshot
+name: "LONGSHOT-24 Added camera + non-Longshot Wi-Fi shows switch prompt"
+tags: [camera, wifi, real-device, needs-camera]
+---
+- runFlow:
+    file: ../../pages/wifi/connectSavedWifi.yaml
+    env:
+      WIFI_NAME: "HAWK00:81:fc:64:9e:bf"
+- runFlow: ../../pages/wifi/assertOpenButtonVisible.yaml
+- runFlow: ../../pages/wifi/clickOpen.yaml
+- runFlow: ../../pages/wifi/assertCameraDetailsScreen.yaml
+
+- runFlow:
+    file: ../../pages/wifi/connectSavedWifi.yaml
+    env:
+      WIFI_NAME: "BS23 - Guest"
+- runFlow: ../../pages/cameraTab/openCameraTab.yaml
+- runFlow: ../../pages/cameraTab/assertNotConnectedToLongshot.yaml
+- runFlow: ../../pages/cameraTab/assertHowToConnectHidden.yaml

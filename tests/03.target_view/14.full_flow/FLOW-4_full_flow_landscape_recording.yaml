@@ -1,0 +1,59 @@
+# Not a Qase case. Like FLOW-2 (whole measurement workflow in landscape), but with a video recording running
+# from before the workflow until after it: the recording keeps going through every step, the app stays in
+# landscape, and the video is saved and plays. Portrait is always restored at the end.
+# (Portrait: CAPTURE-1.) The app data is NOT cleared: on the camera Wi-Fi the first launch after a clear
+# goes to Google Play.
+# Landscape tap points (bottom bar, MEASUREMENT menu, Shot Marker Settings): pages/common/layoutPoint.js,
+# measurement/menuPoints.js, shotMarker/markerPanelPoints.js (measured 2026-11-06).
+appId: com.targetvision.longshot
+name: "FLOW-4 Full measurement flow in landscape during recording"
+tags: [target-view, full-flow, landscape, live-capture, needs-camera, needs-longshot-wifi, visual-check]
+onFlowComplete:
+  - runFlow:
+      file: ../../../pages/common/cleanUpFullFlow.yaml
+      env:
+        FLOW_LAYOUT: 'landscape'
+---
+# Live feed
+- runFlow: ../../../pages/common/openTargetView.yaml
+# 1. Rotate to landscape -> stream in landscape
+- runFlow: ../../../pages/common/rotateToLandscape.yaml
+- runFlow: ../../../pages/cameraTab/assertLiveFeed.yaml
+# 2. Start recording (tap and hold Capture; accepts Android's screen recording dialog)
+- runFlow:
+    file: ../../../pages/capture/startRecording.yaml
+    env:
+      LAYOUT: 'landscape'
+# 3.-7. Full workflow while recording; the timer is checked after every step
+- runFlow:
+    file: ../../../pages/common/runFullFlow.yaml
+    env:
+      LAYOUT: 'landscape'
+      RECORDING: 'true'
+# Visual check (FLOW-4_check*_end_of_workflow): REC timer running, still landscape; G2 card active,
+# G1 chip, markers on the feed.
+# 8. Stop recording -> stops, live feed continues
+- runFlow:
+    file: ../../../pages/capture/stopRecording.yaml
+    env:
+      LAYOUT: 'landscape'
+- runFlow: ../../../pages/cameraTab/assertLiveFeed.yaml
+# Back to portrait defaults (also in onFlowComplete)
+- runFlow:
+    file: ../../../pages/common/cleanUpFullFlow.yaml
+    env:
+      FLOW_LAYOUT: 'landscape'
+# 9. Gallery -> the recording is saved today (Video tab)
+- runFlow: ../../../pages/common/openGallery.yaml
+- runFlow:
+    file: ../../../pages/gallery/selectGalleryTab.yaml
+    env:
+      TAB: 'Video'
+- runFlow: ../../../pages/gallery/assertGalleryHasToday.yaml
+# 10. Play the newest video -> the video shows the landscape session
+- runFlow: ../../../pages/gallery/openLatestMedia.yaml
+- runFlow: ../../../pages/gallery/playVideo.yaml
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'video plays the landscape session'

@@ -1,0 +1,60 @@
+# TC-TS-039: Remove one at 8/8 -> 7/8, add another -> 8/8, and a further add is still blocked.
+# Test data: ensureLongshot* pages capture the Longshot media this flow needs when it is missing (camera on its Wi-Fi).
+# Qase duplicates: LONGSHOT-281, LONGSHOT-315, LONGSHOT-383, LONGSHOT-428 (same case)
+appId: com.targetvision.longshot
+name: "LONGSHOT-247 Selection Remains Within 8 After Removing Items"
+tags: [target-studio, edge-cases, needs-phone-media, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/targetStudio/ensureLongshotPhotos.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 2
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 3
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 3
+- runFlow:
+    file: ../../../pages/targetStudio/selectSource.yaml
+    env:
+      SOURCE: 'Phone'
+- runFlow: ../../../pages/targetStudio/openPhoneGallery.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/pickPhonePhotos.yaml
+    env:
+      COUNT: 5
+- runFlow: ../../../pages/targetStudio/confirmPhonePicker.yaml
+- runFlow: ../../../pages/targetStudio/assertSelectionFull.yaml
+# 1. 8/8
+- runFlow: ../../../pages/targetStudio/assertSelectionFull.yaml
+# 2. Remove one -> 7/8
+- runFlow:
+    file: ../../../pages/targetStudio/removePhoneItem.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 7
+# 3-4. Select another -> 8/8
+- runFlow: ../../../pages/targetStudio/openPhoneGallery.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/pickPhonePhotos.yaml
+    env:
+      COUNT: 1
+- runFlow: ../../../pages/targetStudio/confirmPhonePicker.yaml
+- runFlow: ../../../pages/targetStudio/assertSelectionFull.yaml
+# 5. Ninth item cannot be added
+- runFlow: ../../../pages/targetStudio/assertPhoneSourceButtonsDisabled.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 8

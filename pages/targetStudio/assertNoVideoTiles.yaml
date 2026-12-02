@@ -1,0 +1,6 @@
+# No video tile in the grid (no duration label below the filters) - used for the Images filter.
+appId: com.targetvision.longshot
+---
+- assertNotVisible:
+    text: '[0-9]{1,2}:[0-9]{2}'
+    below: '(?s)All\nTab 1 of 4'

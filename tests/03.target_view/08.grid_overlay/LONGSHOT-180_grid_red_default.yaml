@@ -1,0 +1,20 @@
+# Qase case has no steps: derived from the title. Grid enabled -> the Red swatch is selected by default.
+# Assumes the grid colour was never changed on this install (no flow in this suite changes it).
+appId: com.targetvision.longshot
+name: "LONGSHOT-180 Red grid swatch selected by default"
+tags: [target-view, grid-overlay, needs-camera, needs-longshot-wifi, no-qase-steps, visual-check]
+---
+- runFlow: ../../../pages/common/openTargetViewWithMeasurement.yaml
+- runFlow: ../../../pages/grid/openGridSettings.yaml
+- runFlow:
+    file: ../../../pages/measurement/assertOptionOn.yaml
+    env:
+      OPTION: 'Grid Overlay'
+# Red swatch is selected
+- runFlow:
+    file: ../../../pages/grid/assertGridColourSelected.yaml
+    env:
+      COLOUR: 'Red'
+- runFlow: ../../../pages/measurement/closeMeasurementMenu.yaml
+- takeScreenshot: LONGSHOT-180_grid_red
+# Visual check: grid lines on the feed are red

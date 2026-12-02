@@ -1,0 +1,51 @@
+# Group Size unit MOA -> MIL: card values switch to MIL (collapsed and expanded).
+# Puts Group Size back on MOA at the end - change if your baseline unit differs.
+appId: com.targetvision.longshot
+name: "LONGSHOT-147 Unit changes shown on card"
+tags: [target-view, shot-marker-card, needs-camera, needs-longshot-wifi, visual-check]
+onFlowComplete:
+  - runFlow: ../../../pages/measurement/openMeasurementMenu.yaml
+  - runFlow:
+      file: ../../../pages/measurement/selectUnit.yaml
+      env:
+        OPTION: 'Group Size'
+        UNIT: 'MOA'
+  - runFlow: ../../../pages/measurement/closeMeasurementMenu.yaml
+---
+- runFlow: ../../../pages/common/openTargetViewWithMeasurementAndShots.yaml
+- runFlow: ../../../pages/measurement/openMeasurementMenu.yaml
+- runFlow:
+    file: ../../../pages/measurement/selectUnit.yaml
+    env:
+      OPTION: 'Group Size'
+      UNIT: 'MOA'
+- runFlow: ../../../pages/measurement/closeMeasurementMenu.yaml
+- runFlow: ../../../pages/shotMarkerCard/expandCardIfCollapsed.yaml
+- runFlow:
+    file: ../../../pages/shotMarkerCard/assertCardShowsUnit.yaml
+    env:
+      UNIT: 'MOA'
+# 1. Change the unit MOA -> MIL -> unit updated
+- runFlow: ../../../pages/measurement/openMeasurementMenu.yaml
+- runFlow:
+    file: ../../../pages/measurement/selectUnit.yaml
+    env:
+      OPTION: 'Group Size'
+      UNIT: 'MIL'
+- runFlow:
+    file: ../../../pages/measurement/assertUnitSelected.yaml
+    env:
+      OPTION: 'Group Size'
+      UNIT: 'MIL'
+- runFlow: ../../../pages/measurement/closeMeasurementMenu.yaml
+# 2. Observe the card collapsed and expanded -> values in MIL
+- runFlow: ../../../pages/shotMarkerCard/collapseCardIfExpanded.yaml
+- takeScreenshot: LONGSHOT-147_collapsed_mil
+# Visual check: any value on the collapsed card uses the new unit.
+- runFlow: ../../../pages/shotMarkerCard/expandCardIfCollapsed.yaml
+- runFlow:
+    file: ../../../pages/shotMarkerCard/assertCardShowsUnit.yaml
+    env:
+      UNIT: 'MIL'
+- takeScreenshot: LONGSHOT-147_expanded_mil
+# Visual check: Group Size shows MIL, no MOA value left for Group Size.

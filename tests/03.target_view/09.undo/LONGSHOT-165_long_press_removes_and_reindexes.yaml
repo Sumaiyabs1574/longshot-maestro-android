@@ -1,0 +1,29 @@
+# Hold marker 1 (46%,46%) and drop it on the trash can: it is removed and the others re-index
+# (old 2 -> 1, old 3 -> 2).
+# On app 5.4.5 a plain long-press deletes nothing: holding a marker shows a magnifier and a trash can, and the
+# marker is deleted by dragging it onto the trash can (deleteMarker.yaml).
+# Marker numbers are drawn on the photo and not readable by Maestro, so the removal is checked through the
+# Group Shot Marker Card's shot count (Measurement Active): 3 shots before, 2 after; the re-indexing is a
+# visual check.
+appId: com.targetvision.longshot
+name: "LONGSHOT-165 Long-press removes a marker and re-indexes the rest"
+tags: [target-view, undo, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/common/openTargetViewWithMeasurementAndShots.yaml
+- runFlow:
+    file: ../../../pages/targetView/assertGroupShots.yaml
+    env:
+      SHOTS: '3'
+      GROUP: 'G1'
+# 1. Long-press an existing marker (and drop it on the trash can) -> removed, following numbers re-index
+- runFlow:
+    file: ../../../pages/targetView/deleteMarker.yaml
+    env:
+      POINT: '46%,46%'
+- runFlow:
+    file: ../../../pages/targetView/assertGroupShots.yaml
+    env:
+      SHOTS: '2'
+      GROUP: 'G1'
+- takeScreenshot: LONGSHOT-165_reindexed
+# Visual check: nothing at 46%,46%; marker at 54%,48% shows 1, marker at 50%,54% shows 2.

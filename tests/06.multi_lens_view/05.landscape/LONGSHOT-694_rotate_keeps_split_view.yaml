@@ -1,0 +1,47 @@
+# LONGSHOT-694 (LONG-1763): Rotating keeps split view and the phone view (the Action Menu still offers Switch to Shooter View = Range View open).
+# Tap points: pages/multiLens/mlPoint.js - worked out from the Figma, NOT measured on the phone yet (tag
+# needs-measure). Readable checks: the Action Menu items are text, so the menu proves split view and which phone
+# view is open; panes and the preview have no labels, so they are checked with pixel compares (pixelcheck.bat
+# must run) and screenshots.
+appId: com.targetvision.longshot
+name: 'LONGSHOT-694 Rotating with split view open keeps split view and the phone view'
+tags: [multi-lens-view, long-1763, split-view, landscape, visual-check, needs-camera, needs-longshot-wifi, needs-measure]
+onFlowComplete:
+  - runFlow:
+      when:
+        true: ${output.splitOpen}
+      file: ../../../pages/multiLens/closeSplitView.yaml
+  - runFlow: ../../../pages/common/rotateToPortrait.yaml
+---
+- runFlow: ../../../pages/multiLens/startTargetViewShooter.yaml
+- runFlow:
+    file: ../../../pages/multiLens/openSplitView.yaml
+    env:
+      PHONE_VIEW: 'range'
+# 1. Landscape -> split stays, Range View on the left
+- runFlow: ../../../pages/common/rotateToLandscape.yaml
+- runFlow:
+    file: ../../../pages/multiLens/openActionMenu.yaml
+    env:
+      ORIENT: 'landscape'
+- assertVisible: 'Switch to Shooter View'
+- runFlow:
+    file: ../../../pages/multiLens/closeActionMenu.yaml
+    env:
+      ORIENT: 'landscape'
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'landscape: Target View right, Range View left'
+# 2. Portrait -> Target View top, Range View bottom
+- runFlow: ../../../pages/common/rotateToPortrait.yaml
+- runFlow: ../../../pages/multiLens/openActionMenu.yaml
+- assertVisible: 'Switch to Shooter View'
+- runFlow: ../../../pages/multiLens/closeActionMenu.yaml
+# 3. Both live, no overlap
+- runFlow: ../../../pages/feedDisplay/watchFeed.yaml
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'portrait split, both live'
+- runFlow: ../../../pages/multiLens/closeSplitView.yaml

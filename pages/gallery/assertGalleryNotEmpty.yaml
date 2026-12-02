@@ -1,0 +1,8 @@
+# Media items are listed. Thumbnails have no labels, but every group of items has a date header, which only
+# exists when there is media: "Today" or "Yesterday" for recent media (app 5.4.5; a video captured in the same
+# run sits under "Today"), otherwise a date such as "Oct 30, 2026".
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: 'Today|Yesterday|[A-Z][a-z]{2} [0-9]{1,2}, [0-9]{4}'
+    timeout: 10000

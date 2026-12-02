@@ -1,0 +1,16 @@
+# Split view: taps the divider -> Action Menu on the Target View side. Its items ARE text ("Switch to Range View",
+# "Add Range View", "Swap sides", "Close"), so this waits for "Swap sides" (in every version of the menu) and FAILS
+# if the menu did not open - also the readable proof that split view is open.
+# The divider has no label: tapped by position (mlPoint.js, TODO(measure)). env: ORIENT.
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: mlPoint.js
+    env:
+      NAME: 'divider'
+      ORIENT: "${typeof ORIENT !== 'undefined' ? ORIENT : 'portrait'}"
+- tapOn:
+    point: '${output.mlPoint}'
+- extendedWaitUntil:
+    visible: 'Swap sides'
+    timeout: 4000

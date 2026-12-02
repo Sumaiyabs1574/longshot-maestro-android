@@ -1,0 +1,5 @@
+# No "Resume today's session?" sheet (no unfinished session).
+appId: com.targetvision.longshot
+---
+- assertNotVisible: '(?s)Resume today.s session\?.*'
+- assertNotVisible: 'RESUME'

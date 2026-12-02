@@ -1,0 +1,5 @@
+# START NEW -> previous session discarded, empty Choosing.
+appId: com.targetvision.longshot
+---
+- tapOn: 'START NEW'
+- runFlow: assertChoosingOpen.yaml

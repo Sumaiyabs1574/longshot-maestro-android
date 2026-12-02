@@ -1,0 +1,11 @@
+# Browse Preview of an unselected item at 8 of 8: the footer ends in "Selection full" and SELECT is shown
+# but disabled.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '.*[0-9]+ of [0-9]+.*Selection full'
+    timeout: 30000
+- assertVisible: '(?s).*\n8 of 8 selected'
+- assertVisible:
+    text: 'SELECT'
+    enabled: false

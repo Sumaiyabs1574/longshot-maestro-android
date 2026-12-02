@@ -1,0 +1,8 @@
+# The "How to Connect" instructions screen.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: 'Turn On Your Camera'
+    timeout: 10000
+- assertVisible: 'Locate the Wi-Fi Name'
+- assertVisible: 'Open Wi-Fi Settings on Your Device'

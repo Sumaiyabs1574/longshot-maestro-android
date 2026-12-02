@@ -1,0 +1,9 @@
+# Opens Longshot like a brand-new install.
+# Maestro grants ALL permissions by default, so we unset them; otherwise no pop-up appears.
+appId: com.targetvision.longshot
+---
+- launchApp:
+    clearState: true
+    stopApp: true
+    permissions:
+      all: unset

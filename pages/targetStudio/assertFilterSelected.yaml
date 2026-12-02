@@ -1,0 +1,6 @@
+# Longshot filter env: FILTER is the active one.
+appId: com.targetvision.longshot
+---
+- assertVisible:
+    text: '(?s)${FILTER}\nTab [1-4] of 4'
+    selected: true

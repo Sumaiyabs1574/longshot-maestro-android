@@ -1,0 +1,8 @@
+# The typed value env: VALUE is shown in its field and no validation message is shown.
+# VALUE is matched literally (regex characters such as . are escaped).
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: valueRegex.js
+- assertVisible: '${output.valueRe}'
+- assertNotVisible: '(?i).*(invalid|not valid|error|must be|enter a valid).*'

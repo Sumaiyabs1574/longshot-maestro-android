@@ -1,0 +1,5 @@
+# Leaves split view: divider -> Action Menu -> "Close" (LONG-1763; was "Close selfie"). Only taps when the menu showed
+# up, so a clean-up step cannot fail here; flows that need split closed check it afterwards.
+appId: com.targetvision.longshot
+---
+- runFlow: ../multiLens/closeSplitView.yaml

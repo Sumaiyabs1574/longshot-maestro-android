@@ -1,0 +1,5 @@
+# The Resume sheet lists an item of env: TYPE ('Photo' | 'Video'); items read "<name>\n<type>".
+# A video row adds its length: "<name>\nVideo · 0:16" (seen 2026-11-11), so anything after " · " is allowed.
+appId: com.targetvision.longshot
+---
+- assertVisible: '(?s).*\n${TYPE}( · .*)?'

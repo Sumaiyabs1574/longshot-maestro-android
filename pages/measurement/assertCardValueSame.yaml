@@ -1,0 +1,13 @@
+# The value row of env: OPTION is still THE SAME as the one kept by rememberCardValue.yaml (env: VAR).
+# Same card reading as assertCardValueChanged.yaml. Fails if the row is gone.
+appId: com.targetvision.longshot
+---
+- waitForAnimationToEnd:
+    timeout: 2000
+- runScript:
+    file: cardRowRegex.js
+- copyTextFrom:
+    text: '${output.cardRe}'
+- runScript:
+    file: cardRowValue.js
+- assertTrue: ${output.cardRowValue != '' && output.cardRowValue == output[VAR]}

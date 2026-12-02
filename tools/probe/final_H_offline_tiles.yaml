@@ -1,0 +1,11 @@
+appId: com.targetvision.longshot
+---
+- assertVisible:
+    text: 'Camera 6, Offline'
+    enabled: false
+- assertVisible:
+    text: 'Camera 7, Offline'
+    enabled: false
+- assertNotVisible:
+    text: 'Camera 7, Offline'
+    enabled: true

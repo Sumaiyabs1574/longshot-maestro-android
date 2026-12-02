@@ -1,0 +1,10 @@
+# Target Studio's state after the camera permission was denied: a message with Settings and Cancel.
+# VERIFY: texts not seen on device yet (the permission was granted during mapping); the camera Shooter View
+# banner reads "Camera permission denied · Open Settings", so the same wording is accepted.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '(?i).*camera.*(permission|access).*'
+    timeout: 10000
+- assertVisible: '(?i).*settings.*'
+- assertVisible: '(?i)cancel|not now|close'

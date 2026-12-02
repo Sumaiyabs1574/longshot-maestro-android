@@ -1,0 +1,6 @@
+# Download icon in the selection header (2nd icon: Favorite, DOWNLOAD, Share, Delete; no label, tapped by position).
+# Saves the selected media to the phone gallery (images -> /sdcard/Pictures, videos -> /sdcard/Movies, checked on device).
+appId: com.targetvision.longshot
+---
+- tapOn:
+    point: '72%,6%'

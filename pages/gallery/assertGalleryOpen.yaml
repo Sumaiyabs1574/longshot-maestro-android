@@ -1,0 +1,12 @@
+# The Gallery is open: its tab bar (All / Image / Video / Favorites) is shown when there is media.
+# An EMPTY Gallery exposes nothing to accessibility, so we also require that neither the camera stream
+# ("Frame Correction") nor the home / Camera tab (OPEN / SCAN) is on screen any more.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: 'Favorites'
+    timeout: 10000
+    optional: true
+- extendedWaitUntil:
+    notVisible: 'OPEN|SCAN|Frame Correction'
+    timeout: 10000

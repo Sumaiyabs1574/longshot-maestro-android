@@ -1,0 +1,6 @@
+# A camera tile with this name is on the Camera tab. Pass the name with env: CAMERA_NAME
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '${CAMERA_NAME}'
+    timeout: 30000

@@ -1,0 +1,28 @@
+# The More tab shows every item in English: Preferences (Language = English, Export Measurement Data, Enable
+# Camera Audio, Stream Stats, Transfer Legacy Media + Import), Others (Longshot Advisor Portal, Request
+# Translation, Report a Bug) and "Version: x.y.z (build)". The three switches are OFF by default.
+appId: com.targetvision.longshot
+name: "MORE-01 More page shows all items"
+tags: [more-menu, smoke, pixel-check]
+---
+- runFlow: ../../../pages/more/resetLanguage.yaml
+- runFlow:
+    file: ../../../pages/more/assertMoreTexts.yaml
+    env:
+      LANG: en
+- runFlow:
+    file: ../../../pages/more/assertSwitch.yaml
+    env:
+      SWITCH: export
+      STATE: 'off'
+- runFlow:
+    file: ../../../pages/more/assertSwitch.yaml
+    env:
+      SWITCH: audio
+      STATE: 'off'
+- runFlow:
+    file: ../../../pages/more/assertSwitch.yaml
+    env:
+      SWITCH: stats
+      STATE: 'off'
+- takeScreenshot: MORE-01_more_page

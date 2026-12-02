@@ -1,0 +1,45 @@
+# Expanded card with Group Size + W/H ON; turning W/H OFF removes the W/H values from the card.
+# All card measurements are turned back ON at the end (assumed baseline).
+appId: com.targetvision.longshot
+name: "LONGSHOT-144 Disabled measurement removed from card"
+tags: [target-view, shot-marker-card, needs-camera, needs-longshot-wifi]
+onFlowComplete:
+  - runFlow: ../../../pages/shotMarkerCard/restoreCardMeasurements.yaml
+---
+- runFlow: ../../../pages/common/openTargetViewWithMeasurementAndShots.yaml
+- runFlow: ../../../pages/measurement/openMeasurementMenu.yaml
+- runFlow:
+    file: ../../../pages/shotMarkerCard/ensureOptionOn.yaml
+    env:
+      OPTION: 'Group Size'
+- runFlow:
+    file: ../../../pages/shotMarkerCard/ensureOptionOn.yaml
+    env:
+      OPTION: 'Group W/H'
+- runFlow: ../../../pages/measurement/closeMeasurementMenu.yaml
+- runFlow: ../../../pages/shotMarkerCard/expandCardIfCollapsed.yaml
+- runFlow:
+    file: ../../../pages/shotMarkerCard/assertCardShowsMeasurement.yaml
+    env:
+      MEASUREMENT: 'Group W/H'
+# 1. Disable Group Width/Height -> W/H is disabled
+- runFlow: ../../../pages/measurement/openMeasurementMenu.yaml
+- runFlow:
+    file: ../../../pages/measurement/toggleOption.yaml
+    env:
+      OPTION: 'Group W/H'
+- runFlow:
+    file: ../../../pages/measurement/assertOptionOff.yaml
+    env:
+      OPTION: 'Group W/H'
+- runFlow: ../../../pages/measurement/closeMeasurementMenu.yaml
+# 2. Observe the expanded card -> W/H values removed immediately
+- runFlow: ../../../pages/shotMarkerCard/expandCardIfCollapsed.yaml
+- runFlow:
+    file: ../../../pages/shotMarkerCard/assertCardHidesMeasurement.yaml
+    env:
+      MEASUREMENT: 'Group W/H'
+- runFlow:
+    file: ../../../pages/shotMarkerCard/assertCardShowsMeasurement.yaml
+    env:
+      MEASUREMENT: 'Group Size'

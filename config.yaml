@@ -1,0 +1,9 @@
+# Workspace config for the project root (Maestro Studio's "Run all", and "maestro test ." from here).
+# Runs every flow under tests/ and its subfolders except 04.target_studio. pages/ holds helper subflows
+# called by the tests, not tests themselves, so it is not included.
+# A pattern starting with "!" removes matches. To skip another folder add e.g.  - "!tests/00.wifi_journey/**"
+# Keep only flows and this file as .yaml: Studio loads every other .yaml in the project as a flow
+# (that is why the variables file is .env.example and the regression list is regression.cfg).
+flows:
+  - "tests/**"
+  - "!tests/04.target_studio/**"

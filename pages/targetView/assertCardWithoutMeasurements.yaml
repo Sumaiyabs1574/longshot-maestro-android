@@ -1,0 +1,10 @@
+# Group Shot Marker Card with Group Size, Group W/H and Adjustment to Zero all OFF.
+# The card STAYS (confirmed as intended, 2026-11-09): only its header "<shots>\nG<n> <distance>\n<PoA count>"
+# (e.g. "3\nG1 100 YD\n1") and NOTE, no measurement rows.
+# The pattern must match the whole card text, so any value/unit row after the PoA count makes it fail.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '\d+\nG\d+ [^\n]+\n\d+\n?'
+    timeout: 10000
+- assertVisible: 'NOTE'

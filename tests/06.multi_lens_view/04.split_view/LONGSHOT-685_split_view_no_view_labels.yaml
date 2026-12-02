@@ -1,0 +1,32 @@
+# LONGSHOT-685 (LONG-1763): Split view from the preview: Target View top, phone view bottom, divider, no view labels (text asserts).
+# Tap points: pages/multiLens/mlPoint.js - worked out from the Figma, NOT measured on the phone yet (tag
+# needs-measure). Readable checks: the Action Menu items are text, so the menu proves split view and which phone
+# view is open; panes and the preview have no labels, so they are checked with pixel compares (pixelcheck.bat
+# must run) and screenshots.
+appId: com.targetvision.longshot
+name: 'LONGSHOT-685 Split view shows Target View and the phone view with no view labels'
+tags: [multi-lens-view, long-1763, split-view, visual-check, needs-camera, needs-longshot-wifi, needs-measure]
+onFlowComplete:
+  - runFlow:
+      when:
+        true: ${output.splitOpen}
+      file: ../../../pages/multiLens/closeSplitView.yaml
+---
+- runFlow: ../../../pages/multiLens/startTargetViewShooter.yaml
+# 1. Preview -> split view -> both halves live
+- runFlow:
+    file: ../../../pages/multiLens/openSplitView.yaml
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'Target View top half, Shooter View bottom half, divider'
+- runFlow: ../../../pages/feedDisplay/watchFeed.yaml
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'both halves still live 10 s later'
+# 2. No view labels on the panes
+- assertNotVisible: '(?i)target view'
+- assertNotVisible: '(?i)shooter view'
+- assertNotVisible: '(?i)range view'
+- runFlow: ../../../pages/multiLens/closeSplitView.yaml

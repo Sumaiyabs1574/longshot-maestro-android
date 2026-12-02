@@ -1,0 +1,9 @@
+# NOT USED: the card never shows a colour name, so this check (env GROUP = a colour, e.g. 'Red') cannot
+# match on app 5.4.5. The card identifier is the group label "G<n>" (creation order) with a coloured dot.
+# Use ../targetView/assertGroupShots.yaml, assertGroupCardExpanded.yaml / assertGroupCardCollapsed.yaml
+# (label and state) and a screenshot for the colour.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '(?i).*${GROUP}.*'
+    timeout: 5000

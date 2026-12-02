@@ -1,0 +1,21 @@
+# Adjustment to Zero with no markers and with a single marker: handled gracefully, no crash.
+appId: com.targetvision.longshot
+name: "LONGSHOT-122 Adjustment to Zero with insufficient markers"
+tags: [target-view, adjustment-to-zero, needs-camera, needs-longshot-wifi, visual-check]
+---
+- runFlow: ../../../pages/common/openTargetViewWithMeasurement.yaml
+# 1-2. No shot markers -> no adjustment displayed
+- runFlow:
+    file: ../../../pages/measurement/assertCardRowHidden.yaml
+    env:
+      OPTION: 'Adjustment to Zero'
+# 3. Place only one marker
+- runFlow:
+    file: ../../../pages/targetView/placeShotMarker.yaml
+    env:
+      POINT: '46%,46%'
+# 4. Values calculated or hidden as per design
+- takeScreenshot: LONGSHOT-122_single_marker
+# Visual check: adjustment either shows a value for the single shot or is hidden; no NaN / glitch
+# 5. App stability -> still on the stream with Measurement Active
+- runFlow: ../../../pages/measurement/assertMeasurementActive.yaml

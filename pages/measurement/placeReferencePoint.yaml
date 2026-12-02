@@ -1,0 +1,8 @@
+# Taps the feed to place the next Reference Point. Pass env: POINT
+# VERIFY: if the wizard needs a "Next" tap between points, add it here.
+appId: com.targetvision.longshot
+---
+- tapOn:
+    point: '${POINT}'
+- waitForAnimationToEnd:
+    timeout: 2000

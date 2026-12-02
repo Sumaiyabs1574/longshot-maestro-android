@@ -1,0 +1,43 @@
+# Shot markers are hidden while blinking and come back when it stops (seen 2026-11-10: markers, toolbar and
+# Shooter View button are hidden during the blink).
+# The markers are drawn on the feed and are not in the accessibility tree, so they are checked by PIXELS
+# (pages/common/pixelCheck.yaml, helper tools/pixelcheck): the flow itself passes or fails, no screenshot review.
+#   - the 3 green marker discs (white number inside) must be found at the tapped spots before and after;
+#   - while blinking NO marker disc may be found, and the camera picture must be on screen (so a black or
+#     still-loading feed cannot pass as "markers hidden").
+# Infinite Blink is turned on first so the blink cannot run out before the "hidden" check (the timed 10 s
+# blink can end during startBlinking's own checks, see LONGSHOT-200); settings are put back in onFlowComplete.
+appId: com.targetvision.longshot
+name: "LONGSHOT-201 Auto-hide shot markers during blinking"
+tags: [target-view, blinker, needs-camera, needs-longshot-wifi, pixel-check]
+onFlowComplete:
+  - runFlow: ../../../pages/blinker/restoreBlinkerDefaults.yaml
+---
+- runFlow: ../../../pages/common/openTargetViewWithShots.yaml
+# Precondition: 3 markers on the feed at the tapped spots
+- runFlow:
+    file: ../../../pages/common/pixelCheck.yaml
+    env:
+      LABEL: '3 markers before blinking'
+      PX: 'markers count=3 at=46%,46%|54%,48%|50%,54% timeout=3000'
+- runFlow: ../../../pages/blinker/openBlinkerPanel.yaml
+- runFlow:
+    file: ../../../pages/blinker/ensureOptionOn.yaml
+    env:
+      OPTION: 'Infinite Blink'
+- runFlow: ../../../pages/blinker/closeBlinkerPanel.yaml
+# 1. Start blinking -> markers hidden
+- runFlow: ../../../pages/blinker/startBlinking.yaml
+- runFlow:
+    file: ../../../pages/common/pixelCheck.yaml
+    env:
+      LABEL: 'no marker while blinking'
+      PX: 'markers count=0 samples=3'
+- runFlow: ../../../pages/blinker/assertBlinking.yaml
+# 2. Stop blinking -> markers visible again, at the same spots
+- runFlow: ../../../pages/blinker/stopBlinking.yaml
+- runFlow:
+    file: ../../../pages/common/pixelCheck.yaml
+    env:
+      LABEL: '3 markers back at the same spots'
+      PX: 'markers count=3 at=46%,46%|54%,48%|50%,54% timeout=3000'

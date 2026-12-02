@@ -1,0 +1,32 @@
+# FR-4.2: switching to the second camera and back to the first.
+appId: com.targetvision.longshot
+name: "MC-12 Switch back to the first camera from the drop-down"
+tags: [multi-camera, camera, needs-camera, needs-longshot-wifi, needs-2-cameras, visual-check]
+env:
+  CAMERAS: '2'
+---
+- runScript: ../../../pages/common/cameras.js
+- runFlow: ../../../pages/multiCamera/openMultiCameraTab.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/openCameraByName.yaml
+    env:
+      CAMERA_NAME: '${output.CAMERA_1}'
+# 1. To the second camera
+- runFlow:
+    file: ../../../pages/feedDisplay/switchCamera.yaml
+    env:
+      TO: 'second'
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'live feed of the second camera'
+# 2. Back to the first camera
+- runFlow:
+    file: ../../../pages/feedDisplay/switchCamera.yaml
+    env:
+      TO: 'first'
+- runFlow: ../../../pages/cameraTab/assertLiveFeed.yaml
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'live feed of the first camera again'

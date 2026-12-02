@@ -1,0 +1,63 @@
+# The other tabs follow the app language too:
+#   Gallery tab - the filter tabs (All / Image / Video / Favorites) are in LANG.
+#   Camera tab  - no English text left (Wi-Fi messages and buttons, the Target Studio card). Its texts depend
+#                 on the Wi-Fi state, so only "English is gone" is checked there.
+#   env LANG = esMX | esES | vi | zh | ko | de | fr | it
+# Ends on the More tab.
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: strings.js
+    env:
+      LANG: ${LANG}
+# Gallery: second icon of the bottom navigation (no label, by position; tapGalleryTab.yaml waits for English
+# camera-list texts, so it is not used here)
+- tapOn:
+    point: '50%,94%'
+- extendedWaitUntil:
+    visible: ${output.more.galleryAll}
+    timeout: 10000
+    label: 'Gallery "All" tab in ${LANG}'
+- assertVisible:
+    text: ${output.more.galleryImage}
+    label: 'Gallery "Image" tab in ${LANG}'
+- assertVisible:
+    text: ${output.more.galleryVideo}
+    label: 'Gallery "Video" tab in ${LANG}'
+- assertVisible:
+    text: ${output.more.galleryFavorites}
+    label: 'Gallery "Favorites" tab in ${LANG}'
+- assertNotVisible:
+    text: ${output.moreEn.galleryAll}
+    label: 'English "All" gone (${LANG})'
+- assertNotVisible:
+    text: ${output.moreEn.galleryFavorites}
+    label: 'English "Favorites" gone (${LANG})'
+- takeScreenshot: 'gallery_${LANG}'
+# Camera tab
+- runFlow: ../cameraTab/openCameraTab.yaml
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 'camera_tab_${LANG}'
+- assertNotVisible:
+    text: ${output.camEn.enableWifi}
+    label: 'English "Enable Wi-Fi" gone (${LANG})'
+- assertNotVisible:
+    text: ${output.camEn.wifiHint}
+    label: 'English Wi-Fi message gone (${LANG})'
+- assertNotVisible:
+    text: ${output.camEn.goToSettings}
+    label: 'English "GO TO SETTINGS" gone (${LANG})'
+- assertNotVisible:
+    text: ${output.camEn.howToConnect}
+    label: 'English "HOW TO CONNECT" gone (${LANG})'
+- assertNotVisible:
+    text: ${output.camEn.scanNow}
+    label: 'English "SCAN NOW" gone (${LANG})'
+- assertNotVisible:
+    text: ${output.camEn.studioHint}
+    label: 'English Target Studio text "Pick from your gallery..." gone (${LANG})'
+- assertNotVisible:
+    text: ${output.camEn.studioStart}
+    label: 'English "START" gone (${LANG})'
+- runFlow: openMoreTab.yaml

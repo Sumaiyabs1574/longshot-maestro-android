@@ -1,0 +1,7 @@
+# Phone tab -> "Phone gallery" -> Android Photo Picker (com.google.android.photopicker).
+appId: com.targetvision.longshot
+---
+- tapOn: 'Phone gallery'
+- extendedWaitUntil:
+    visible: 'Media grid'
+    timeout: 10000

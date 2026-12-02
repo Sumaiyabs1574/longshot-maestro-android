@@ -1,0 +1,6 @@
+# Records a short video (~10 s) and stops it. Used to create a video for Gallery tests.
+appId: com.targetvision.longshot
+---
+- runFlow: startRecording.yaml
+- runFlow: ../feedDisplay/watchFeed.yaml
+- runFlow: stopRecording.yaml

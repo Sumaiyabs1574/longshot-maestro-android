@@ -1,0 +1,6 @@
+# Review currently shows the item remembered under env: KEY (rememberPreviewName / rememberReviewName).
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '(?s)Your selection\n${output.tsNames[KEY]}.*'
+    timeout: 5000

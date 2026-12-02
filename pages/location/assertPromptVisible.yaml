@@ -1,0 +1,7 @@
+# Android system dialog: "Allow <app> to access this device's location?"
+# VERIFY wording with Maestro Studio (differs a little by Android version/brand).
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '(?i).*access this device.s location.*'
+    timeout: 10000

@@ -1,0 +1,4 @@
+# Taps the connected Wi-Fi name on the Camera tab. Pass the name with env: WIFI_NAME
+appId: com.targetvision.longshot
+---
+- tapOn: '${WIFI_NAME}'

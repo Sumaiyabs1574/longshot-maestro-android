@@ -1,0 +1,20 @@
+# Resize mode drag from FROM to TO ('x%,y%'): the preview body moves it, a corner resizes it.
+# Holds HOLD (the preview centre) first to enter resize mode, then a slow 4 s swipe (this app ignores fast drags
+# on things it moves, like shot markers), then taps outside to leave resize mode.
+# TODO(measure): the Figma says letting go also leaves resize mode; if a swipe after the hold does not move the
+# preview on the phone, replace the hold + swipe with one slow swipe from FROM.
+# env: HOLD, FROM, TO, ORIENT
+appId: com.targetvision.longshot
+---
+- longPressOn:
+    point: '${HOLD}'
+- swipe:
+    start: '${FROM}'
+    end: '${TO}'
+    duration: 4000
+- waitForAnimationToEnd:
+    timeout: 1500
+- runFlow:
+    file: tapOutside.yaml
+    env:
+      ORIENT: "${typeof ORIENT !== 'undefined' ? ORIENT : 'portrait'}"

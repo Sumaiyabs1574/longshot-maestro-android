@@ -1,0 +1,34 @@
+# LONGSHOT-686 (LONG-1763): The divider opens the Action Menu with Switch to Range View, Swap sides and Close (no "Close selfie").
+# Tap points: pages/multiLens/mlPoint.js - worked out from the Figma, NOT measured on the phone yet (tag
+# needs-measure). Readable checks: the Action Menu items are text, so the menu proves split view and which phone
+# view is open; panes and the preview have no labels, so they are checked with pixel compares (pixelcheck.bat
+# must run) and screenshots.
+appId: com.targetvision.longshot
+name: 'LONGSHOT-686 Tapping the divider opens the Action Menu on the Target View side'
+tags: [multi-lens-view, long-1763, split-view, action-menu, visual-check, needs-camera, needs-longshot-wifi, needs-measure]
+onFlowComplete:
+  - runFlow:
+      when:
+        true: ${output.splitOpen}
+      file: ../../../pages/multiLens/closeSplitView.yaml
+---
+- runFlow: ../../../pages/multiLens/startTargetViewShooter.yaml
+- runFlow:
+    file: ../../../pages/multiLens/openSplitView.yaml
+# 1. Tap the divider -> menu with its three items
+- runFlow: ../../../pages/multiLens/openActionMenu.yaml
+- assertVisible: 'Switch to Range View'
+- assertVisible: 'Swap sides'
+- assertVisible: 'Close'
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'Action Menu on the Target View side'
+# 2. No "Close selfie"
+- assertNotVisible: 'Close selfie'
+# 3. Close the menu -> split view stays (the menu opens again)
+- runFlow: ../../../pages/multiLens/closeActionMenu.yaml
+- runFlow: ../../../pages/multiLens/openActionMenu.yaml
+- tapOn: 'Close'
+- waitForAnimationToEnd:
+    timeout: 2500

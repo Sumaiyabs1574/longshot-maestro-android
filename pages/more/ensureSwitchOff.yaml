@@ -1,0 +1,23 @@
+# Turns one More page switch OFF if it is ON, then checks it is OFF.  env SWITCH = export | audio | stats
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: switchPoint.js
+    env:
+      SWITCH: ${SWITCH}
+- runScript:
+    file: ../common/pixelCheck.js
+    env:
+      PX: 'colour at=${output.sw.thumb} is=orange'
+      LABEL: '${output.sw.label}_probe_ON'
+- runFlow:
+    when:
+      true: ${output.px.ok}
+    file: toggleSwitch.yaml
+    env:
+      SWITCH: ${SWITCH}
+- runFlow:
+    file: assertSwitch.yaml
+    env:
+      SWITCH: ${SWITCH}
+      STATE: 'off'

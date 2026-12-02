@@ -1,0 +1,4 @@
+# The active ruler shows neutral 0 (ruler label reads "<tool>, 0°" or "<tool>, 0").
+appId: com.targetvision.longshot
+---
+- assertVisible: '(Straighten|Vertical perspective|Horizontal perspective), 0°?'

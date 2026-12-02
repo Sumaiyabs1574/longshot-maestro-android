@@ -1,0 +1,11 @@
+# Opens the app with the camera permission revoked (all others granted), so Target Studio's Camera asks for it.
+# After an earlier denial Android may not ask again (don't-ask-again): run_folder.bat resets that with
+# reset_camera_permission.bat before a run.
+appId: com.targetvision.longshot
+---
+- launchApp:
+    stopApp: true
+    permissions:
+      all: allow
+      camera: unset
+- runFlow: ../common/rotateToPortrait.yaml

@@ -1,0 +1,28 @@
+# The shot timeline in the Blinker panel lists shots latest -> oldest.
+# OPEN POINT (2026-11-10, app 5.4.5): the timeline shows the OLDEST snapshot on the left and the newest on the
+# right (times rising left to right), i.e. oldest -> latest. The panel is not readable by Maestro, so the order
+# is a screenshot check; compare it with the Qase expectation (latest first).
+appId: com.targetvision.longshot
+name: "LONGSHOT-195 Shot timeline latest-to-oldest"
+tags: [target-view, blinker, needs-camera, needs-longshot-wifi, visual-check]
+---
+- runFlow: ../../../pages/common/openTargetViewWithShots.yaml
+- runFlow:
+    file: ../../../pages/blinker/takeSnapshots.yaml
+    env:
+      COUNT: '3'
+# 1. Open the Blinker Shot panel -> timeline shown
+- runFlow: ../../../pages/blinker/openBlinkerPanel.yaml
+# 2. All available shots are displayed (3)
+- runFlow:
+    file: ../../../pages/blinker/assertTimelineHasShot.yaml
+    env:
+      SHOT: '3 snapshots with their times'
+# 3. Latest shot first, older shots after it
+- runFlow:
+    file: ../../../pages/blinker/assertTimelineOrder.yaml
+    env:
+      NEWER: 'the latest snapshot'
+      OLDER: 'the older ones'
+      EXPECT: 'left'
+- runFlow: ../../../pages/blinker/closeBlinkerPanel.yaml

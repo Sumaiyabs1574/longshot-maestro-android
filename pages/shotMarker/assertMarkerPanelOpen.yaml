@@ -1,0 +1,15 @@
+# Marker panel ("Shot Marker Settings") is open and shows Colour, Opacity, Marker Size, Numbering and Close.
+# Builds with the LONG-1777 labels show the title and controls (Red..Purple selected, "50%, OPACITY",
+# "10, MARKER SIZE", CONTINUOUS / PER GROUP selected, Close); older builds (app 5.4.5) hid the whole tree,
+# so the toolbar being covered was the check (../common/assertPanelOpen.yaml handles both).
+# The screenshot stays for the drawn look of the controls (../common/visualCheck.yaml).
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: ../common/assertPanelOpen.yaml
+    env:
+      TITLE: '(?s)Shot Marker Settings.*'
+- runFlow:
+    file: ../common/visualCheck.yaml
+    env:
+      LABEL: 'marker panel Colour Opacity Size Numbering Close'

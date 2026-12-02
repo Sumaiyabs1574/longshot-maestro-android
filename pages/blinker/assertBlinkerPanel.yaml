@@ -1,0 +1,19 @@
+# The Blinker Shot Settings sheet is open with its controls. On app 5.4.5 (2026-11-10) it holds:
+# title "Blinker Shot Settings" + info icon + X; DURATION + info, a timer icon and an Infinite ("oo") icon, and a
+# 5-20 s slider (default 10); CAPTURE ON MARK + info and a switch; the snapshot timeline (time + thumbnail
+# each, oldest left; "--:--:--" and an empty picture when there are none). There is NO Intensity and NO
+# Repetition control, and no "Infinite Blink" text: Infinite is the "oo" icon.
+# Checks it is open (title on labelled builds, UI tree hidden on older ones: ../common/assertPanelOpen.yaml)
+# and saves a screenshot <flow>_check<n>_<LABEL> to check the controls by eye. Optional env LABEL.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: ../common/assertPanelOpen.yaml
+    env:
+      TITLE: '(?s)Blinker Shot Settings.*'
+- runScript:
+    file: panelLabel.js
+- runFlow:
+    file: ../common/visualCheck.yaml
+    env:
+      LABEL: '${output.panelLabel}'

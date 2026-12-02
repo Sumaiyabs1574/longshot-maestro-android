@@ -1,0 +1,5 @@
+appId: com.targetvision.longshot
+---
+- assertVisible: '(?i)while using the app'
+- assertVisible: '(?i)only this time'
+- assertVisible: '(?i)don.t allow'

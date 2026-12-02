@@ -1,0 +1,34 @@
+# First long-press on Capture asks for screen recording; after allowing, the video records, saves and plays.
+# Qase duplicates: LONGSHOT-62 (same case)
+appId: com.targetvision.longshot
+name: "LONGSHOT-170 Screen recording permission prompt (first use)"
+tags: [target-view, live-capture, needs-camera, needs-longshot-wifi, manual-step, visual-check]
+---
+# Fresh app data so recording has never been allowed
+- runFlow: ../../../pages/capture/launchFreshWithPermissions.yaml
+- runFlow: ../../../pages/cameraTab/openCameraTab.yaml
+- runFlow: ../../../pages/cameraTab/openFirstCamera.yaml
+- runFlow: ../../../pages/cameraTab/assertLiveFeed.yaml
+# 1. Tap and hold Capture -> screen recording permission prompt
+- runFlow: ../../../pages/capture/longPressCapture.yaml
+- runFlow: ../../../pages/capture/assertScreenRecordPrompt.yaml
+# 2. Select "record screen only" -> permission granted
+- runFlow: ../../../pages/capture/allowScreenRecording.yaml
+# 3. Video recording starts immediately
+- runFlow: ../../../pages/capture/assertRecording.yaml
+# 4. Stop recording -> stops
+- runFlow: ../../../pages/feedDisplay/watchFeed.yaml
+- runFlow: ../../../pages/capture/stopRecording.yaml
+# 5. Gallery -> video saved and visible
+- runFlow: ../../../pages/common/openGallery.yaml
+- runFlow:
+    file: ../../../pages/gallery/selectGalleryTab.yaml
+    env:
+      TAB: 'Videos'
+- runFlow: ../../../pages/gallery/assertGalleryNotEmpty.yaml
+# 6. Play the video -> plays without sound
+- runFlow: ../../../pages/gallery/openLatestMedia.yaml
+- runFlow: ../../../pages/gallery/playVideo.yaml
+- takeScreenshot: LONGSHOT-170_video_playing
+# Visual check: the recorded video plays.
+# MANUAL: listen while it plays -> no sound

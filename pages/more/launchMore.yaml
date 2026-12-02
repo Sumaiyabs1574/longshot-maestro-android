@@ -1,0 +1,5 @@
+# Opens Longshot (without clearing its data) and goes to the More tab.
+appId: com.targetvision.longshot
+---
+- launchApp
+- runFlow: openMoreTab.yaml

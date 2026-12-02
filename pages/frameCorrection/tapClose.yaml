@@ -1,0 +1,6 @@
+# Leaves Frame Correction without confirming (X button, accessibility label "Close").
+appId: com.targetvision.longshot
+---
+- tapOn: 'Close'
+- waitForAnimationToEnd:
+    timeout: 3000

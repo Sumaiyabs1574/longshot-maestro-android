@@ -1,0 +1,40 @@
+# Group Size distance unit Inches: selected, highlighted and used in the card.
+# IN is the default, so CM is picked first to make the selection visible; defaults restored at the end.
+appId: com.targetvision.longshot
+name: "LONGSHOT-99 Select Inches unit for Group Size"
+tags: [target-view, group-size, needs-camera, needs-longshot-wifi, visual-check]
+onFlowComplete:
+  - runFlow: ../../../pages/measurement/restoreMeasurementDefaults.yaml
+---
+- runFlow: ../../../pages/common/openTargetViewWithMeasurementAndShots.yaml
+# 1. Tap the measurement icon -> measurement options visible
+- runFlow: ../../../pages/measurement/openMeasurementMenu.yaml
+- runFlow:
+    file: ../../../pages/measurement/selectUnit.yaml
+    env:
+      OPTION: 'Group Size'
+      UNIT: 'CM'
+# 2. Select Inches -> IN selected
+- runFlow:
+    file: ../../../pages/measurement/selectUnit.yaml
+    env:
+      OPTION: 'Group Size'
+      UNIT: 'IN'
+# 3. IN highlighted
+- runFlow:
+    file: ../../../pages/measurement/assertUnitSelected.yaml
+    env:
+      OPTION: 'Group Size'
+      UNIT: 'IN'
+- runFlow:
+    file: ../../../pages/measurement/assertUnitNotSelected.yaml
+    env:
+      OPTION: 'Group Size'
+      UNIT: 'CM'
+- runFlow: ../../../pages/measurement/closeMeasurementMenu.yaml
+# 4. Shot marker card -> Group Size in inches
+- runFlow:
+    file: ../../../pages/measurement/assertCardValueUnit.yaml
+    env:
+      OPTION: 'Group Size'
+      UNIT: 'IN'

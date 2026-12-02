@@ -1,0 +1,14 @@
+# Taps the floating preview once: it dims and shows split view, switch camera and close (LONG-1763).
+# env: ORIENT; AT = preview centre when it is not at its default place.
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: mlPoint.js
+    env:
+      NAME: 'previewAt'
+      ORIENT: "${typeof ORIENT !== 'undefined' ? ORIENT : 'portrait'}"
+      AT: "${typeof AT !== 'undefined' ? AT : ''}"
+- tapOn:
+    point: '${output.mlPoint}'
+- waitForAnimationToEnd:
+    timeout: 1500

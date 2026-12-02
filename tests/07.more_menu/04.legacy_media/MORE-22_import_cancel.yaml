@@ -1,0 +1,24 @@
+# Transfer Legacy Media > Import opens "Transfer Legacy Media?" (message, Cancel, Confirm); Cancel closes it and
+# the More page stays as it was.
+appId: com.targetvision.longshot
+name: "MORE-22 Import legacy media - Cancel"
+tags: [more-menu, legacy-media]
+---
+- runFlow: ../../../pages/more/resetLanguage.yaml
+- runFlow:
+    file: ../../../pages/more/tapImport.yaml
+    env:
+      LANG: en
+- runFlow:
+    file: ../../../pages/more/assertTransferDialog.yaml
+    env:
+      LANG: en
+- takeScreenshot: MORE-22_transfer_dialog
+- runFlow:
+    file: ../../../pages/more/cancelTransfer.yaml
+    env:
+      LANG: en
+- runFlow:
+    file: ../../../pages/more/assertMoreTexts.yaml
+    env:
+      LANG: en

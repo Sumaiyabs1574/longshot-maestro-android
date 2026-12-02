@@ -1,0 +1,12 @@
+# After a long-press on a marker: if the app asks to confirm the deletion, confirm it.
+# If the marker is removed straight away nothing happens here.
+# TODO(selector): confirm button id, if such a confirmation exists.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    when:
+      visible: '(?i)delete|remove'
+    commands:
+      - tapOn: '(?i)delete|remove'
+      - waitForAnimationToEnd:
+          timeout: 2000

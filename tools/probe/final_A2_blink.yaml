@@ -1,0 +1,33 @@
+# LONG-1777 final build, area A2: Blinker button state, markers and Undo while blinking.
+# Starts in Target View with 3 shot markers.
+appId: com.targetvision.longshot
+---
+- runFlow: ../../pages/blinker/startBlinking.yaml
+- assertVisible:
+    id: 'blinker_button'
+    text: 'Blinker, Blinking'
+    optional: true
+- assertNotVisible:
+    id: 'shot_marker'
+    optional: true
+- assertNotVisible:
+    id: 'grid_overlay'
+    optional: true
+- assertVisible:
+    text: 'Undo'
+    enabled: false
+    optional: true
+- extendedWaitUntil:
+    visible:
+      id: 'blinker_button'
+      text: 'Blinker, Not blinking'
+    timeout: 30000
+    optional: true
+- assertVisible:
+    id: 'shot_marker'
+    text: 'Shot marker 1, .*'
+    optional: true
+- assertVisible:
+    text: 'Undo'
+    enabled: true
+    optional: true

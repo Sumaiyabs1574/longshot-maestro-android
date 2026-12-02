@@ -1,0 +1,31 @@
+# Per-camera settings: a Frame Correction made on Target 1 does not show up on Target 2.
+# Straighten and Vertical perspective at 0 are read from the rulers; the full frame (no crop) is a screenshot.
+# Target 1 / Target 2 of the Qase case = the first / second camera of the bench (output.CAMERA_1 / CAMERA_2 in
+# pages/common/cameras.js); the flow opens the first by name, and the CAMERAS panel on the feed switches by
+# position (first / second). Switching with the CAMERAS panel shows no "Resume Previous
+# Session?" prompt (only opening a camera from the Camera tab does), so each camera simply keeps its own values.
+appId: com.targetvision.longshot
+name: "MC-45 Frame Correction of one camera is not applied to the other camera"
+tags: [multi-camera, per-camera-settings, frame-correction, needs-camera, needs-longshot-wifi, needs-2-cameras, visual-check]
+env:
+  CAMERAS: '2'
+---
+- runScript: ../../../pages/common/cameras.js
+- runFlow: ../../../pages/multiCamera/openMultiCameraTab.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/openCameraByName.yaml
+    env:
+      CAMERA_NAME: '${output.CAMERA_1}'
+# 1. Corrections on Target 1, CONFIRM -> applied
+- runFlow:
+    file: ../../../pages/multiCamera/applyCameraCorrection.yaml
+    env:
+      KEY: 'T1'
+      DIRECTION: 'plus'
+      CROP: 'yes'
+# 2. Switch to Target 2, open Frame Correction -> Straighten and Vertical perspective 0, full frame
+- runFlow:
+    file: ../../../pages/feedDisplay/switchCamera.yaml
+    env:
+      TO: 'second'
+- runFlow: ../../../pages/multiCamera/assertNoCorrection.yaml

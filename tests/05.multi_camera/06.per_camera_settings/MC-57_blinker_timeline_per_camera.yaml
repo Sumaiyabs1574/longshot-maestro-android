@@ -1,0 +1,55 @@
+# Per-camera settings: each camera has its own Blinker timeline (3 snapshots on Target 1, 2 on Target 2).
+# The Blinker compares SNAPSHOTS, one per Blinker tap (shot markers are not snapshots unless Capture on Mark
+# is ON), so the "shots" of the Qase case are Blinker taps here (pages/blinker/takeSnapshots.yaml). With fewer
+# than 2 snapshots a tap shows a banner and does not blink: that is the readable proof of each camera's count.
+# The timeline itself is not readable by Maestro: screenshots of the open Blinker panel.
+# Target 1 / Target 2 of the Qase case = the first / second camera of the bench (output.CAMERA_1 / CAMERA_2 in
+# pages/common/cameras.js); the flow opens the first by name, and the CAMERAS panel on the feed switches by
+# position (first / second). Switching with the CAMERAS panel shows no "Resume Previous
+# Session?" prompt (only opening a camera from the Camera tab does), so each camera simply keeps its own values.
+appId: com.targetvision.longshot
+name: "MC-57 Blinker shot timeline is kept per camera"
+tags: [multi-camera, per-camera-settings, blinker, needs-camera, needs-longshot-wifi, needs-2-cameras, visual-check]
+env:
+  CAMERAS: '2'
+---
+- runScript: ../../../pages/common/cameras.js
+- runFlow: ../../../pages/multiCamera/openMultiCameraTab.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/openCameraByName.yaml
+    env:
+      CAMERA_NAME: '${output.CAMERA_1}'
+# 1. 3 snapshots on Target 1
+- runFlow:
+    file: ../../../pages/blinker/takeSnapshots.yaml
+    env:
+      COUNT: '3'
+# 2. Switch to Target 2: its first tap does not blink (its timeline starts empty), the second one does;
+#    then the Blinker panel -> only the 2 Target 2 snapshots
+- runFlow:
+    file: ../../../pages/feedDisplay/switchCamera.yaml
+    env:
+      TO: 'second'
+- runFlow: ../../../pages/blinker/tapBlinkerIcon.yaml
+- runFlow: ../../../pages/blinker/assertNoShotsPrompt.yaml
+- runFlow:
+    file: ../../../pages/blinker/takeSnapshots.yaml
+    env:
+      COUNT: '1'
+- runFlow: ../../../pages/blinker/openBlinkerPanel.yaml
+- runFlow:
+    file: ../../../pages/blinker/assertTimelineHasShot.yaml
+    env:
+      SHOT: 'only the 2 snapshots of Target 2'
+- runFlow: ../../../pages/blinker/closeBlinkerPanel.yaml
+# 3. Switch back to Target 1, Blinker panel -> the 3 Target 1 snapshots, none from Target 2
+- runFlow:
+    file: ../../../pages/feedDisplay/switchCamera.yaml
+    env:
+      TO: 'first'
+- runFlow: ../../../pages/blinker/openBlinkerPanel.yaml
+- runFlow:
+    file: ../../../pages/blinker/assertTimelineHasShot.yaml
+    env:
+      SHOT: 'the 3 snapshots of Target 1 and none of Target 2'
+- runFlow: ../../../pages/blinker/closeBlinkerPanel.yaml

@@ -1,0 +1,21 @@
+# Blinker keeps the current feed zoom; zoom/pan allowed while blinking; final zoom kept after stop.
+# Pinch-zoom cannot be done by Maestro: those steps are MANUAL.
+appId: com.targetvision.longshot
+name: "LONGSHOT-168 Blinker inherits the Target View zoom"
+tags: [target-view, blinker, needs-camera, needs-longshot-wifi, manual-step, visual-check]
+---
+# 1. Open the Target View -> loads
+- runFlow: ../../../pages/common/openTargetViewWithShots.yaml
+# 2. MANUAL: pinch to zoom the feed -> feed shows the selected zoom
+- runFlow: ../../../pages/blinker/startBlinking.yaml
+- takeScreenshot: LONGSHOT-168_blink_zoom
+# Visual check: the blink is shown at the same zoom as the feed had before blinking.
+# 3. MANUAL: while blinking, pinch-zoom again -> zoom and pan are allowed during blinking
+# 4. Stop the blinker by tapping the screen -> stops, final zoom/pan stays applied
+- runFlow:
+    file: ../../../pages/targetView/placeShotMarker.yaml
+    env:
+      POINT: '50%,40%'
+- runFlow: ../../../pages/blinker/assertNotBlinking.yaml
+- takeScreenshot: LONGSHOT-168_after_stop
+# Visual check: the feed keeps the last zoom/pan after the blink stopped.

@@ -1,0 +1,65 @@
+# Per-camera settings: Target 1 measured at 100 yd and Target 2 at 200 yd keep their own distance.
+# The distance is read from the Shot Marker Card header ("G1 100 YD"), so each camera gets shot markers too
+# (3 on Target 1, 2 on Target 2).
+# Target 1 / Target 2 of the Qase case = the first / second camera of the bench (output.CAMERA_1 / CAMERA_2 in
+# pages/common/cameras.js); the flow opens the first by name, and the CAMERAS panel on the feed switches by
+# position (first / second). Switching with the CAMERAS panel shows no "Resume Previous
+# Session?" prompt (only opening a camera from the Camera tab does), so each camera simply keeps its own values.
+appId: com.targetvision.longshot
+name: "MC-49 Each camera keeps its own Measurement Setup values"
+tags: [multi-camera, per-camera-settings, measurement-setup, needs-camera, needs-longshot-wifi, needs-2-cameras]
+env:
+  CAMERAS: '2'
+---
+- runScript: ../../../pages/common/cameras.js
+- runFlow: ../../../pages/multiCamera/openMultiCameraTab.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/openCameraByName.yaml
+    env:
+      CAMERA_NAME: '${output.CAMERA_1}'
+# 1. Measurement Setup on Target 1 at 100 yd -> Active
+- runFlow:
+    file: ../../../pages/common/setupMeasurement.yaml
+    env:
+      TARGET_DISTANCE: '100'
+- runFlow: ../../../pages/common/placeShotMarkers.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/assertCardDistance.yaml
+    env:
+      SHOTS: '3'
+      DISTANCE: '100'
+# 2. Switch to Target 2, Measurement Setup at 200 yd -> Active
+- runFlow:
+    file: ../../../pages/feedDisplay/switchCamera.yaml
+    env:
+      TO: 'second'
+- runFlow:
+    file: ../../../pages/common/setupMeasurement.yaml
+    env:
+      TARGET_DISTANCE: '200'
+- runFlow: ../../../pages/multiCamera/placeTwoShotMarkers.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/assertCardDistance.yaml
+    env:
+      SHOTS: '2'
+      DISTANCE: '200'
+# 3. Switch to Target 1 -> 100 yd
+- runFlow:
+    file: ../../../pages/feedDisplay/switchCamera.yaml
+    env:
+      TO: 'first'
+- runFlow:
+    file: ../../../pages/multiCamera/assertCardDistance.yaml
+    env:
+      SHOTS: '3'
+      DISTANCE: '100'
+# 4. Switch to Target 2 -> 200 yd
+- runFlow:
+    file: ../../../pages/feedDisplay/switchCamera.yaml
+    env:
+      TO: 'second'
+- runFlow:
+    file: ../../../pages/multiCamera/assertCardDistance.yaml
+    env:
+      SHOTS: '2'
+      DISTANCE: '200'

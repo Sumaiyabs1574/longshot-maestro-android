@@ -1,0 +1,7 @@
+# The More page is on screen, whatever the app language: its "Version: x.y.z (build)" line is visible.
+appId: com.targetvision.longshot
+---
+- runScript: strings.js
+- extendedWaitUntil:
+    visible: ${output.anyVersion}
+    timeout: 10000

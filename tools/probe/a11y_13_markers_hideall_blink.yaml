@@ -1,0 +1,46 @@
+# Probe for LONG-1777 build 2: shot markers by id and label-first text, hide-all state, and markers leaving
+# the tree during a blink. Starts in Target View with 3 shots (a11y_1 / a11y_9).
+appId: com.targetvision.longshot
+---
+- assertVisible:
+    id: 'shot_marker'
+    text: 'Shot marker 3, group G1, Green, x \d+%, y \d+%, size 10, opacity 50%'
+- assertVisible:
+    id: 'shot_marker'
+    text: 'Shot marker 1, .*'
+- assertNotVisible:
+    id: 'shot_marker'
+    text: 'Shot marker 4, .*'
+# negative control: a wrong colour must not match
+- assertNotVisible:
+    id: 'shot_marker'
+    text: 'Shot marker 3, group G1, Blue, .*'
+- assertVisible:
+    id: 'marker_settings_button'
+    text: 'Markers shown, .*'
+- longPressOn:
+    point: '27%,96%'
+- assertVisible:
+    id: 'marker_settings_button'
+    text: 'Markers hidden, .*'
+- assertNotVisible:
+    id: 'shot_marker'
+- longPressOn:
+    point: '27%,96%'
+- assertVisible:
+    id: 'shot_marker'
+    text: 'Shot marker 2, .*'
+# blink: markers and grid leave the tree, come back after
+- runFlow: ../../pages/blinker/tapBlinkerIcon.yaml
+- extendedWaitUntil:
+    notVisible:
+      id: 'shot_marker'
+    timeout: 3000
+- assertNotVisible:
+    id: 'grid_overlay'
+- runFlow: ../../pages/blinker/tapBlinkerIcon.yaml
+- extendedWaitUntil:
+    visible:
+      id: 'shot_marker'
+      text: 'Shot marker 1, .*'
+    timeout: 15000

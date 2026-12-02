@@ -1,0 +1,17 @@
+# All three More page switches OFF (their default). Opens the More tab first.
+appId: com.targetvision.longshot
+---
+- launchApp
+- runFlow: openMoreTab.yaml
+- runFlow:
+    file: ensureSwitchOff.yaml
+    env:
+      SWITCH: export
+- runFlow:
+    file: ensureSwitchOff.yaml
+    env:
+      SWITCH: audio
+- runFlow:
+    file: ensureSwitchOff.yaml
+    env:
+      SWITCH: stats

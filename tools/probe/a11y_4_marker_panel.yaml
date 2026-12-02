@@ -1,0 +1,4 @@
+# Probe for the LONG-1777 accessibility build: opens the Shot Marker Settings panel and leaves it open.
+appId: com.targetvision.longshot
+---
+- runFlow: ../../pages/shotMarker/openMarkerPanel.yaml

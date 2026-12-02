@@ -1,0 +1,18 @@
+# A sheet or panel over the stream is open (Shot Marker Settings, Blinker Shot Settings, CAMERAS panel).
+# env TITLE = a regex for the panel's own title, e.g. '(?s)Shot Marker Settings.*'.
+# App builds with the LONG-1777 labels show the panel's contents and keep the toolbar ("Frame Correction")
+# in the tree, so the title is the check. Older builds hid the whole UI tree while a panel was open, so
+# when no title shows, "Frame Correction" going away is the check, as before.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '${TITLE}'
+    timeout: 5000
+    optional: true
+- runFlow:
+    when:
+      notVisible: '${TITLE}'
+    commands:
+      - extendedWaitUntil:
+          notVisible: 'Frame Correction'
+          timeout: 3000

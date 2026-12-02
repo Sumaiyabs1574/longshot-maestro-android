@@ -1,0 +1,11 @@
+# After SAVE with edge values the app is still running and EITHER Measurement is Active (dialog gone,
+# Point-of-Aim counter shown) OR the dialog is still open (value refused). The app shows no validation text.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: 'Frame Correction|Reference Size'
+    timeout: 15000
+- runFlow:
+    when:
+      notVisible: 'Reference Size'
+    file: assertMeasurementActive.yaml

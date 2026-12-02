@@ -1,0 +1,28 @@
+# Puts the preview back in its default corner after a flow moved it, so the saved place does not leak into later
+# flows: camera button at BUTTON, drag the preview from AT to the far bottom left (the app keeps it on screen and
+# above the toolbar, so it lands in the default corner), close it. Size is not changed: flows that resize drag
+# the corner back themselves. env: BUTTON (camera button point now), AT (preview centre now), ORIENT
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: tapCameraButton.yaml
+    env:
+      ORIENT: "${typeof ORIENT !== 'undefined' ? ORIENT : 'portrait'}"
+      AT: '${BUTTON}'
+- runScript:
+    file: mlPoint.js
+    env:
+      NAME: 'farBottomLeft'
+      ORIENT: "${typeof ORIENT !== 'undefined' ? ORIENT : 'portrait'}"
+- runFlow:
+    file: dragInResizeMode.yaml
+    env:
+      HOLD: '${AT}'
+      FROM: '${AT}'
+      TO: '${output.mlPoint}'
+      ORIENT: "${typeof ORIENT !== 'undefined' ? ORIENT : 'portrait'}"
+- runFlow:
+    file: closePreview.yaml
+    env:
+      ORIENT: "${typeof ORIENT !== 'undefined' ? ORIENT : 'portrait'}"
+      AT: ''

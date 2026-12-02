@@ -1,0 +1,83 @@
+# Deletes the shot marker at env: POINT by dragging it onto the trash can.
+# On app 5.4.5 holding a marker shows a magnifier and a trash can at the bottom centre (50%,93%, in place of
+# the bottom bar); dropping the marker on it deletes it and the later markers re-index (old 3 becomes 2).
+# Releasing in place deletes nothing, and a plain long-press (longPressOnFeed.yaml) does nothing either.
+# Maestro cannot hold and then drag, so this is one slow straight swipe: about 70 px/s moves the finger
+# little enough for the app to see the hold first (checked by hand 2026-11-04: 12 s for ~950 px and 25 s for
+# ~1140 px both deleted; a 5 s swipe did not).
+# Maestro checks swipe points when it loads the flow and does not accept ${POINT} there, so each point a
+# flow uses is listed below; add a block for a new one. An unknown POINT fails.
+#   54%,48% LONGSHOT-45 | 46%,46% LONGSHOT-165 | 40%,62% LONGSHOT-188
+# POINT is a portrait feed point. With env LAYOUT=split each block has a twin with the start moved into the
+# camera panel (y - 584 px, see ../common/feedPoint.js); the trash can stays at 50%,93% (540,2239: a swipe
+# cannot mix pixels and %).
+# With env LAYOUT=landscape (only 54%,48%, the landscape shot2 point): the trash can is at 49%,85%
+# (1171,922; measured 2026-11-09) and the marker is about 420 px away, so 10 s is about 40 px/s.
+appId: com.targetvision.longshot
+---
+- assertTrue:
+    condition: ${['54%,48%', '46%,46%', '40%,62%'].indexOf(POINT) >= 0}
+    label: 'deleteMarker.yaml: no swipe listed for POINT ${POINT}'
+- evalScript: ${output.feedSplit = (typeof LAYOUT !== 'undefined' && String(LAYOUT).toLowerCase() == 'split')}
+- evalScript: ${output.feedLand = (typeof LAYOUT !== 'undefined' && String(LAYOUT).toLowerCase() == 'landscape')}
+- assertTrue:
+    condition: ${!output.feedLand || POINT == '54%,48%'}
+    label: 'deleteMarker.yaml: in landscape only 54%,48% is listed'
+- runFlow:
+    when:
+      true: ${output.feedLand}
+    commands:
+      - swipe:
+          start: '54%,48%'
+          end: '49%,85%'
+          duration: 10000
+- runFlow:
+    when:
+      true: ${POINT == '54%,48%' && !output.feedSplit && !output.feedLand}
+    commands:
+      - swipe:
+          start: '54%,48%'
+          end: '50%,93%'
+          duration: 15000
+- runFlow:
+    when:
+      true: ${POINT == '54%,48%' && output.feedSplit}
+    commands:
+      - swipe:
+          start: '583,572'
+          end: '540,2239'
+          duration: 15000
+- runFlow:
+    when:
+      true: ${POINT == '46%,46%' && !output.feedSplit && !output.feedLand}
+    commands:
+      - swipe:
+          start: '46%,46%'
+          end: '50%,93%'
+          duration: 15000
+- runFlow:
+    when:
+      true: ${POINT == '46%,46%' && output.feedSplit}
+    commands:
+      - swipe:
+          start: '497,524'
+          end: '540,2239'
+          duration: 15000
+- runFlow:
+    when:
+      true: ${POINT == '40%,62%' && !output.feedSplit && !output.feedLand}
+    commands:
+      - swipe:
+          start: '40%,62%'
+          end: '50%,93%'
+          duration: 15000
+- runFlow:
+    when:
+      true: ${POINT == '40%,62%' && output.feedSplit}
+    commands:
+      - swipe:
+          start: '432,909'
+          end: '540,2239'
+          duration: 15000
+- waitForAnimationToEnd:
+    timeout: 2000

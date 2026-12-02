@@ -1,0 +1,35 @@
+# FR-4.1: the camera list survives a rotation. Only reads text and rotates, so it needs no
+# landscape tap positions.
+appId: com.targetvision.longshot
+name: "MC-09 Camera list is shown correctly in landscape"
+tags: [multi-camera, camera, needs-camera, needs-longshot-wifi, needs-2-cameras, visual-check]
+env:
+  CAMERAS: '2'
+---
+- runScript: ../../../pages/common/cameras.js
+# 1. Portrait: both listed
+- runFlow: ../../../pages/multiCamera/openMultiCameraTab.yaml
+# 2. Landscape: both still listed. The screenshot shows whether the names are cut off.
+- runFlow: ../../../pages/common/rotateToLandscape.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/assertCameraListed.yaml
+    env:
+      CAMERA_NAME: '${output.CAMERA_1}'
+- runFlow:
+    file: ../../../pages/multiCamera/assertCameraListed.yaml
+    env:
+      CAMERA_NAME: '${output.CAMERA_2}'
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'camera list in landscape, both names readable'
+# 3. Back to portrait: unchanged
+- runFlow: ../../../pages/common/rotateToPortrait.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/assertCameraCount.yaml
+    env:
+      COUNT: '2'
+- runFlow:
+    file: ../../../pages/multiCamera/assertCameraListed.yaml
+    env:
+      CAMERA_NAME: '${output.CAMERA_2}'

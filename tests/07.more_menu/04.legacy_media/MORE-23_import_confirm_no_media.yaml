@@ -1,0 +1,25 @@
+# Transfer Legacy Media > Import > Confirm on a phone with no media of the old Longshot app: "No Legacy Media -
+# No legacy media found to transfer." with Dismiss, which closes it and leaves the More page.
+# Needs a phone without old-app media (tag no-legacy-media); with such media the app transfers it instead.
+appId: com.targetvision.longshot
+name: "MORE-23 Import legacy media - Confirm with no media"
+tags: [more-menu, legacy-media, no-legacy-media]
+---
+- runFlow: ../../../pages/more/resetLanguage.yaml
+- runFlow:
+    file: ../../../pages/more/tapImport.yaml
+    env:
+      LANG: en
+- runFlow:
+    file: ../../../pages/more/confirmTransfer.yaml
+    env:
+      LANG: en
+- runFlow:
+    file: ../../../pages/more/assertNoLegacyMedia.yaml
+    env:
+      LANG: en
+- takeScreenshot: MORE-23_no_legacy_media
+- runFlow:
+    file: ../../../pages/more/dismissNoLegacyMedia.yaml
+    env:
+      LANG: en

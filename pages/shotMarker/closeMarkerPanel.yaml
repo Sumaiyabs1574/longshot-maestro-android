@@ -1,0 +1,12 @@
+# Closes "Shot Marker Settings" with its X (top right of the sheet, tapped by position).
+# Point per screen layout (env LAYOUT, default portrait): ../common/layoutPoint.js
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: ../common/layoutPoint.js
+    env:
+      NAME: 'markerPanelClose'
+- tapOn:
+    point: '${output.layoutPoint}'
+- waitForAnimationToEnd:
+    timeout: 2000

@@ -1,0 +1,16 @@
+# LONG-1777 final build, area E: Blinker button disabled on a photo in Target Studio (item 6).
+# Starts on the Camera tab. Opens the newest Longshot photo in a Target Studio workspace.
+appId: com.targetvision.longshot
+---
+- runFlow: ../../pages/targetStudio/openStudioWorkspace.yaml
+- assertVisible:
+    id: 'blinker_button'
+    text: 'Blinker, Not blinking'
+    enabled: false
+    optional: true
+- assertVisible:
+    id: 'marker_settings_button'
+    optional: true
+- assertVisible:
+    text: 'Undo'
+    optional: true

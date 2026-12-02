@@ -1,0 +1,10 @@
+# At least one video tile is shown: video tiles carry their duration (e.g. "3:47"). The pattern is limited to
+# the grid (below the filters) so the status-bar clock cannot match. VERIFY on a Longshot video: the duration
+# label was seen on phone videos; Longshot video tiles are assumed to show it the same way.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible:
+      text: '[0-9]{1,2}:[0-9]{2}'
+      below: '(?s)All\nTab 1 of 4'
+    timeout: 10000

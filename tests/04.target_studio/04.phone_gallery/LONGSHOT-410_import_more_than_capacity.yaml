@@ -1,0 +1,47 @@
+# TC-TS-021: With 6 selected the picker only lets 2 more be chosen (Target Studio passes the remaining capacity); total stays 8.
+# Test data: ensureLongshot* pages capture the Longshot media this flow needs when it is missing (camera on its Wi-Fi).
+appId: com.targetvision.longshot
+name: "LONGSHOT-410 Import More Media Than Remaining Capacity"
+tags: [target-studio, phone-gallery, p1, needs-phone-media, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/targetStudio/ensureLongshotPhotos.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 2
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 3
+- runFlow:
+    file: ../../../pages/targetStudio/selectSource.yaml
+    env:
+      SOURCE: 'Phone'
+- runFlow: ../../../pages/targetStudio/openPhoneGallery.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/pickPhonePhotos.yaml
+    env:
+      COUNT: 3
+- runFlow: ../../../pages/targetStudio/confirmPhonePicker.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 6
+# 1. Open Phone gallery
+- runFlow: ../../../pages/targetStudio/openPhoneGallery.yaml
+# 2. Try to select 4 -> the picker stops at the 2 free slots
+- runFlow:
+    file: ../../../pages/targetStudio/pickPhonePhotos.yaml
+    env:
+      COUNT: 4
+- runFlow:
+    file: ../../../pages/targetStudio/assertPickerCount.yaml
+    env:
+      COUNT: 2
+# 3-5. Confirm -> total 8/8 at most
+- runFlow: ../../../pages/targetStudio/confirmPhonePicker.yaml
+- runFlow: ../../../pages/targetStudio/assertSelectionFull.yaml

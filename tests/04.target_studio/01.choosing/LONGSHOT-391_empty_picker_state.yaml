@@ -1,0 +1,35 @@
+# TC-TS-002: Choosing with an EMPTY Longshot gallery. The flow empties it itself (like LONGSHOT-78): Longshot keeps its
+# media in private app storage, so clearing the app's data removes all of it (seen 2026-11-11: the run failed because
+# earlier flows had left captures). The clear is done on the office Wi-Fi: on the camera Wi-Fi a data clear sends
+# Longshot to a Google Play sign-in page.
+# CAUTION: deletes ALL Longshot media on the phone and resets the app's settings. Afterwards (onFlowComplete, also when
+# the flow fails) 3 images and 2 short videos are captured again, so the flows after it have media.
+appId: com.targetvision.longshot
+name: "LONGSHOT-391 Display Empty Picker State"
+tags: [target-studio, choosing, clears-app-data, needs-camera, needs-longshot-wifi]
+onFlowComplete:
+  - runFlow: ../../../pages/capture/addLongshotMedia.yaml
+---
+# Empty the Longshot gallery: office Wi-Fi, then a fresh start with all permissions granted
+- runFlow:
+    file: ../../../pages/wifi/selectSavedWifi.yaml
+    env:
+      WIFI_NAME: "BS23 - Guest"
+- runFlow: ../../../pages/capture/launchFreshWithPermissions.yaml
+# The first launch after the data clear can land on Android's Wi-Fi settings page: Back returns to Longshot
+- runFlow:
+    when:
+      visible: 'Available networks'
+    commands:
+      - back
+      - waitForAnimationToEnd:
+          timeout: 3000
+# 1. Open Choosing
+- runFlow: ../../../pages/targetStudio/openChoosing.yaml
+# 2. Longshot section shows its empty state
+- runFlow: ../../../pages/targetStudio/assertLongshotEmpty.yaml
+# 3-4. Nothing selected, Review (CONTINUE) disabled
+- runFlow: ../../../pages/targetStudio/assertNothingSelected.yaml
+# 5. Phone gallery and Camera stay available
+- runFlow: ../../../pages/targetStudio/tapGoToPhone.yaml
+- runFlow: ../../../pages/targetStudio/assertPhoneSourcesShown.yaml

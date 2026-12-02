@@ -1,0 +1,30 @@
+# Adjustment to Zero direction. Pass env: DIRECTION = 'Up' | 'Down' | 'Left' | 'Right'.
+# On app 5.4.5 the card shows the direction as an ARROW ICON before each Adjustment value
+# (e.g. "↓ 0.02 MOA  → 0.00 MOA"); the icons are not in the accessibility text, only the numbers are.
+# So this checks what Maestro can read - the value on that axis (up/down for Up/Down, left/right for
+# Left/Right) is not 0 - and saves a screenshot <flow>_check<n>_Adjustment_arrow_<DIRECTION> to check the
+# arrow by eye.
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: cardRowRegex.js
+    env:
+      OPTION: 'Adjustment to Zero'
+- runFlow:
+    when:
+      true: ${DIRECTION == 'Up' || DIRECTION == 'Down'}
+    commands:
+      - extendedWaitUntil:
+          visible: '${output.cardAdjVerticalRe}'
+          timeout: 10000
+- runFlow:
+    when:
+      true: ${DIRECTION == 'Left' || DIRECTION == 'Right'}
+    commands:
+      - extendedWaitUntil:
+          visible: '${output.cardAdjHorizontalRe}'
+          timeout: 10000
+- runFlow:
+    file: ../common/visualCheck.yaml
+    env:
+      LABEL: 'Adjustment arrow ${DIRECTION}'

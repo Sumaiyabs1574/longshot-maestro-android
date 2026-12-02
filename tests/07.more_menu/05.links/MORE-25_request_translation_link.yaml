@@ -1,0 +1,12 @@
+# Others > "Request Translation" opens advisor.longshotcameras.com/features in the browser; back in Longshot the More page is still open.
+appId: com.targetvision.longshot
+name: "MORE-25 Request Translation opens its page"
+tags: [more-menu, links, needs-internet]
+---
+- runFlow: ../../../pages/more/resetLanguage.yaml
+- runFlow:
+    file: ../../../pages/more/openLink.yaml
+    env:
+      LINK: translation
+      LANG: en
+- runFlow: ../../../pages/more/backToMoreFromBrowser.yaml

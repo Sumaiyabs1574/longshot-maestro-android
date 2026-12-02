@@ -1,0 +1,8 @@
+# Just waits ~10 s while the live feed keeps playing (Maestro has no sleep command:
+# this waits for a text that never appears and is optional, so it never fails).
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: 'longshot-maestro-wait-marker-never-shown'
+    timeout: 10000
+    optional: true

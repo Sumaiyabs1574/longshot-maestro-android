@@ -1,0 +1,4 @@
+# No selection action bar (no "N selected" header).
+appId: com.targetvision.longshot
+---
+- assertNotVisible: '[0-9]+ selected'

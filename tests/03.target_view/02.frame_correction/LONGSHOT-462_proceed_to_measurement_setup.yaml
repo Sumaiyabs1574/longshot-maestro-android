@@ -1,0 +1,17 @@
+# TC-MS-020: proceeding after corrections + crop opens Measurement Setup with the corrected, cropped target.
+# Qase duplicates: LONGSHOT-495 (same case)
+appId: com.targetvision.longshot
+name: "LONGSHOT-462 Proceed to Measurement Setup"
+tags: [target-view, frame-correction, needs-camera, needs-longshot-wifi, smoke, visual-check]
+---
+- runFlow: ../../../pages/common/openFrameCorrection.yaml
+# Pre: corrections and crop applied
+- runFlow: ../../../pages/frameCorrection/applyAllCorrections.yaml
+- takeScreenshot: LONGSHOT-462_frame_correction_result
+# 1. Tap proceed / Done -> Measurement Setup opens
+- runFlow: ../../../pages/frameCorrection/tapProceed.yaml
+# 3. Measurement Setup controls are displayed
+- runFlow: ../../../pages/measurement/assertWizardInstructions.yaml
+# 2. Observe the image -> corrected and cropped target
+- takeScreenshot: LONGSHOT-462_measurement_setup
+# Visual check: the image is rotated, perspective-corrected and cropped like LONGSHOT-462_frame_correction_result.

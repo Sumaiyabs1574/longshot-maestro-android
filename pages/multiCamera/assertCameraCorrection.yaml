@@ -1,0 +1,31 @@
+# Live feed -> Frame Correction icon: Straighten and Vertical perspective show the values remembered for env KEY
+# ('T1' | 'T2') by setCameraCorrection.yaml, plus a screenshot of the crop frame. Leaves with X (Close), so
+# nothing is changed. Optional env LABEL: what the screenshot must show (default 'crop as set on <KEY>').
+appId: com.targetvision.longshot
+---
+- runFlow: ../frameCorrection/openFromIcon.yaml
+- runFlow: ../frameCorrection/assertFrameCorrectionOpen.yaml
+- runFlow:
+    file: ../frameCorrection/selectTool.yaml
+    env:
+      TOOL: 'Straighten'
+- runFlow:
+    file: ../frameCorrection/assertSliderValue.yaml
+    env:
+      TOOL: 'Straighten ${KEY}'
+- runFlow:
+    file: ../frameCorrection/selectTool.yaml
+    env:
+      TOOL: 'Vertical perspective'
+- runFlow:
+    file: ../frameCorrection/assertSliderValue.yaml
+    env:
+      TOOL: 'Vertical perspective ${KEY}'
+- runFlow:
+    file: ../common/visualCheck.yaml
+    env:
+      LABEL: "${typeof LABEL !== 'undefined' ? LABEL : 'Frame Correction ' + KEY + ' crop as set'}"
+- runFlow: ../frameCorrection/tapClose.yaml
+- extendedWaitUntil:
+    visible: 'Frame Correction'
+    timeout: 15000

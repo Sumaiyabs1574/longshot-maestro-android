@@ -1,0 +1,7 @@
+# CONFIRM: from Start measurement it opens Measurement Setup; from the Frame Correction icon it
+# returns to the stream with the correction applied.
+appId: com.targetvision.longshot
+---
+- tapOn: 'CONFIRM'
+- waitForAnimationToEnd:
+    timeout: 3000

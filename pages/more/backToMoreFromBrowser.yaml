@@ -1,0 +1,6 @@
+# Leaves the browser and comes back to Longshot without restarting it: the More page is still open.
+appId: com.targetvision.longshot
+---
+- launchApp:
+    stopApp: false
+- runFlow: assertMorePageOpen.yaml

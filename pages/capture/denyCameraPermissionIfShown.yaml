@@ -1,0 +1,7 @@
+# Denies the Android camera permission dialog only if it is on screen.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    when:
+      visible: '(?i).*take pictures and record video.*'
+    file: denyCameraPermission.yaml

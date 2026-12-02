@@ -1,0 +1,41 @@
+# W/H OFF on the expanded card; turning it back ON makes the W/H values appear again.
+# All card measurements are turned back ON at the end (assumed baseline).
+appId: com.targetvision.longshot
+name: "LONGSHOT-145 Re-enabled measurement appears immediately"
+tags: [target-view, shot-marker-card, needs-camera, needs-longshot-wifi]
+onFlowComplete:
+  - runFlow: ../../../pages/shotMarkerCard/restoreCardMeasurements.yaml
+---
+- runFlow: ../../../pages/common/openTargetViewWithMeasurementAndShots.yaml
+- runFlow: ../../../pages/measurement/openMeasurementMenu.yaml
+- runFlow:
+    file: ../../../pages/shotMarkerCard/ensureOptionOn.yaml
+    env:
+      OPTION: 'Group Size'
+- runFlow:
+    file: ../../../pages/shotMarkerCard/ensureOptionOff.yaml
+    env:
+      OPTION: 'Group W/H'
+- runFlow: ../../../pages/measurement/closeMeasurementMenu.yaml
+- runFlow: ../../../pages/shotMarkerCard/expandCardIfCollapsed.yaml
+- runFlow:
+    file: ../../../pages/shotMarkerCard/assertCardHidesMeasurement.yaml
+    env:
+      MEASUREMENT: 'Group W/H'
+# 1. Re-enable the measurement -> toggle ON
+- runFlow: ../../../pages/measurement/openMeasurementMenu.yaml
+- runFlow:
+    file: ../../../pages/measurement/toggleOption.yaml
+    env:
+      OPTION: 'Group W/H'
+- runFlow:
+    file: ../../../pages/measurement/assertOptionOn.yaml
+    env:
+      OPTION: 'Group W/H'
+- runFlow: ../../../pages/measurement/closeMeasurementMenu.yaml
+# 2. Observe the card -> W/H appears instantly
+- runFlow: ../../../pages/shotMarkerCard/expandCardIfCollapsed.yaml
+- runFlow:
+    file: ../../../pages/shotMarkerCard/assertCardShowsMeasurement.yaml
+    env:
+      MEASUREMENT: 'Group W/H'

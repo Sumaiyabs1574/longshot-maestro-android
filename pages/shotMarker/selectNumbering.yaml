@@ -1,0 +1,13 @@
+# Taps a numbering mode in the open "Shot Marker Settings". Pass env: MODE = 'Per Group' | 'Continuous'
+# (tapped by position; the panel has no accessibility labels).
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: markerPanelPoints.js
+    env:
+      COLOUR: ''
+      MODE: '${MODE}'
+- tapOn:
+    point: '${output.panelPoint}'
+- waitForAnimationToEnd:
+    timeout: 2000

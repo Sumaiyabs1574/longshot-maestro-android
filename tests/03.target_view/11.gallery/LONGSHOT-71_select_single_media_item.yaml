@@ -1,0 +1,17 @@
+# Selecting one item highlights it and shows Favorite / Share / Delete and Clear Selection.
+appId: com.targetvision.longshot
+name: "LONGSHOT-71 Select single media item"
+tags: [target-view, gallery, needs-camera, needs-longshot-wifi, visual-check]
+---
+- runFlow: ../../../pages/gallery/openGalleryWithMedia.yaml
+# 1. Tap a media item -> selected (highlighted)
+- runFlow:
+    file: ../../../pages/gallery/selectMediaItem.yaml
+    env:
+      POINT: '17%,30%'
+- takeScreenshot: LONGSHOT-71_selected
+# Visual check: the first thumbnail is highlighted.
+# 2. Action bar -> Favorite, Share, Delete
+- runFlow: ../../../pages/gallery/assertActionBar.yaml
+# 3. Clear Selection button visible
+- runFlow: ../../../pages/gallery/assertClearSelectionVisible.yaml

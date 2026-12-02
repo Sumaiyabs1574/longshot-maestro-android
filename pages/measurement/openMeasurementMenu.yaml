@@ -1,0 +1,19 @@
+# Opens the MEASUREMENT options menu (Group Size, Group W/H, Adjustment to Zero, Grid Overlay) while
+# Measurement is Active: the ruler icon, tapped once by position.
+# NOTE: the menu exposes NOTHING to accessibility (uiautomator sees 6 empty nodes), so its contents can be
+# tapped by position (see menuPoints.js) but never read. We only check the stream toolbar is covered.
+# Point per screen layout (env LAYOUT, default portrait): ../common/layoutPoint.js
+appId: com.targetvision.longshot
+---
+- runFlow: assertMeasurementActive.yaml
+- runScript:
+    file: ../common/layoutPoint.js
+    env:
+      NAME: 'measurementRuler'
+- tapOn:
+    point: '${output.layoutPoint}'
+- extendedWaitUntil:
+    notVisible: 'Frame Correction'
+    timeout: 5000
+- waitForAnimationToEnd:
+    timeout: 2000

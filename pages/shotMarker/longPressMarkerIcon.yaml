@@ -1,0 +1,11 @@
+# Tap-and-hold on the shot-marker dot (left of the bottom bar) hides all markers; holding it again shows
+# them (a toggle: the dot is grey while the markers are hidden; app 5.4.5).
+# The settings sheet covers that dot, so it is closed first (its X; tapping that spot does nothing when the
+# sheet is already closed - it is below the photo). Tapped by position: no accessibility labels.
+appId: com.targetvision.longshot
+---
+- runFlow: closeMarkerPanel.yaml
+- longPressOn:
+    point: '27%,96%'
+- waitForAnimationToEnd:
+    timeout: 2000

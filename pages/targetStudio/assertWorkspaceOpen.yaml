@@ -1,0 +1,8 @@
+# Target Studio workspace: the first selected item with the stream toolbar (measurement, Frame Correction,
+# media drop-down) and bottom bar. The drop-down that lists the selected items has no labels.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: 'Frame Correction'
+    timeout: 15000
+- assertNotVisible: 'Your selection'

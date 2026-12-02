@@ -1,0 +1,13 @@
+# Screenshot for a check Maestro cannot make: the MEASUREMENT menu (switches, unit chips, grid steps and
+# colours) and the grid overlay expose nothing to accessibility on app 5.4.5, so their state can only be
+# checked by eye. Pass env: LABEL = what the screenshot must show (e.g. 'Group W/H OFF').
+# The file is named <flow>_check<n>_<LABEL> (visualCheckName.js). This step never fails by itself.
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: visualCheckName.js
+    env:
+      LABEL: '${LABEL}'
+- waitForAnimationToEnd:
+    timeout: 1000
+- takeScreenshot: '${output.visualCheckName}'

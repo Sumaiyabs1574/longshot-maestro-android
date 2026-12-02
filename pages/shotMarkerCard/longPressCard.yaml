@@ -1,0 +1,7 @@
+# Long-press on the Group Shot Marker Card header (by position; the card has no accessibility labels).
+appId: com.targetvision.longshot
+---
+- longPressOn:
+    point: '70%,18%'
+- waitForAnimationToEnd:
+    timeout: 2000

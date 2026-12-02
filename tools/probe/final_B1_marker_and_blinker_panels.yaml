@@ -1,0 +1,89 @@
+# LONG-1777 final build, area B1: Shot Marker Settings (item 5) and Blinker Shot Settings (item 6), each
+# read while open and closed by its "Close" label with the 3-second wait. Starts in Target View.
+# Every check is optional: COMPLETED = pass, WARNED = fail. Settings are put back before closing.
+appId: com.targetvision.longshot
+---
+# --- Shot Marker Settings
+- tapOn:
+    id: 'marker_settings_button'
+- waitForAnimationToEnd:
+    timeout: 2000
+- assertVisible:
+    text: 'Green'
+    selected: true
+    optional: true
+- assertVisible:
+    text: 'Pink'
+    selected: false
+    optional: true
+- assertVisible:
+    text: 'CONTINUOUS'
+    selected: true
+    optional: true
+- assertVisible:
+    text: '.*MARKER SIZE.*'
+    optional: true
+- assertVisible:
+    text: '.*OPACITY.*'
+    optional: true
+- tapOn: 'Purple'
+- assertVisible:
+    text: 'Purple'
+    selected: true
+    optional: true
+- assertVisible:
+    id: 'marker_settings_button'
+    text: '.*Marker color, Purple'
+    optional: true
+- tapOn: 'Green'
+- tapOn: 'PER GROUP'
+- assertVisible:
+    text: 'PER GROUP'
+    selected: true
+    optional: true
+- tapOn: 'CONTINUOUS'
+- tapOn: 'Close'
+- extendedWaitUntil:
+    notVisible: 'PER GROUP'
+    timeout: 3000
+    optional: true
+- assertNotVisible:
+    text: 'Purple'
+    optional: true
+- assertVisible:
+    id: 'shot_marker'
+    text: 'Shot marker 1, group G1, Green, .*'
+    optional: true
+# --- Blinker Shot Settings (long press on the Blinker button)
+- longPressOn:
+    id: 'blinker_button'
+- waitForAnimationToEnd:
+    timeout: 2000
+- assertVisible:
+    text: '.*DURATION.*'
+    optional: true
+- assertVisible:
+    text: 'Timer'
+    optional: true
+- assertVisible:
+    text: 'Infinite'
+    optional: true
+- assertVisible:
+    text: '.*CAPTURE ON MARK.*'
+    optional: true
+- assertVisible:
+    text: 'Snapshot 1, \d\d:\d\d:\d\d.*'
+    optional: true
+- assertVisible: 'Close'
+- tapOn: 'Close'
+- extendedWaitUntil:
+    notVisible: '.*DURATION.*'
+    timeout: 3000
+    optional: true
+- assertNotVisible:
+    text: 'Infinite'
+    optional: true
+- assertVisible:
+    id: 'blinker_button'
+    text: 'Blinker, Not blinking'
+    optional: true

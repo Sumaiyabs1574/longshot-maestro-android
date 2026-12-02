@@ -1,0 +1,16 @@
+# Dismiss on the "No Legacy Media" dialog. The dialog's backdrop has the same label as the button in most
+# languages, so the button is tapped by position (inside its bounds in all 9 languages, SM-A135F).
+#   env LANG = the app language (default en)
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: strings.js
+    env:
+      LANG: ${LANG}
+- tapOn:
+    point: '75%,57%'
+- extendedWaitUntil:
+    notVisible: ${output.more.noMediaTitle}
+    timeout: 5000
+    label: '"No Legacy Media" dialog closed (${LANG})'
+- runFlow: assertMorePageOpen.yaml

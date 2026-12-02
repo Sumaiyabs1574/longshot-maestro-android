@@ -1,0 +1,20 @@
+# Blinker with nothing to compare. App 5.4.5 has no "No Shots Available" text: a Blinker tap with fewer than
+# 2 snapshots shows the banner "Blinker baseline not yet established. Tap blinker button again to see your
+# next shot flashing." and does not blink; the panel timeline shows "--:--:--" and an empty picture.
+# The banner and the panel are not readable: no blink is checked, both are saved as screenshots.
+appId: com.targetvision.longshot
+name: "LONGSHOT-52 No shots available"
+tags: [target-view, blinker, needs-camera, needs-longshot-wifi, visual-check]
+---
+# Fresh app start: no snapshots
+- runFlow: ../../../pages/common/openTargetView.yaml
+# The panel timeline is empty
+- runFlow: ../../../pages/blinker/openBlinkerPanel.yaml
+- runFlow:
+    file: ../../../pages/blinker/assertShotTimeline.yaml
+    env:
+      LABEL: 'empty (--:--:-- and an empty picture)'
+- runFlow: ../../../pages/blinker/closeBlinkerPanel.yaml
+# 1. Trigger the blinker action -> prompt shown, nothing blinks
+- runFlow: ../../../pages/blinker/tapBlinkerIcon.yaml
+- runFlow: ../../../pages/blinker/assertNoShotsPrompt.yaml

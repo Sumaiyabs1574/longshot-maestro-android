@@ -1,0 +1,45 @@
+# LONGSHOT-677 (LONG-1763): Close removes the preview (pixel compare) and brings the camera button back (it opens the preview again).
+# Tap points: pages/multiLens/mlPoint.js - worked out from the Figma, NOT measured on the phone yet (tag
+# needs-measure). Readable checks: the Action Menu items are text, so the menu proves split view and which phone
+# view is open; panes and the preview have no labels, so they are checked with pixel compares (pixelcheck.bat
+# must run) and screenshots.
+appId: com.targetvision.longshot
+name: 'LONGSHOT-677 Close on the preview closes it'
+tags: [multi-lens-view, long-1763, preview, needs-camera, needs-longshot-wifi, needs-measure]
+onFlowComplete:
+  - runFlow:
+      when:
+        true: ${output.splitOpen}
+      file: ../../../pages/multiLens/closeSplitView.yaml
+---
+- runFlow: ../../../pages/multiLens/startTargetViewShooter.yaml
+- runFlow: ../../../pages/multiLens/openPreview.yaml
+- runFlow:
+    file: ../../../pages/multiLens/paneCompare.yaml
+    env:
+      SAVE: 'p_open'
+      LABEL: 'preview open'
+# 1. Close -> preview gone, Target View live
+- runFlow: ../../../pages/multiLens/closePreview.yaml
+- runFlow:
+    file: ../../../pages/multiLens/paneCompare.yaml
+    env:
+      WITH: 'p_open'
+      REGION: '5%,72%,37%,90%'
+      EXPECT: 'changed'
+      LABEL: 'preview area changed after close'
+- runFlow: ../../../pages/cameraTab/assertLiveFeed.yaml
+# 2. Camera button back: it opens the preview again
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'camera button back'
+- runFlow: ../../../pages/multiLens/openPreview.yaml
+- runFlow:
+    file: ../../../pages/multiLens/tapPreviewAction.yaml
+    env:
+      ACTION: 'split'
+- runFlow: ../../../pages/multiLens/openActionMenu.yaml
+- tapOn: 'Close'
+- waitForAnimationToEnd:
+    timeout: 2500

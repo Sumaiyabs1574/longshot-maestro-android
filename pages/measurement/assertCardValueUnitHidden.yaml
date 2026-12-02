@@ -1,0 +1,7 @@
+# The Group Shot Marker Card does NOT show a value of env: OPTION in unit env: UNIT.
+# The row is found by its units (see cardRowRegex.js).
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: cardRowRegex.js
+- assertNotVisible: '${output.cardUnitRe}'

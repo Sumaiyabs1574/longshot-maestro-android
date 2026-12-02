@@ -1,0 +1,8 @@
+# Group Shot Marker Card is visible on the feed (expanded or collapsed).
+# The card has no labels: its text is one element. Expanded: "<shots>\nG<n> <distance>\n<PoA count>\n
+# <values>..." (e.g. "3\nG1 100 YD\n1\n0.73\nIN..."); collapsed: only "<shots>\nG<n>" (app 5.4.5).
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '(?s)[^\n]*\nG\d+(?: [^\n]*\n.*)?'
+    timeout: 10000

@@ -1,0 +1,24 @@
+# The "No Legacy Media" dialog in LANG (shown after Confirm when the phone has no media of the old app).
+#   env LANG = en | esMX | esES | vi | zh | ko | de | fr | it
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: strings.js
+    env:
+      LANG: ${LANG}
+- extendedWaitUntil:
+    visible: ${output.more.noMediaTitle}
+    timeout: 15000
+    label: '"No Legacy Media" title in ${LANG}'
+- assertVisible:
+    text: ${output.more.noMediaBody}
+    label: '"No legacy media found" message in ${LANG}'
+- assertVisible:
+    text: ${output.more.dismiss}
+    label: 'Dismiss button in ${LANG}'
+- assertNotVisible:
+    text: ${output.moreEn.noMediaTitle}
+    label: 'English "No Legacy Media" gone (${LANG})'
+- assertNotVisible:
+    text: ${output.moreEn.dismiss}
+    label: 'English "Dismiss" gone (${LANG})'

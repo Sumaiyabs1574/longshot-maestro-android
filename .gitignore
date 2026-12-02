@@ -1,0 +1,5 @@
+reports/
+docs/
+.testers-dynamic/
+node_modules/
+.env

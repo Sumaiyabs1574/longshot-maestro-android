@@ -1,0 +1,8 @@
+# Start point for Gallery tests that need an image AND a video:
+# captures 1 still image, records 1 short video, then opens the Gallery (the video is newest).
+appId: com.targetvision.longshot
+---
+- runFlow: ../common/openTargetView.yaml
+- runFlow: ../capture/captureImage.yaml
+- runFlow: ../capture/recordShortVideo.yaml
+- runFlow: ../common/openGallery.yaml

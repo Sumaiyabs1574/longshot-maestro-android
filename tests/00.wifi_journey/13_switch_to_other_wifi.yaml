@@ -1,0 +1,20 @@
+# Returns to the app WITHOUT restarting it, so it must notice the new network by itself.
+appId: com.targetvision.longshot
+name: "WIFI-13 Switch from camera to non-Longshot Wi-Fi"
+tags: [wifi, real-device, needs-camera]
+---
+- runFlow:
+    file: ../../pages/wifi/connectSavedWifi.yaml
+    env:
+      WIFI_NAME: "HAWK00:81:fc:64:9e:bf"
+- runFlow:
+    file: ../../pages/wifi/assertConnectedWifiName.yaml
+    env:
+      WIFI_NAME: "HAWK00:81:fc:64:9e:bf"
+- runFlow:
+    file: ../../pages/wifi/selectSavedWifi.yaml
+    env:
+      WIFI_NAME: "BS23 - Guest"
+- runFlow: ../../pages/common/returnToApp.yaml
+- runFlow: ../../pages/cameraTab/assertNotConnectedToLongshot.yaml
+- runFlow: ../../pages/cameraTab/assertOpenSettingsVisible.yaml

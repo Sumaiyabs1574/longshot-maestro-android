@@ -1,0 +1,9 @@
+# Remembers the Group Size value of the expanded card (for assertCardValueChanged.yaml).
+# The card has no labels: same reading as ../measurement/rememberCardValue.yaml (row found by its units).
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: ../measurement/rememberCardValue.yaml
+    env:
+      OPTION: 'Group Size'
+      VAR: 'cardValueBefore'

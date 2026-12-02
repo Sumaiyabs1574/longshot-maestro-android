@@ -1,0 +1,5 @@
+# Wrong Wi-Fi: the warning banner has OPEN SETTINGS once a camera was connected before,
+# and the fresh state has GO TO SETTINGS instead. Either one passes.
+appId: com.targetvision.longshot
+---
+- assertVisible: 'Open Settings|Go to Settings'

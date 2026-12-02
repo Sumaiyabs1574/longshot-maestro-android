@@ -1,0 +1,14 @@
+# Closes the app and waits until Android takes back an "Only this time" permission.
+# Android does not revoke it the moment the app closes: it waits a few seconds after the app is killed,
+# and about a minute after the app goes to the background (Android 14 defaults on the test phone).
+# Relaunching straight away keeps the permission, so no prompt appears. 70 s covers both with margin.
+# Maestro has no plain sleep: waiting for an element that never exists, as optional, waits the full
+# timeout and then carries on (the step shows as a warning, not a failure).
+appId: com.targetvision.longshot
+---
+- stopApp
+- extendedWaitUntil:
+    visible:
+      id: "wait_for_one_time_permission_revoke__never_exists"
+    timeout: 70000
+    optional: true

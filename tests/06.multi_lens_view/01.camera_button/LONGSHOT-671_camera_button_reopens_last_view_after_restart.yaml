@@ -1,0 +1,71 @@
+# LONGSHOT-671 (LONG-1763): The camera button opens the last-used phone view, also after an app restart. The views have no labels, so
+# each time the preview is put in split view and the Action Menu shows which view is open ("Switch to
+# Shooter View" = Range View is open).
+# Tap points: pages/multiLens/mlPoint.js - worked out from the Figma, NOT measured on the phone yet (tag
+# needs-measure). Readable checks: the Action Menu items are text, so the menu proves split view and which phone
+# view is open; panes and the preview have no labels, so they are checked with pixel compares (pixelcheck.bat
+# must run) and screenshots.
+appId: com.targetvision.longshot
+name: 'LONGSHOT-671 Camera button reopens the last-used phone view after an app restart'
+tags: [multi-lens-view, long-1763, camera-button, persistence, needs-camera, needs-longshot-wifi, needs-measure]
+onFlowComplete:
+  - runFlow:
+      when:
+        true: ${output.splitOpen}
+      file: ../../../pages/multiLens/closeSplitView.yaml
+---
+- runFlow: ../../../pages/multiLens/startTargetViewShooter.yaml
+# 1. Camera button -> Shooter View
+- runFlow: ../../../pages/multiLens/openPreview.yaml
+- runFlow:
+    file: ../../../pages/multiLens/tapPreviewAction.yaml
+    env:
+      ACTION: 'split'
+- runFlow: ../../../pages/multiLens/openActionMenu.yaml
+- assertVisible: 'Switch to Range View'
+- tapOn: 'Close'
+- waitForAnimationToEnd:
+    timeout: 2500
+# 2. Preview: switch camera to Range View, close
+- runFlow: ../../../pages/multiLens/openPreview.yaml
+- runFlow: ../../../pages/multiLens/switchPreviewCamera.yaml
+- runFlow: ../../../pages/multiLens/closePreview.yaml
+# 3. Camera button -> Range View
+- runFlow: ../../../pages/multiLens/openPreview.yaml
+- runFlow:
+    file: ../../../pages/multiLens/tapPreviewAction.yaml
+    env:
+      ACTION: 'split'
+- runFlow: ../../../pages/multiLens/openActionMenu.yaml
+- assertVisible: 'Switch to Shooter View'
+- tapOn: 'Close'
+- waitForAnimationToEnd:
+    timeout: 2500
+# 4. Restart the app, camera button -> still Range View
+- runFlow: ../../../pages/common/openTargetView.yaml
+- runFlow: ../../../pages/multiLens/openPreview.yaml
+- runFlow:
+    file: ../../../pages/multiLens/tapPreviewAction.yaml
+    env:
+      ACTION: 'split'
+- runFlow: ../../../pages/multiLens/openActionMenu.yaml
+- assertVisible: 'Switch to Shooter View'
+# 5. Back to Shooter View, restart, camera button -> Shooter View
+- tapOn: 'Switch to Shooter View'
+- waitForAnimationToEnd:
+    timeout: 2500
+- runFlow: ../../../pages/multiLens/openActionMenu.yaml
+- tapOn: 'Close'
+- waitForAnimationToEnd:
+    timeout: 2500
+- runFlow: ../../../pages/common/openTargetView.yaml
+- runFlow: ../../../pages/multiLens/openPreview.yaml
+- runFlow:
+    file: ../../../pages/multiLens/tapPreviewAction.yaml
+    env:
+      ACTION: 'split'
+- runFlow: ../../../pages/multiLens/openActionMenu.yaml
+- assertVisible: 'Switch to Range View'
+- tapOn: 'Close'
+- waitForAnimationToEnd:
+    timeout: 2500

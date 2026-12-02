@@ -1,0 +1,7 @@
+# Browse Preview filmstrip (Qase TC-TS-017). NOT PRESENT on app 5.4.5 (checked 2026-11-11): the preview has
+# only the header, the photo, the date/position footer and SELECT / CONTINUE. Fails until a filmstrip exists.
+# Used only by the retired retired/04.target_studio/03.browse_preview/LONGSHOT-406 (not in the LONG-1744 design).
+# TODO(selector): the filmstrip's label once it ships.
+appId: com.targetvision.longshot
+---
+- assertVisible: '(?i).*filmstrip.*'

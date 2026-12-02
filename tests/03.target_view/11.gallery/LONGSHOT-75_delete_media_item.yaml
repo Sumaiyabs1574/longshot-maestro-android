@@ -1,0 +1,20 @@
+# Delete asks for confirmation and removes the item. Deletes only the image this flow captured.
+appId: com.targetvision.longshot
+name: "LONGSHOT-75 Delete media item with confirmation"
+tags: [target-view, gallery, needs-camera, needs-longshot-wifi, visual-check]
+---
+- runFlow: ../../../pages/gallery/openGalleryWithMedia.yaml
+- takeScreenshot: LONGSHOT-75_before
+# 1. Select a media item -> highlighted
+- runFlow:
+    file: ../../../pages/gallery/selectMediaItem.yaml
+    env:
+      POINT: '17%,30%'
+# 2. Tap Delete -> confirmation dialog
+- runFlow: ../../../pages/gallery/tapDelete.yaml
+- runFlow: ../../../pages/gallery/assertDeleteDialog.yaml
+- runFlow: ../../../pages/gallery/confirmDelete.yaml
+# 3. Gallery list -> item no longer appears
+- runFlow: ../../../pages/gallery/assertDeleteDialogGone.yaml
+- takeScreenshot: LONGSHOT-75_after
+# Visual check: the first thumbnail of LONGSHOT-75_before is gone; the next one moved up.

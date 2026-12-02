@@ -1,0 +1,65 @@
+# LONGSHOT-692 (LONG-1763): Like FLOW-3, with Range View in the phone pane: recording runs through the whole measurement workflow (Frame
+# Correction, reference points, PoA, shots, undo, second group), then a Blinker Shot; split view with Range View
+# must stay, and the video is saved. env LAYOUT=split + PHONE_VIEW=range.
+# Tap points: pages/multiLens/mlPoint.js - worked out from the Figma, NOT measured on the phone yet (tag
+# needs-measure). Readable checks: the Action Menu items are text, so the menu proves split view and which phone
+# view is open; panes and the preview have no labels, so they are checked with pixel compares (pixelcheck.bat
+# must run) and screenshots.
+appId: com.targetvision.longshot
+name: 'LONGSHOT-692 Blinker Shot, frame correction and recording work with Range View open'
+tags: [multi-lens-view, long-1763, regression, split-view, live-capture, visual-check, needs-camera, needs-longshot-wifi, needs-measure]
+env:
+  LAYOUT: 'split'
+  PHONE_VIEW: 'range'
+onFlowComplete:
+  - runFlow:
+      file: ../../../pages/common/cleanUpFullFlow.yaml
+      env:
+        FLOW_LAYOUT: 'split'
+---
+- runFlow: ../../../pages/common/openTargetView.yaml
+# 1. Recording on
+- runFlow:
+    file: ../../../pages/capture/startRecording.yaml
+    env:
+      LAYOUT: 'split'
+# 2. Frame correction and the measurement workflow on Target View
+- runFlow:
+    file: ../../../pages/common/runFullFlow.yaml
+    env:
+      LAYOUT: 'split'
+      RECORDING: 'true'
+# 3. Blinker Shot
+- runFlow: ../../../pages/blinker/startBlinking.yaml
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'Blinker running on Target View'
+- runFlow: ../../../pages/blinker/stopBlinking.yaml
+# Split view still open with Range View
+- runFlow: ../../../pages/multiLens/openActionMenu.yaml
+- assertVisible: 'Switch to Shooter View'
+- runFlow: ../../../pages/multiLens/closeActionMenu.yaml
+- runFlow: ../../../pages/capture/assertRecording.yaml
+# 4. Stop, close split view, recording saved
+- runFlow:
+    file: ../../../pages/capture/stopRecording.yaml
+    env:
+      LAYOUT: 'split'
+- runFlow: ../../../pages/cameraTab/assertLiveFeed.yaml
+- runFlow:
+    file: ../../../pages/common/cleanUpFullFlow.yaml
+    env:
+      FLOW_LAYOUT: 'split'
+- runFlow: ../../../pages/common/openGallery.yaml
+- runFlow:
+    file: ../../../pages/gallery/selectGalleryTab.yaml
+    env:
+      TAB: 'Video'
+- runFlow: ../../../pages/gallery/assertGalleryHasToday.yaml
+- runFlow: ../../../pages/gallery/openLatestMedia.yaml
+- runFlow: ../../../pages/gallery/playVideo.yaml
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'video plays the Target View session'

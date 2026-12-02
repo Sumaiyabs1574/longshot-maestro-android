@@ -1,0 +1,22 @@
+# TC-TS-005: Videos filter shows videos (duration labels). Image tiles have no label, so their absence is a screenshot check.
+# Test data: ensureLongshot* pages capture the Longshot media this flow needs when it is missing (camera on its Wi-Fi).
+appId: com.targetvision.longshot
+name: "LONGSHOT-394 Filter Longshot Videos"
+tags: [target-studio, choosing, visual-check, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/targetStudio/ensureLongshotPhotos.yaml
+- runFlow: ../../../pages/targetStudio/ensureLongshotVideo.yaml
+# 1. Open Choosing
+- runFlow: ../../../pages/targetStudio/openChoosing.yaml
+# 2. Tap Videos -> active
+- runFlow:
+    file: ../../../pages/targetStudio/selectFilter.yaml
+    env:
+      FILTER: 'Videos'
+# 3. Only video media is listed
+- runFlow: ../../../pages/targetStudio/assertVideosShown.yaml
+# 4. Image items are excluded
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'Videos filter shows only video tiles'

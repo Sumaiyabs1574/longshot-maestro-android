@@ -1,0 +1,13 @@
+# Scrolls the Longshot grid up and back down (swipes in the grid area, below the filters).
+appId: com.targetvision.longshot
+---
+- swipe:
+    start: '50%,75%'
+    end: '50%,35%'
+    duration: 600
+- swipe:
+    start: '50%,35%'
+    end: '50%,75%'
+    duration: 600
+- waitForAnimationToEnd:
+    timeout: 1500

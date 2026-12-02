@@ -1,0 +1,10 @@
+# The row of env: OPTION in the Group Shot Marker Card is shown but EMPTY: no value and no unit.
+# Only Group Size can be empty: with its distance and angular units both OFF the row shows "--" twice
+# (app 5.4.5; see cardRowRegex.js). For any other OPTION this check fails.
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: cardRowRegex.js
+- extendedWaitUntil:
+    visible: '${output.cardEmptyRe}'
+    timeout: 10000

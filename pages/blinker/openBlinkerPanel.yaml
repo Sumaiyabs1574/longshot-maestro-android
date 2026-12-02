@@ -1,0 +1,23 @@
+# Long-press the Blinker Shot button -> "Blinker Shot Settings" bottom sheet (y 64-100 %).
+# Builds with the LONG-1777 labels show the sheet's title and controls (Timer, Infinite, "10 s, DURATION",
+# CAPTURE ON MARK, "Snapshot n, HH:MM:SS", Close) and keep "Frame Correction" in the tree; older builds
+# (app 5.4.5) hid the whole tree, so "Frame Correction" going away was the check. ../common/assertPanelOpen.yaml
+# handles both. Its controls are still tapped by position here (blinkerPanelPoint.js).
+# Open it from the plain stream (not while blinking: that hides "Frame Correction" too).
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: 'Frame Correction'
+    timeout: 30000
+- runScript:
+    file: ../common/layoutPoint.js
+    env:
+      NAME: 'blinker'
+- longPressOn:
+    point: '${output.layoutPoint}'
+- runFlow:
+    file: ../common/assertPanelOpen.yaml
+    env:
+      TITLE: '(?s)Blinker Shot Settings.*'
+- waitForAnimationToEnd:
+    timeout: 1500

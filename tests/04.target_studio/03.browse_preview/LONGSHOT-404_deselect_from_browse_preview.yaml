@@ -1,0 +1,32 @@
+# TC-TS-015: DESELECT in Browse Preview removes the item; kept back on Choosing.
+# Test data: ensureLongshot* pages capture the Longshot media this flow needs when it is missing (camera on its Wi-Fi).
+appId: com.targetvision.longshot
+name: "LONGSHOT-404 Deselect Media From Browse Preview"
+tags: [target-studio, browse-preview, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/targetStudio/ensureLongshotPhotos.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 1
+# 1. Open the selected item
+- runFlow:
+    file: ../../../pages/targetStudio/openLongshotPreview.yaml
+    env:
+      INDEX: 1
+- runFlow: ../../../pages/targetStudio/assertPreviewItemSelected.yaml
+# 2. Tap DESELECT
+- runFlow: ../../../pages/targetStudio/tapPreviewSelect.yaml
+- runFlow: ../../../pages/targetStudio/assertPreviewItemNotSelected.yaml
+# 3. Count -1
+- runFlow:
+    file: ../../../pages/targetStudio/assertPreviewSelectionCount.yaml
+    env:
+      COUNT: 0
+# 4. Back to Choosing -> kept
+- runFlow: ../../../pages/targetStudio/closePreview.yaml
+- runFlow: ../../../pages/targetStudio/assertNothingSelected.yaml

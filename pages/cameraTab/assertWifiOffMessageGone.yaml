@@ -1,0 +1,6 @@
+# Waits for the "enable Wi-Fi" message to go away (app reacts to Wi-Fi ON by itself).
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    notVisible: '(?i).*enable wi-?fi.*'
+    timeout: 20000

@@ -1,0 +1,22 @@
+# The stream screen shows "Camera Unavailable / Camera not detected. Please Check your connection" with Go Back
+# (seen 2026-11-13 right after joining the HAWK Wi-Fi: the camera was not answering yet). Taps Go Back, then OPEN
+# on the camera card again (openFirstCamera.yaml also handles SCAN, the Wi-Fi and the resume dialog), and waits
+# for the stream, the resume dialog or the same error again. Called by assertLiveFeed.yaml.
+appId: com.targetvision.longshot
+---
+- tapOn: 'Go Back'
+- waitForAnimationToEnd:
+    timeout: 3000
+# Go Back should land on the camera card; if it does not, open the Camera tab
+- extendedWaitUntil:
+    visible: 'OPEN|SCAN'
+    timeout: 5000
+    optional: true
+- runFlow:
+    when:
+      notVisible: 'OPEN|SCAN'
+    file: openCameraTab.yaml
+- runFlow: openFirstCamera.yaml
+- extendedWaitUntil:
+    visible: '(?s)Frame Correction|Dismiss|Camera Unavailable.*'
+    timeout: 30000

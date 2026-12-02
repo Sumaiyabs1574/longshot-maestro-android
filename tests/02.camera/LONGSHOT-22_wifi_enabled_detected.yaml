@@ -1,0 +1,20 @@
+# Wi-Fi is turned back on while the app stays open: the UI must update without a restart.
+# Same steps as WIFI-11: when Wi-Fi comes back the phone does not rejoin a network by itself (saved office
+# networks have auto reconnect off; seen 2026-11-10 the "Enable Wi-Fi" message stayed 20 s), so a saved network is joined in
+# Settings and Longshot is brought back WITHOUT a restart.
+appId: com.targetvision.longshot
+name: "LONGSHOT-22 App detects Wi-Fi turned on"
+tags: [camera, wifi, real-device]
+onFlowComplete:
+  - runFlow: ../../pages/wifi/wifiOn.yaml
+---
+- runFlow: ../../pages/wifi/wifiOff.yaml
+- runFlow: ../../pages/cameraTab/openCameraTab.yaml
+- runFlow: ../../pages/cameraTab/assertWifiOffMessage.yaml
+- runFlow: ../../pages/wifi/wifiOn.yaml
+- runFlow:
+    file: ../../pages/wifi/selectSavedWifi.yaml
+    env:
+      WIFI_NAME: "BS23 - Guest"
+- runFlow: ../../pages/common/returnToApp.yaml
+- runFlow: ../../pages/cameraTab/assertWifiOffMessageGone.yaml

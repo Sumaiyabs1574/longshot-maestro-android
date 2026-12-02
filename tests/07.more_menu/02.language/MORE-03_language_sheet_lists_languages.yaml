@@ -1,0 +1,17 @@
+# Tapping the Language row opens the "Select Language" sheet: title "Select Language", the 9 languages in
+# their own names (English, Español (México), Español (España), Tiếng Việt, 简体中文, 한국어, Deutsch,
+# Français, Italiano) and English, the current language, marked as selected.
+appId: com.targetvision.longshot
+name: "MORE-03 Language sheet lists the 9 languages"
+tags: [more-menu, language, pixel-check]
+onFlowComplete:
+  - runFlow: ../../../pages/more/resetLanguage.yaml
+---
+- runFlow: ../../../pages/more/resetLanguage.yaml
+- runFlow: ../../../pages/more/openLanguageSheet.yaml
+- runFlow:
+    file: ../../../pages/more/assertLanguageSheet.yaml
+    env:
+      LANG: en
+- takeScreenshot: MORE-03_language_sheet
+- runFlow: ../../../pages/more/closeLanguageSheetX.yaml

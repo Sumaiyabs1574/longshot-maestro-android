@@ -1,0 +1,22 @@
+# One More page switch is ON or OFF.  env SWITCH = export | audio | stats, STATE = on | off
+# Pixel check (the switch has no label): ON = orange thumb at the right end of the track; OFF = grey track there.
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: switchPoint.js
+    env:
+      SWITCH: ${SWITCH}
+- runFlow:
+    when:
+      true: ${STATE == 'on'}
+    file: ../common/pixelCheck.yaml
+    env:
+      PX: 'colour at=${output.sw.thumb} is=orange'
+      LABEL: '${output.sw.label}_ON'
+- runFlow:
+    when:
+      true: ${STATE == 'off'}
+    file: ../common/pixelCheck.yaml
+    env:
+      PX: 'colour at=${output.sw.thumb} not=orange'
+      LABEL: '${output.sw.label}_OFF'

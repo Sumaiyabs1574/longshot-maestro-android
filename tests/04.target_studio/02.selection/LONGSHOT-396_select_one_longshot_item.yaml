@@ -1,0 +1,21 @@
+# TC-TS-007: Selecting one Longshot item: tapping its circle adds it, the selection bar reads 1 of 8, the header
+# "1 selected" and CONTINUE can be tapped. LONG-1744 design: the circle selects and a tile tap (or long-press) opens
+# Preview, so the Qase long-press step is done with the circle here.
+# Test data: ensureLongshot* pages capture the Longshot media this flow needs when it is missing (camera on its Wi-Fi).
+appId: com.targetvision.longshot
+name: "LONGSHOT-396 Select One Longshot Media Item"
+tags: [target-studio, selection, long-1744, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/targetStudio/ensureLongshotPhotos.yaml
+# 1. Tap the circle of the newest Longshot item
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 1
+# 2-3. Item shows the selected state, count 1/8
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 1
+# 4. Review (CONTINUE) available
+- runFlow: ../../../pages/targetStudio/assertContinueEnabled.yaml

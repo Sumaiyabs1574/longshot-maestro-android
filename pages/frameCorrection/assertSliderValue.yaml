@@ -1,0 +1,4 @@
+# The tool env: TOOL still shows the value remembered by rememberSliderValue.yaml.
+appId: com.targetvision.longshot
+---
+- assertVisible: '${output.fcValues[TOOL]}'

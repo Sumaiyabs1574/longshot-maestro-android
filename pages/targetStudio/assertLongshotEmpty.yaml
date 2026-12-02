@@ -1,0 +1,8 @@
+# Empty Longshot state: "No Longshot media yet", a hint to switch to Phone and a "Go to Phone" button.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: 'No Longshot media yet'
+    timeout: 10000
+- assertVisible: 'Switch to Phone to add from your gallery or camera.'
+- assertVisible: 'Go to Phone'

@@ -1,0 +1,8 @@
+# The (expanded) card shows env: MEASUREMENT = 'Group Size' | 'Group W/H' | 'Adjustment to Zero'.
+# The card has no row labels: the row is found by its units (../measurement/cardRowRegex.js).
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: ../measurement/assertCardRow.yaml
+    env:
+      OPTION: '${MEASUREMENT}'

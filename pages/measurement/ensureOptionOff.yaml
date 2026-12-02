@@ -1,0 +1,9 @@
+# Makes sure option env: OPTION is OFF in the open MEASUREMENT menu.
+# The switch state cannot be read, so this relies on the fresh-setup default (all options ON) and flips
+# the switch once. Call it at most once per option in a flow.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: toggleOption.yaml
+    env:
+      OPTION: '${OPTION}'

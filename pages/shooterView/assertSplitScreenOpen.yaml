@@ -1,0 +1,9 @@
+# Split view is open (portrait): the divider opens the Action Menu, whose items are text ("Swap sides", "Close", ...)
+# and only exist in split view - FAILS otherwise. The menu is closed again (second divider tap).
+# LONG-1763: the menu opens from the divider (was a long-press on the Shooter View panel with "Close selfie").
+# TODO(measure): the divider point (multiLens/mlPoint.js). If coming back from full-screen Frame Correction /
+# Measurement Setup can still leave the halves swapped (seen 2026-11-10 with the old UI), add a check here.
+appId: com.targetvision.longshot
+---
+- runFlow: ../multiLens/openActionMenu.yaml
+- runFlow: ../multiLens/closeActionMenu.yaml

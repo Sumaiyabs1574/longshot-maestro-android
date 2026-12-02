@@ -1,0 +1,15 @@
+# Taps Start measurement until Frame Correction opens.
+# Until the camera's first video frame arrives (10-20 s after OPEN) the tap does nothing, so we retry.
+appId: com.targetvision.longshot
+---
+- repeat:
+    while:
+      notVisible: 'Straighten, fix perspective, crop'
+    times: 15
+    commands:
+      - runFlow: ../measurement/tapMeasurementButton.yaml
+      - extendedWaitUntil:
+          visible: 'Straighten, fix perspective, crop'
+          timeout: 3000
+          optional: true
+- runFlow: waitForPhoto.yaml

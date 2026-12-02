@@ -1,0 +1,16 @@
+# Both cameras are listed (names in ../common/cameras.js). Needs two cameras on: tag needs-2-cameras
+# and env CAMERAS: '2' in the flow header.
+# App 5.4.5 (seen 2026-11-13): with several cameras the tab shows a tile per camera under the heading
+# "Camera / <n> Cameras Found". There is NO "Longshot Cameras" title - that one belongs to the generic
+# card shown when no camera was found (../cameraTab/assertGenericCameraCard.yaml).
+appId: com.targetvision.longshot
+---
+- runScript: ../common/cameras.js
+- extendedWaitUntil:
+    visible: '${output.CAMERA_2}'
+    timeout: 30000
+- assertVisible: '${output.CAMERA_1}'
+- runFlow:
+    file: ../multiCamera/assertCameraCount.yaml
+    env:
+      COUNT: '2'

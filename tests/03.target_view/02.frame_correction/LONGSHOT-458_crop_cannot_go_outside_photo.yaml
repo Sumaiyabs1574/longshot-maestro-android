@@ -1,0 +1,35 @@
+# TC-MS-016: dragging a handle past the photo edge stops the crop at the photo boundary.
+# Qase duplicates: LONGSHOT-491 (same case)
+appId: com.targetvision.longshot
+name: "LONGSHOT-458 Crop cannot go outside photo bounds"
+tags: [target-view, frame-correction, needs-camera, needs-longshot-wifi, visual-check]
+---
+- runFlow: ../../../pages/common/openFrameCorrection.yaml
+- runFlow:
+    file: ../../../pages/frameCorrection/selectTool.yaml
+    env:
+      TOOL: 'Crop'
+# 1. Drag a handle beyond the photo edge (edge handle, then corner handle)
+- runFlow:
+    file: ../../../pages/frameCorrection/dragCropHandle.yaml
+    env:
+      HANDLE: 'left'
+      MOVE: 'in'
+- runFlow:
+    file: ../../../pages/frameCorrection/dragCropHandle.yaml
+    env:
+      HANDLE: 'left'
+      MOVE: 'beyond'
+- runFlow:
+    file: ../../../pages/frameCorrection/dragCropHandle.yaml
+    env:
+      HANDLE: 'bottomRight'
+      MOVE: 'in'
+- runFlow:
+    file: ../../../pages/frameCorrection/dragCropHandle.yaml
+    env:
+      HANDLE: 'bottomRight'
+      MOVE: 'beyond'
+# 2. Observe the frame -> stops at the photo boundary, no blank area included
+- takeScreenshot: LONGSHOT-458_beyond_edges
+# Visual check: the crop frame ends exactly at the photo edges; no blank / out-of-image area inside it.

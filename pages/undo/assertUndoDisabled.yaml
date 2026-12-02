@@ -1,0 +1,10 @@
+# NOT USED. Undo (second icon of the bottom bar) looks disabled.
+# On app 5.4.5 the Undo button has no label, reports enabled=true and keeps its normal look even with no
+# markers on the feed; that is accepted as correct, so LONGSHOT-42 checks what tapping Undo does instead.
+# Kept as a screenshot check in case a disabled look is added: <flow>_check<n>_Undo_disabled.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: ../common/visualCheck.yaml
+    env:
+      LABEL: 'Undo disabled'

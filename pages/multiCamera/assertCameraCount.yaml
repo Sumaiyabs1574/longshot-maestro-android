@@ -1,0 +1,8 @@
+# The Camera tab heading counts the cameras it found. The heading is ONE node holding two lines,
+# "Camera\n<n> Cameras Found" (app 5.4.5, seen 2026-11-13), and Maestro matches the whole text.
+# Pass the number with env: COUNT
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '(?s)Camera\n${COUNT} Cameras Found'
+    timeout: 30000

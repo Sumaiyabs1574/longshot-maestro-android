@@ -1,0 +1,7 @@
+# Measurement Setup screen (after Frame Correction CONFIRM / SKIP): REF 1, REF 2, POA steps.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: 'MEASUREMENT SETUP'
+    timeout: 15000
+- assertVisible: 'Tap to place a point'

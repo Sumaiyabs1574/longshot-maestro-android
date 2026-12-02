@@ -1,0 +1,10 @@
+# Runs the full measurement setup wizard on the current camera stream
+# (Reference Point 1 + 2, Point of Aim, 1 in reference, 100 yd distance) until Measurement is Active.
+# Order in the app: Frame Correction (left as is, CONFIRM) -> Measurement Setup -> distance values.
+# Pass env FC_ACTION: 'skip' to SKIP Frame Correction instead (see measurement/openSetupWizard.yaml).
+# Optional env TARGET_DISTANCE (yd, default '100'): see ../measurement/completeSetupWizard.yaml.
+appId: com.targetvision.longshot
+---
+- runFlow: ../measurement/openSetupWizard.yaml
+- runFlow: ../measurement/assertWizardInstructions.yaml
+- runFlow: ../measurement/completeSetupWizard.yaml

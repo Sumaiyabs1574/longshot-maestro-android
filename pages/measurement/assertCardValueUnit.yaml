@@ -1,0 +1,10 @@
+# The Group Shot Marker Card shows the value of env: OPTION in unit env: UNIT (IN | CM | MOA | MIL)
+# (e.g. OPTION 'Group Size', UNIT 'CM' -> Group Size row "0.73 CM  0.70 MOA").
+# The row is found by its units (see cardRowRegex.js).
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: cardRowRegex.js
+- extendedWaitUntil:
+    visible: '${output.cardUnitRe}'
+    timeout: 10000

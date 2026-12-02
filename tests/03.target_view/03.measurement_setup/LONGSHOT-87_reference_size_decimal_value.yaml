@@ -1,0 +1,28 @@
+# Distance calibration dialog: Inches can be selected and a decimal Reference Size (0.75) is accepted.
+# The decimal entry comes from the case title/description (the Qase step only selects Inches).
+appId: com.targetvision.longshot
+name: "LONGSHOT-87 Reference Size supports decimal values"
+tags: [target-view, measurement-setup, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/common/openTargetView.yaml
+- runFlow: ../../../pages/measurement/openDistanceDialog.yaml
+# 1. Select Inches -> IN selected and highlighted
+- runFlow:
+    file: ../../../pages/measurement/selectInputUnit.yaml
+    env:
+      FIELD: 'Reference Size'
+      UNIT: 'IN'
+- runFlow:
+    file: ../../../pages/measurement/assertInputUnitSelected.yaml
+    env:
+      FIELD: 'Reference Size'
+      UNIT: 'IN'
+#    Decimal value is allowed
+- runFlow:
+    file: ../../../pages/measurement/enterReferenceDistance.yaml
+    env:
+      VALUE: '0.75'
+- runFlow:
+    file: ../../../pages/measurement/assertInputAccepted.yaml
+    env:
+      VALUE: '0.75'

@@ -1,0 +1,7 @@
+# The Capture button (big orange button in the middle of the stream's bottom bar) has no accessibility
+# label, so it cannot be found by itself. We check the camera stream screen it belongs to is open.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: 'Frame Correction'
+    timeout: 10000

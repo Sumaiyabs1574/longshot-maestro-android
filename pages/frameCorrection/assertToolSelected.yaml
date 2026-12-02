@@ -1,0 +1,13 @@
+# The tool env: TOOL is the active one (its button is selected and the ruler belongs to it).
+# 'Crop' has no button: we only check the screen is still Frame Correction.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    when:
+      true: ${TOOL != 'Crop'}
+    commands:
+      - assertVisible:
+          text: '(?s)[^,]*, ${TOOL}.*'
+          selected: true
+      - assertVisible: '${TOOL}, .*'
+- assertVisible: 'Straighten, fix perspective, crop'

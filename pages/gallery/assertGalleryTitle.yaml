@@ -1,0 +1,6 @@
+# The Gallery has no "Gallery" title text: its header is the Longshot logo plus the tab bar.
+# We check the tab bar, which only exists on the Gallery screen.
+appId: com.targetvision.longshot
+---
+- assertVisible: 'All'
+- assertVisible: 'Favorites'

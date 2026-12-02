@@ -1,0 +1,5 @@
+# VERIFY: case 24 says the "old Wi-Fi section" is hidden once a camera was added.
+# We assume that is the "How to connect" section. Change it if it is a different block.
+appId: com.targetvision.longshot
+---
+- assertNotVisible: 'How to connect'

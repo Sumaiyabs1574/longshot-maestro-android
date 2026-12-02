@@ -1,0 +1,137 @@
+# LONGSHOT-684 (LONG-1763): The preview's place is saved per orientation and kept after a restart. Strict: the preview is opened from the
+# camera button where the saved place puts it and its split action must open split view there. (Size changes
+# are covered by LONGSHOT-683; here only the place is moved.) Both places are put back at the end.
+# Tap points: pages/multiLens/mlPoint.js - worked out from the Figma, NOT measured on the phone yet (tag
+# needs-measure). Readable checks: the Action Menu items are text, so the menu proves split view and which phone
+# view is open; panes and the preview have no labels, so they are checked with pixel compares (pixelcheck.bat
+# must run) and screenshots.
+appId: com.targetvision.longshot
+name: 'LONGSHOT-684 Preview position and size are saved separately for portrait and landscape'
+tags: [multi-lens-view, long-1763, resize, persistence, landscape, needs-camera, needs-longshot-wifi, needs-measure]
+onFlowComplete:
+  - runFlow:
+      when:
+        true: ${output.splitOpen}
+      file: ../../../pages/multiLens/closeSplitView.yaml
+  - runFlow: ../../../pages/common/rotateToPortrait.yaml
+  - runFlow:
+      when:
+        true: ${typeof output.mlPreviewAt !== 'undefined' && output.mlPreviewAt != ''}
+      file: ../../../pages/multiLens/movePreviewBack.yaml
+      env:
+        BUTTON: '${output.mlButtonAt}'
+        AT: '${output.mlPreviewAt}'
+---
+- runFlow: ../../../pages/multiLens/startTargetViewShooter.yaml
+# 1. Portrait: move to the top right, close
+- runFlow: ../../../pages/multiLens/openPreview.yaml
+- runFlow:
+    file: ../../../pages/multiLens/dragInResizeMode.yaml
+    env:
+      HOLD: '21%,81%'
+      FROM: '21%,81%'
+      TO: '79%,22%'
+      ORIENT: 'portrait'
+- evalScript: ${output.mlPreviewAt = '79%,22%'; output.mlButtonAt = '91%,13%'}
+- runFlow:
+    file: ../../../pages/multiLens/closePreview.yaml
+    env:
+      AT: '79%,22%'
+# 2. Landscape: opens at the landscape default, not the portrait place
+- runFlow: ../../../pages/common/rotateToLandscape.yaml
+- runFlow:
+    file: ../../../pages/multiLens/openPreview.yaml
+    env:
+      ORIENT: 'landscape'
+- runFlow:
+    file: ../../../pages/multiLens/tapPreviewAction.yaml
+    env:
+      ACTION: 'split'
+      ORIENT: 'landscape'
+- runFlow:
+    file: ../../../pages/multiLens/openActionMenu.yaml
+    env:
+      ORIENT: 'landscape'
+- tapOn: 'Close'
+- waitForAnimationToEnd:
+    timeout: 2500
+# 3. Landscape: move to the top right, close
+- runFlow:
+    file: ../../../pages/multiLens/openPreview.yaml
+    env:
+      ORIENT: 'landscape'
+- runFlow:
+    file: ../../../pages/multiLens/dragInResizeMode.yaml
+    env:
+      HOLD: '12%,66%'
+      FROM: '12%,66%'
+      TO: '88%,25%'
+      ORIENT: 'landscape'
+- runFlow:
+    file: ../../../pages/multiLens/closePreview.yaml
+    env:
+      ORIENT: 'landscape'
+      AT: '88%,25%'
+# 4. Portrait: opens at the portrait place from step 1
+- runFlow: ../../../pages/common/rotateToPortrait.yaml
+- runFlow:
+    file: ../../../pages/multiLens/openPreview.yaml
+    env:
+      AT: '91%,13%'
+- runFlow:
+    file: ../../../pages/multiLens/tapPreviewAction.yaml
+    env:
+      ACTION: 'split'
+      AT: '79%,22%'
+- runFlow: ../../../pages/multiLens/openActionMenu.yaml
+- tapOn: 'Close'
+- waitForAnimationToEnd:
+    timeout: 2500
+# 5. Restart: portrait and landscape places kept
+- runFlow: ../../../pages/common/openTargetView.yaml
+- runFlow:
+    file: ../../../pages/multiLens/openPreview.yaml
+    env:
+      AT: '91%,13%'
+- runFlow:
+    file: ../../../pages/multiLens/tapPreviewAction.yaml
+    env:
+      ACTION: 'split'
+      AT: '79%,22%'
+- runFlow: ../../../pages/multiLens/openActionMenu.yaml
+- tapOn: 'Close'
+- waitForAnimationToEnd:
+    timeout: 2500
+- runFlow: ../../../pages/common/rotateToLandscape.yaml
+- runFlow:
+    file: ../../../pages/multiLens/openPreview.yaml
+    env:
+      ORIENT: 'landscape'
+      AT: '96%,13%'
+- runFlow:
+    file: ../../../pages/multiLens/tapPreviewAction.yaml
+    env:
+      ACTION: 'split'
+      ORIENT: 'landscape'
+      AT: '88%,25%'
+- runFlow:
+    file: ../../../pages/multiLens/openActionMenu.yaml
+    env:
+      ORIENT: 'landscape'
+- tapOn: 'Close'
+- waitForAnimationToEnd:
+    timeout: 2500
+# Put both places back
+- runFlow:
+    file: ../../../pages/multiLens/movePreviewBack.yaml
+    env:
+      ORIENT: 'landscape'
+      BUTTON: '96%,13%'
+      AT: '88%,25%'
+- runFlow: ../../../pages/common/rotateToPortrait.yaml
+- runFlow:
+    file: ../../../pages/multiLens/movePreviewBack.yaml
+    env:
+      BUTTON: '91%,13%'
+      AT: '79%,22%'
+- evalScript: ${output.mlPreviewAt = ''; output.mlButtonAt = ''}

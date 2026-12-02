@@ -1,0 +1,29 @@
+# Needs Measurement Active. Builds two shot groups with 3 markers each:
+#   Group A = Red  at 46%,46% / 54%,48% / 50%,54%
+#   Group B = Blue at 28%,62% / 34%,60% / 31%,63%   (Blue is the active group at the end)
+# (the photo only covers y 39-64 % of the screen, so the third point is 63 %, not 67 %)
+# Free spots for more Group B markers, used by some tests: 37%,57% and 24%,56%
+# Groups are numbered in the order they are created: Red = G1, Blue = G2 on the Shot Marker Cards.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: setActiveColour.yaml
+    env:
+      COLOUR: 'Red'
+- runFlow: ../common/placeShotMarkers.yaml
+- runFlow:
+    file: setActiveColour.yaml
+    env:
+      COLOUR: 'Blue'
+- runFlow:
+    file: ../targetView/placeShotMarker.yaml
+    env:
+      POINT: '28%,62%'
+- runFlow:
+    file: ../targetView/placeShotMarker.yaml
+    env:
+      POINT: '34%,60%'
+- runFlow:
+    file: ../targetView/placeShotMarker.yaml
+    env:
+      POINT: '31%,63%'

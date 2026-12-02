@@ -1,0 +1,6 @@
+# Declines the Android screen recording dialog (Cancel).
+appId: com.targetvision.longshot
+---
+- tapOn: 'Cancel'
+- waitForAnimationToEnd:
+    timeout: 2000

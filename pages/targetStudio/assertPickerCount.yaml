@@ -1,0 +1,6 @@
+# The Photo Picker's bottom bar shows env: COUNT picked items (the number right of "Deselect all").
+appId: com.targetvision.longshot
+---
+- assertVisible:
+    text: '${COUNT}'
+    rightOf: 'Deselect all'

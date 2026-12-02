@@ -1,0 +1,12 @@
+# While Measurement is Active the Reference Points and PoA are hidden and cannot be dragged. The
+# MEASUREMENT menu says "To adjust both the reference point and point of aim as needed, click here.";
+# "click here" (no label, tapped by position) shows RP1, RP2 and the PoA with a "Confirm Placement" bar.
+# Drag them with targetView/dragOnFeed.yaml, then call confirmPlacement.yaml.
+appId: com.targetvision.longshot
+---
+- runFlow: openMeasurementMenu.yaml
+- tapOn:
+    point: '11%,20%'
+- extendedWaitUntil:
+    visible: 'Confirm Placement'
+    timeout: 5000

@@ -1,0 +1,34 @@
+# TC-TS-038: A selected item opened in Browse Preview offers only DESELECT, so it cannot be added twice.
+# Test data: ensureLongshot* pages capture the Longshot media this flow needs when it is missing (camera on its Wi-Fi).
+# Qase duplicates: LONGSHOT-280, LONGSHOT-314, LONGSHOT-382, LONGSHOT-427 (same case)
+appId: com.targetvision.longshot
+name: "LONGSHOT-246 Prevent Duplicate Selection of Same Media"
+tags: [target-studio, edge-cases, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/targetStudio/ensureLongshotPhotos.yaml
+# 1. Select A
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 1
+# 2. Open A in Browse Preview
+- runFlow:
+    file: ../../../pages/targetStudio/openLongshotPreview.yaml
+    env:
+      INDEX: 1
+# 3. Selecting it again is not offered
+- runFlow: ../../../pages/targetStudio/assertPreviewItemSelected.yaml
+# 4. Count unchanged
+- runFlow:
+    file: ../../../pages/targetStudio/assertPreviewSelectionCount.yaml
+    env:
+      COUNT: 1
+- runFlow: ../../../pages/targetStudio/closePreview.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 1

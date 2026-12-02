@@ -1,0 +1,33 @@
+# Grid unit MOA: grid uses the MOA scale. MOA is the default, so MIL is picked first to see the change.
+# Defaults restored at the end.
+appId: com.targetvision.longshot
+name: "LONGSHOT-127 Select Grid unit type MOA"
+tags: [target-view, grid-overlay, needs-camera, needs-longshot-wifi, visual-check]
+onFlowComplete:
+  - runFlow: ../../../pages/measurement/restoreMeasurementDefaults.yaml
+---
+- runFlow: ../../../pages/common/openTargetViewWithMeasurement.yaml
+# 1. Open Grid Overlay settings
+- runFlow: ../../../pages/grid/openGridSettings.yaml
+- runFlow:
+    file: ../../../pages/measurement/selectUnit.yaml
+    env:
+      OPTION: 'Grid Overlay'
+      UNIT: 'MIL'
+# 2. Select MOA -> MOA highlighted
+- runFlow:
+    file: ../../../pages/measurement/selectUnit.yaml
+    env:
+      OPTION: 'Grid Overlay'
+      UNIT: 'MOA'
+- runFlow:
+    file: ../../../pages/measurement/assertUnitSelected.yaml
+    env:
+      OPTION: 'Grid Overlay'
+      UNIT: 'MOA'
+# 3. Return to Target View -> feed resumes at once
+- runFlow: ../../../pages/measurement/closeMeasurementMenu.yaml
+# 4. Grid uses the MOA scale
+- runFlow: ../../../pages/grid/assertGridOverlayVisible.yaml
+- takeScreenshot: LONGSHOT-127_grid_moa
+# Visual check: grid spacing matches the MOA scale (labels in MOA if shown)

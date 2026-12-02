@@ -1,0 +1,12 @@
+# Undo = second icon of the bottom bar (no label, tapped by position; SM-A135F portrait).
+# Point per screen layout (env LAYOUT, default portrait): ../common/layoutPoint.js
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: ../common/layoutPoint.js
+    env:
+      NAME: 'undo'
+- tapOn:
+    point: '${output.layoutPoint}'
+- waitForAnimationToEnd:
+    timeout: 2000

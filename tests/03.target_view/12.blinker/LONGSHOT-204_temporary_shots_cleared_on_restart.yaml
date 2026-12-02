@@ -1,0 +1,20 @@
+# Qase case has no steps: derived from the title. Shots are temporary: after an app restart the Blinker has
+# no shots any more (seen 2026-11-10: the timeline is empty and the first tap shows "baseline not yet
+# established" again). Readable: before the restart a tap blinks, after it the first tap does not.
+appId: com.targetvision.longshot
+name: "LONGSHOT-204 Temporary shots cleared after app initialization"
+tags: [target-view, blinker, needs-camera, needs-longshot-wifi, no-qase-steps, visual-check]
+---
+- runFlow: ../../../pages/common/openTargetViewWithShots.yaml
+- runFlow: ../../../pages/blinker/startBlinking.yaml
+- runFlow: ../../../pages/blinker/stopBlinking.yaml
+# Restart the app (openTargetView stops and relaunches it) -> no shots left
+- runFlow: ../../../pages/common/openTargetView.yaml
+- runFlow: ../../../pages/blinker/openBlinkerPanel.yaml
+- runFlow:
+    file: ../../../pages/blinker/assertShotTimeline.yaml
+    env:
+      LABEL: 'empty after restart'
+- runFlow: ../../../pages/blinker/closeBlinkerPanel.yaml
+- runFlow: ../../../pages/blinker/tapBlinkerIcon.yaml
+- runFlow: ../../../pages/blinker/assertNoShotsPrompt.yaml

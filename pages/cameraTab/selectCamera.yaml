@@ -1,0 +1,4 @@
+# Taps a camera tile by name. Pass the name with env: CAMERA_NAME
+appId: com.targetvision.longshot
+---
+- tapOn: '${CAMERA_NAME}'

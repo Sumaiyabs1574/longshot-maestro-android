@@ -1,0 +1,36 @@
+# Raises a setting in the open "Shot Marker Settings". Pass env: SLIDER = 'Marker Size' | 'Opacity'.
+# Marker Size: taps the slider track near its right end. Opacity: a dropdown that opens with the current
+# value on top; picks the row two below it (50 % -> 70 %). Tapped by position: the panel has no labels.
+# Optional env LAYOUT: portrait (default) | landscape | split (../common/layoutPoint.js).
+appId: com.targetvision.longshot
+---
+- runFlow:
+    when:
+      true: ${String(SLIDER).toLowerCase() == 'marker size'}
+    commands:
+      - runScript:
+          file: ../common/layoutPoint.js
+          env:
+            NAME: 'sizeUp'
+      - tapOn:
+          point: '${output.layoutPoint}'
+- runFlow:
+    when:
+      true: ${String(SLIDER).toLowerCase() == 'opacity'}
+    commands:
+      - runScript:
+          file: ../common/layoutPoint.js
+          env:
+            NAME: 'opacityButton'
+      - tapOn:
+          point: '${output.layoutPoint}'
+      - waitForAnimationToEnd:
+          timeout: 1500
+      - runScript:
+          file: ../common/layoutPoint.js
+          env:
+            NAME: 'opacity70'
+      - tapOn:
+          point: '${output.layoutPoint}'
+- waitForAnimationToEnd:
+    timeout: 2000

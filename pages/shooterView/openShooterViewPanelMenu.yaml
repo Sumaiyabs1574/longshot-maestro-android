@@ -1,0 +1,7 @@
+# Opens the split view Action Menu (LONG-1763: tap the DIVIDER; before, long-press the Shooter View panel). The menu
+# always opens on the Target View side, so the old "Shooter View on top" probing is gone: output.shooterViewOnTop
+# stays false (kept for old callers). Does NOT fail by itself: callers check 'Swap sides' / 'Close' afterwards.
+appId: com.targetvision.longshot
+---
+- evalScript: ${output.shooterViewOnTop = false}
+- runFlow: ../multiLens/tryOpenActionMenu.yaml

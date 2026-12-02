@@ -1,0 +1,16 @@
+# The Gallery's Image tab now holds exactly one more item than rememberImageCount.yaml recorded
+# (output.imageCountNext). Opens the Gallery, Image tab, then the newest item: the image viewer header must
+# end in "of <imageCountNext>". Only the IMAGE viewer shows this counter (the video viewer exposes nothing),
+# so this also shows the new item is an image. Leaves the newest image open full screen.
+appId: com.targetvision.longshot
+---
+- runFlow: ../common/openGallery.yaml
+- runFlow:
+    file: selectGalleryTab.yaml
+    env:
+      TAB: 'Image'
+- runFlow: assertGalleryNotEmpty.yaml
+- runFlow: openLatestMedia.yaml
+- extendedWaitUntil:
+    visible: '.* [0-9]+ of ${output.imageCountNext}'
+    timeout: 10000

@@ -1,0 +1,50 @@
+# Every text of the More page is in the given language (strings.js).
+#   env LANG = en | esMX | esES | vi | zh | ko | de | fr | it
+# The five Preferences rows share ONE accessibility label ("Language\nEnglish\nExport Measurement Data..."),
+# so each row text is checked as a whole line of that label.
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: strings.js
+    env:
+      LANG: ${LANG}
+- extendedWaitUntil:
+    visible: ${output.more.preferences}
+    timeout: 10000
+    label: '"Preferences" header in ${LANG}'
+- assertVisible:
+    text: ${output.more.language}
+    label: '"Language" row in ${LANG}'
+- assertVisible:
+    text: ${output.more.currentLanguage}
+    label: 'Language row shows the current language (${LANG})'
+- assertVisible:
+    text: ${output.more.exportData}
+    label: '"Export Measurement Data" row in ${LANG}'
+- assertVisible:
+    text: ${output.more.cameraAudio}
+    label: '"Enable Camera Audio" row in ${LANG}'
+- assertVisible:
+    text: ${output.more.streamStats}
+    label: '"Stream Stats" row in ${LANG}'
+- assertVisible:
+    text: ${output.more.legacyMedia}
+    label: '"Transfer Legacy Media" row in ${LANG}'
+- assertVisible:
+    text: ${output.more.importBtn}
+    label: '"Import" button in ${LANG}'
+- assertVisible:
+    text: ${output.more.others}
+    label: '"Others" header in ${LANG}'
+- assertVisible:
+    text: ${output.more.advisorPortal}
+    label: '"Longshot Advisor Portal" in ${LANG}'
+- assertVisible:
+    text: ${output.more.requestTranslation}
+    label: '"Request Translation" in ${LANG}'
+- assertVisible:
+    text: ${output.more.reportBug}
+    label: '"Report a Bug" in ${LANG}'
+- assertVisible:
+    text: ${output.more.version}
+    label: '"Version: x.y.z (build)" in ${LANG}'

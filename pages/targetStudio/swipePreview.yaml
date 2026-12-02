@@ -1,0 +1,22 @@
+# Browse Preview to the next / previous item. Pass env: DIRECTION = 'next' | 'previous'. Only a slow,
+# wide swipe in the lower half changes the item (checked on device); a fast swipe or one on the photo zooms.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    when:
+      true: ${DIRECTION == 'next'}
+    commands:
+      - swipe:
+          start: '88%,70%'
+          end: '10%,70%'
+          duration: 600
+- runFlow:
+    when:
+      true: ${DIRECTION == 'previous'}
+    commands:
+      - swipe:
+          start: '12%,70%'
+          end: '90%,70%'
+          duration: 600
+- waitForAnimationToEnd:
+    timeout: 1500

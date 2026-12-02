@@ -1,0 +1,74 @@
+# Leaves measurement in its default state after a flow that changed options or units.
+# The options and units are SAVED by the app: they survive Quit Measurement and an app restart (checked
+# on app 5.4.5, 2026-11-03), so quitting alone does not reset them and a changed option would leak into
+# every later flow. The menu cannot be read, so we undo what this flow did: every switch it flipped is
+# recorded by toggleOption.yaml (menuToggled.js) and is flipped back here, top to bottom; then the default
+# unit chips are tapped (Group Size IN + MOA, Group W/H IN, Adjustment to Zero MOA, Grid Overlay MOA + 0.25;
+# chips work like radio buttons). Finally measurement is quit, as before.
+# Only runs when Measurement is Active and the menu is closed ("Add Point of Aim", or the PoA counter on
+# builds without labels, left of Frame Correction).
+appId: com.targetvision.longshot
+---
+- runFlow:
+    when:
+      visible:
+        text: '[0-9]+|Add Point of Aim'
+        leftOf: 'Frame Correction'
+    commands:
+      - runFlow: openMeasurementMenu.yaml
+      - runFlow:
+          when:
+            true: ${!!(output.menuOff && output.menuOff['group size'])}
+          file: toggleOption.yaml
+          env:
+            OPTION: 'Group Size'
+      - runFlow:
+          when:
+            true: ${!!(output.menuOff && output.menuOff['group w/h'])}
+          file: toggleOption.yaml
+          env:
+            OPTION: 'Group W/H'
+      - runFlow:
+          when:
+            true: ${!!(output.menuOff && output.menuOff['adjustment to zero'])}
+          file: toggleOption.yaml
+          env:
+            OPTION: 'Adjustment to Zero'
+      - runFlow:
+          when:
+            true: ${!!(output.menuOff && output.menuOff['grid overlay'])}
+          file: toggleOption.yaml
+          env:
+            OPTION: 'Grid Overlay'
+      - runFlow:
+          file: selectUnit.yaml
+          env:
+            OPTION: 'Group Size'
+            UNIT: 'IN'
+      - runFlow:
+          file: selectUnit.yaml
+          env:
+            OPTION: 'Group Size'
+            UNIT: 'MOA'
+      - runFlow:
+          file: selectUnit.yaml
+          env:
+            OPTION: 'Group W/H'
+            UNIT: 'IN'
+      - runFlow:
+          file: selectUnit.yaml
+          env:
+            OPTION: 'Adjustment to Zero'
+            UNIT: 'MOA'
+      - runFlow:
+          file: selectUnit.yaml
+          env:
+            OPTION: 'Grid Overlay'
+            UNIT: 'MOA'
+      - runFlow:
+          file: selectUnit.yaml
+          env:
+            OPTION: 'Grid Overlay'
+            UNIT: '0.25'
+      - runFlow: tapQuitMeasurement.yaml
+      - runFlow: confirmQuitMeasurement.yaml

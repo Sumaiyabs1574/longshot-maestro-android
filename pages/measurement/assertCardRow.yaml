@@ -1,0 +1,10 @@
+# The Group Shot Marker Card shows a value row for env: OPTION
+# ('Group Size' | 'Group W/H' | 'Adjustment to Zero'). The card has no row labels, so the row is found
+# by its units (see cardRowRegex.js).
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: cardRowRegex.js
+- extendedWaitUntil:
+    visible: '${output.cardRowRe}'
+    timeout: 10000

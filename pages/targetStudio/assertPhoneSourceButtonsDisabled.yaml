@@ -1,0 +1,9 @@
+# At 8 of 8 the Phone gallery and Camera buttons are shown but no longer tappable; tapping Phone gallery
+# must not open the picker.
+appId: com.targetvision.longshot
+---
+- tapOn: 'Phone gallery'
+- waitForAnimationToEnd:
+    timeout: 2000
+- assertNotVisible: 'Media grid'
+- runFlow: assertChoosingOpen.yaml

@@ -1,0 +1,34 @@
+# Changes size, colour and opacity in the marker panel, then places a new marker.
+appId: com.targetvision.longshot
+name: "LONGSHOT-40 Marker property changes apply immediately"
+tags: [target-view, shot-marker, needs-camera, needs-longshot-wifi, visual-check]
+# Marker settings are saved by the app: colour, size, opacity and numbering are put back to the defaults
+# at the end (restoreMarkerDefaults.yaml).
+onFlowComplete:
+  - runFlow: ../../../pages/shotMarker/restoreMarkerDefaults.yaml
+---
+- runFlow: ../../../pages/common/openTargetViewWithShots.yaml
+- runFlow: ../../../pages/shotMarker/openMarkerPanel.yaml
+# 1. Change marker size, colour and opacity -> existing markers update immediately
+- runFlow:
+    file: ../../../pages/shotMarker/increaseSlider.yaml
+    env:
+      SLIDER: 'Marker Size'
+- runFlow:
+    file: ../../../pages/shotMarker/selectColour.yaml
+    env:
+      COLOUR: 'Blue'
+- runFlow:
+    file: ../../../pages/shotMarker/decreaseSlider.yaml
+    env:
+      SLIDER: 'Opacity'
+- takeScreenshot: LONGSHOT-40_existing_markers_updated
+# Visual check: existing markers are bigger, blue and more transparent.
+# 2. Place a new marker -> uses the current size, colour and opacity
+- runFlow: ../../../pages/shotMarker/closeMarkerPanel.yaml
+- runFlow:
+    file: ../../../pages/targetView/placeShotMarker.yaml
+    env:
+      POINT: '40%,62%'
+- takeScreenshot: LONGSHOT-40_new_marker
+# Visual check: the new marker at 40%,62% has the same size, colour and opacity as the others.

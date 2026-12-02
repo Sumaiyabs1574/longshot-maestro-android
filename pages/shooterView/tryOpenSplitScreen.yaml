@@ -1,0 +1,5 @@
+# Tries to open split view (same gesture as tapSplitScreen.yaml) when the phone view may be blocked, e.g. after the
+# camera permission was denied. Harmless if no preview is open.
+appId: com.targetvision.longshot
+---
+- runFlow: tapSplitScreen.yaml

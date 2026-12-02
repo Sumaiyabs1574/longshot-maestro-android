@@ -1,0 +1,28 @@
+# LONG-1744 Choose & Combine: with one item selected, the X in the app bar empties the selection at once (no
+# "Discard selection?") and stays on the picker; the app bar goes back to the arrow and "Target Studio".
+# Test data: ensureLongshot* pages capture the Longshot media this flow needs when it is missing (camera on its Wi-Fi).
+appId: com.targetvision.longshot
+name: "STUDIO-2 Clear One Selected Item Without A Prompt"
+tags: [target-studio, selection, long-1744, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/targetStudio/ensureLongshotPhotos.yaml
+# 1. One item selected: X and "1 selected"
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 1
+# 2. Tap X
+- runFlow: ../../../pages/targetStudio/tapClearX.yaml
+# 3-4. Cleared at once, still on the picker
+- runFlow: ../../../pages/targetStudio/assertNoDiscardDialog.yaml
+- runFlow: ../../../pages/targetStudio/assertChoosingOpen.yaml
+- runFlow: ../../../pages/targetStudio/assertNothingSelected.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/assertNoSourceBadge.yaml
+    env:
+      SOURCE: 'Longshot'
+- runFlow: ../../../pages/targetStudio/assertLongshotHasMedia.yaml

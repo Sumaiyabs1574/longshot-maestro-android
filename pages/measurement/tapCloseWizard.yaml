@@ -1,0 +1,19 @@
+# Leaves the setup wizard without saving, from any step.
+# Measurement Setup has a Close (X) button. The distance dialog has no X: its "close without saving"
+# is DISCARD, which returns to Measurement Setup, so we DISCARD first and then Close.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    when:
+      visible: 'DISCARD'
+    commands:
+      - tapOn: 'DISCARD'
+      - waitForAnimationToEnd:
+          timeout: 2000
+- runFlow:
+    when:
+      visible: 'MEASUREMENT SETUP'
+    commands:
+      - tapOn: 'Close'
+      - waitForAnimationToEnd:
+          timeout: 2000

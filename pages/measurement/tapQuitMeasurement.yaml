@@ -1,0 +1,14 @@
+# Power button at the top of the open MEASUREMENT menu (no label, tapped by position)
+# -> "Quit Measurement?" dialog with Cancel / Confirm.
+# Point per screen layout (env LAYOUT, default portrait): ../common/layoutPoint.js
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: ../common/layoutPoint.js
+    env:
+      NAME: 'menuQuit'
+- tapOn:
+    point: '${output.layoutPoint}'
+- extendedWaitUntil:
+    visible: '(?s)Quit Measurement\?.*'
+    timeout: 10000

@@ -1,0 +1,11 @@
+# Expands the docked card if it is collapsed. The card text is one element: collapsed it is only
+# "<shots>\nG<n>"; expanded it adds the distance ("G1 100 YD"), the PoA count and the values.
+appId: com.targetvision.longshot
+---
+# Taps only when NO card is expanded. With two or more groups the inactive groups are always collapsed
+# chips, so "a collapsed chip is visible" is true even while the active card is open, and tapping then
+# collapsed it (MC-53, 2026-11-16). With one group this is the same check as before.
+- runFlow:
+    when:
+      notVisible: '(?s)[^\n]*\nG\d+ .*'
+    file: tapCard.yaml

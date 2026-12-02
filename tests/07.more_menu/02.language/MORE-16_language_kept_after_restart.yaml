@@ -1,0 +1,30 @@
+# The chosen language is saved: after the app is closed and opened again it is still French, on the More
+# page and in the Select Language sheet.
+appId: com.targetvision.longshot
+name: "MORE-16 Language kept after app restart"
+tags: [more-menu, language, pixel-check]
+onFlowComplete:
+  - runFlow: ../../../pages/more/resetLanguage.yaml
+---
+- runFlow: ../../../pages/more/resetLanguage.yaml
+- runFlow:
+    file: ../../../pages/more/selectLanguage.yaml
+    env:
+      LANG: fr
+- stopApp
+- launchApp
+- runFlow: ../../../pages/more/openMoreTab.yaml
+- runFlow:
+    file: ../../../pages/more/assertMoreTexts.yaml
+    env:
+      LANG: fr
+- runFlow:
+    file: ../../../pages/more/assertNoEnglishOnMore.yaml
+    env:
+      LANG: fr
+- runFlow: ../../../pages/more/openLanguageSheet.yaml
+- runFlow:
+    file: ../../../pages/more/assertLanguageSheet.yaml
+    env:
+      LANG: fr
+- runFlow: ../../../pages/more/closeLanguageSheetX.yaml

@@ -1,0 +1,38 @@
+# Start point of the Target View suites in Target Studio mode (env FEED=studio, run_studio.bat):
+# Target Studio with a clean session -> the newest Longshot photo (Images filter) -> CONTINUE -> workspace.
+# The workspace has the stream's toolbar and bottom bar, so the Target View pages work on the photo
+# instead of the live camera. Makes sure the Longshot tab has photos first (captures 3 on the live
+# stream when it has fewer, which needs the camera).
+# env STUDIO_MEDIA='video': opens the newest Longshot VIDEO instead (Videos filter; records one when there is none).
+# Blinker Shot only works on a video in Target Studio: on a photo its button is disabled (STUDIO-10), so the
+# copies that use the Blinker set STUDIO_MEDIA='video' (gen_studio_feed_flows.js).
+appId: com.targetvision.longshot
+---
+- evalScript: ${output.studioVideo = typeof STUDIO_MEDIA !== 'undefined' && String(STUDIO_MEDIA).toLowerCase() == 'video'}
+- runFlow:
+    when:
+      true: ${!output.studioVideo}
+    commands:
+      - runFlow: ensureLongshotPhotos.yaml
+      - runFlow:
+          file: selectFilter.yaml
+          env:
+            FILTER: 'Images'
+- runFlow:
+    when:
+      true: ${output.studioVideo}
+    commands:
+      - runFlow: ensureLongshotVideo.yaml
+      - runFlow:
+          file: selectFilter.yaml
+          env:
+            FILTER: 'Videos'
+- runFlow:
+    file: toggleLongshotItem.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: assertSelectionCount.yaml
+    env:
+      COUNT: 1
+- runFlow: tapContinue.yaml

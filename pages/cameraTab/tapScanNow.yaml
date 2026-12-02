@@ -1,0 +1,4 @@
+# App 5.4.5 has no "Scan Now" button: when no camera answered, the camera card offers SCAN (see assertEmptyState.yaml).
+appId: com.targetvision.longshot
+---
+- tapOn: 'SCAN'

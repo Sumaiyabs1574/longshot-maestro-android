@@ -1,0 +1,8 @@
+# Recording is running: the stream shows a timer like "00:00:09" (HH:MM:SS). Builds with the LONG-1777
+# labels read it as "Recording 00:00:09" (and Capture as "Capture, Recording"); older builds as "00:00:09".
+# The pattern needs all three parts, so it does not match the status-bar clock (e.g. "15:20").
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '(Recording )?[0-9]{2}:[0-9]{2}:[0-9]{2}'
+    timeout: 10000

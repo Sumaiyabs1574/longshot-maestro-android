@@ -1,0 +1,44 @@
+# LONGSHOT-681 (LONG-1763): Resize mode dims the preview and shows white corner handles; a tap outside removes both (pixel compares).
+# Tap points: pages/multiLens/mlPoint.js - worked out from the Figma, NOT measured on the phone yet (tag
+# needs-measure). Readable checks: the Action Menu items are text, so the menu proves split view and which phone
+# view is open; panes and the preview have no labels, so they are checked with pixel compares (pixelcheck.bat
+# must run) and screenshots.
+appId: com.targetvision.longshot
+name: 'LONGSHOT-681 Tap and hold enters resize mode with a scrim and corner handles'
+tags: [multi-lens-view, long-1763, resize, visual-check, needs-camera, needs-longshot-wifi, needs-measure]
+---
+- runFlow: ../../../pages/multiLens/startTargetViewShooter.yaml
+- runFlow: ../../../pages/multiLens/openPreview.yaml
+- runFlow:
+    file: ../../../pages/multiLens/paneCompare.yaml
+    env:
+      SAVE: 'normal'
+      LABEL: 'preview, normal'
+# 1. Tap and hold -> scrim + white corner handles
+- runFlow: ../../../pages/multiLens/enterResizeMode.yaml
+- runFlow:
+    file: ../../../pages/multiLens/paneCompare.yaml
+    env:
+      WITH: 'normal'
+      REGION: '5%,72%,37%,90%'
+      EXPECT: 'changed'
+      LABEL: 'preview dimmed in resize mode'
+- runFlow:
+    file: ../../../pages/multiLens/paneCompare.yaml
+    env:
+      SAVE: 'resize'
+      LABEL: 'resize mode'
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'scrim and four white corner handles on the preview'
+# 2. Tap outside -> scrim and handles gone
+- runFlow: ../../../pages/multiLens/tapOutside.yaml
+- runFlow:
+    file: ../../../pages/multiLens/paneCompare.yaml
+    env:
+      WITH: 'resize'
+      REGION: '5%,72%,37%,90%'
+      EXPECT: 'changed'
+      LABEL: 'resize mode left'
+- runFlow: ../../../pages/multiLens/closePreview.yaml

@@ -1,0 +1,16 @@
+# Video mode -> shutter to start -> about 4 s -> shutter to stop -> back to the Phone tab.
+# VERIFY: start/stop with the same shutter is assumed (the Photo flow was checked; Video was not yet).
+appId: com.targetvision.longshot
+---
+- tapOn: 'Video'
+- waitForAnimationToEnd:
+    timeout: 1000
+- tapOn:
+    point: '50%,85%'
+- extendedWaitUntil:
+    visible: 'longshot-maestro-wait-marker-never-shown'
+    timeout: 4000
+    optional: true
+- tapOn:
+    point: '50%,85%'
+- runFlow: assertChoosingOpen.yaml

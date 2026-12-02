@@ -1,0 +1,32 @@
+# Qase case has no steps: derived from the title. Places 12 markers and checks they are numbered
+# 1..12 with no duplicates and that two-digit numbers are readable.
+appId: com.targetvision.longshot
+name: "LONGSHOT-192 Numbering with a large number of markers"
+tags: [target-view, shot-marker, needs-camera, needs-longshot-wifi, visual-check, no-qase-steps]
+---
+- runFlow: ../../../pages/common/openTargetView.yaml
+# 1. Place 12 markers
+- runFlow: ../../../pages/shotMarker/placeTwelveMarkers.yaml
+# 2. Numbers run 1..12 without duplicates
+- runFlow:
+    file: ../../../pages/shotMarker/assertMarkerNumberOnce.yaml
+    env:
+      NUMBER: '1'
+- runFlow:
+    file: ../../../pages/shotMarker/assertMarkerNumber.yaml
+    env:
+      NUMBER: '9'
+- runFlow:
+    file: ../../../pages/shotMarker/assertMarkerNumber.yaml
+    env:
+      NUMBER: '10'
+- runFlow:
+    file: ../../../pages/shotMarker/assertMarkerNumberOnce.yaml
+    env:
+      NUMBER: '12'
+- runFlow:
+    file: ../../../pages/shotMarker/assertMarkerNumberGone.yaml
+    env:
+      NUMBER: '13'
+- takeScreenshot: LONGSHOT-192_twelve_markers
+# Visual check: all 12 numbers fit inside their markers and are readable.

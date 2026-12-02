@@ -1,0 +1,10 @@
+# The value of env: OPTION is EITHER not shown OR shown as 0 / "-" (e.g. only one shot marker).
+# TODO(selector): same as assertCardValueUnit.yaml
+appId: com.targetvision.longshot
+---
+- runFlow:
+    when:
+      visible: '(?is).*${OPTION}.*[0-9].*'
+    file: assertCardValueZero.yaml
+    env:
+      OPTION: '${OPTION}'

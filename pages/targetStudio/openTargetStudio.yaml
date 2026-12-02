@@ -1,0 +1,8 @@
+# App restarted -> portrait -> Home -> Target Studio card START. Does NOT answer a Resume sheet.
+# Target Studio needs no camera, so this works on any Wi-Fi (no data clear: see clear-state notes in README).
+appId: com.targetvision.longshot
+---
+- launchApp:
+    stopApp: true
+- runFlow: ../common/rotateToPortrait.yaml
+- runFlow: tapTargetStudioStart.yaml

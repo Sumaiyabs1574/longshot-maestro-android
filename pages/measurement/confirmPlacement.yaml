@@ -1,0 +1,10 @@
+# Leaves the marker-adjust mode (openAdjustMarkers.yaml) with "Confirm Placement": back on the stream,
+# the card shows values recalculated for the moved markers.
+appId: com.targetvision.longshot
+---
+- tapOn: 'Confirm Placement'
+- extendedWaitUntil:
+    visible: 'Frame Correction'
+    timeout: 5000
+- waitForAnimationToEnd:
+    timeout: 2000

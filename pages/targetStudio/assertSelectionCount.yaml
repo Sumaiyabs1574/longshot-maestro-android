@@ -1,0 +1,18 @@
+# The selection holds env: COUNT items: "N of 8" in the selection bar, and the header reads "N selected"
+# (or "Target Studio" when nothing is selected).
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '${COUNT} of 8'
+    timeout: 10000
+- runFlow:
+    when:
+      true: ${COUNT == 0}
+    commands:
+      - assertVisible: 'Target Studio'
+      - assertNotVisible: '[0-9]+ selected'
+- runFlow:
+    when:
+      true: ${COUNT > 0}
+    commands:
+      - assertVisible: '${COUNT} selected'

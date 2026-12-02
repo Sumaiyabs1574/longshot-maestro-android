@@ -1,0 +1,29 @@
+# From another language (German) back to English: every More page text is English again and no German
+# text is left.
+appId: com.targetvision.longshot
+name: "MORE-15 Change language back to English"
+tags: [more-menu, language]
+onFlowComplete:
+  - runFlow: ../../../pages/more/resetLanguage.yaml
+---
+- runFlow: ../../../pages/more/resetLanguage.yaml
+- runFlow:
+    file: ../../../pages/more/selectLanguage.yaml
+    env:
+      LANG: de
+- runFlow:
+    file: ../../../pages/more/assertMoreTexts.yaml
+    env:
+      LANG: de
+- runFlow:
+    file: ../../../pages/more/selectLanguage.yaml
+    env:
+      LANG: en
+- runFlow:
+    file: ../../../pages/more/assertMoreTexts.yaml
+    env:
+      LANG: en
+- assertNotVisible: '(?s)(.*\s)?Einstellungen(\s.*)?'
+- assertNotVisible: '(?s)(.*\s)?Messdaten exportieren(\s.*)?'
+- assertNotVisible: '(?s)(.*\s)?Weitere(\s.*)?'
+- assertNotVisible: '(?s)(.*\s)?Einen Fehler melden(\s.*)?'

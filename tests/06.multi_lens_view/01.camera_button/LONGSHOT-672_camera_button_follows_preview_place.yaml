@@ -1,0 +1,115 @@
+# LONGSHOT-672 (LONG-1763): The camera button rests at the side edge nearest the preview's saved place, level with the preview's top in
+# the upper half and its bottom in the lower half. Strict part: the camera button is tapped where the ticket
+# puts it and the preview must open there (split view from it -> Action Menu). NOTE: the Figma notes say the
+# button stays fixed in the bottom left; this follows the ticket's acceptance criteria. The preview is put back
+# in its default corner at the end (also in onFlowComplete).
+# Tap points: pages/multiLens/mlPoint.js - worked out from the Figma, NOT measured on the phone yet (tag
+# needs-measure). Readable checks: the Action Menu items are text, so the menu proves split view and which phone
+# view is open; panes and the preview have no labels, so they are checked with pixel compares (pixelcheck.bat
+# must run) and screenshots.
+appId: com.targetvision.longshot
+name: 'LONGSHOT-672 Camera button rests at the side edge nearest the preview''s saved place'
+tags: [multi-lens-view, long-1763, camera-button, resize, visual-check, needs-camera, needs-longshot-wifi, needs-measure]
+onFlowComplete:
+  - runFlow:
+      when:
+        true: ${output.splitOpen}
+      file: ../../../pages/multiLens/closeSplitView.yaml
+  - runFlow: ../../../pages/common/rotateToPortrait.yaml
+  - runFlow:
+      when:
+        true: ${typeof output.mlPreviewAt !== 'undefined' && output.mlPreviewAt != ''}
+      file: ../../../pages/multiLens/movePreviewBack.yaml
+      env:
+        BUTTON: '${output.mlButtonAt}'
+        AT: '${output.mlPreviewAt}'
+---
+- runFlow: ../../../pages/multiLens/startTargetViewShooter.yaml
+# 1. Move the preview to the top right, close it
+- runFlow: ../../../pages/multiLens/openPreview.yaml
+- runFlow:
+    file: ../../../pages/multiLens/dragInResizeMode.yaml
+    env:
+      HOLD: '21%,81%'
+      FROM: '21%,81%'
+      TO: '79%,22%'
+      ORIENT: 'portrait'
+- evalScript: ${output.mlPreviewAt = '79%,22%'; output.mlButtonAt = '91%,13%'}
+- runFlow:
+    file: ../../../pages/multiLens/closePreview.yaml
+    env:
+      AT: '79%,22%'
+# 2. Camera button at the right edge, level with the preview's top
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'camera button at the right edge, level with the saved preview top'
+# 3. Tap it there -> the preview opens at its saved place (top right)
+- runFlow:
+    file: ../../../pages/multiLens/openPreview.yaml
+    env:
+      AT: '91%,13%'
+- runFlow:
+    file: ../../../pages/multiLens/tapPreviewAction.yaml
+    env:
+      ACTION: 'split'
+      AT: '79%,22%'
+- runFlow: ../../../pages/multiLens/openActionMenu.yaml
+- tapOn: 'Close'
+- waitForAnimationToEnd:
+    timeout: 2500
+# 4. Move the preview to the lower half at the right edge, close it
+- runFlow:
+    file: ../../../pages/multiLens/openPreview.yaml
+    env:
+      AT: '91%,13%'
+- runFlow:
+    file: ../../../pages/multiLens/dragInResizeMode.yaml
+    env:
+      HOLD: '79%,22%'
+      FROM: '79%,22%'
+      TO: '79%,72%'
+      ORIENT: 'portrait'
+- evalScript: ${output.mlPreviewAt = '79%,72%'; output.mlButtonAt = '91%,80%'}
+- runFlow:
+    file: ../../../pages/multiLens/closePreview.yaml
+    env:
+      AT: '79%,72%'
+# 5. Camera button at the right edge, level with the preview's bottom
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'camera button at the right edge, level with the saved preview bottom'
+- runFlow:
+    file: ../../../pages/multiLens/openPreview.yaml
+    env:
+      AT: '91%,80%'
+- runFlow:
+    file: ../../../pages/multiLens/tapPreviewAction.yaml
+    env:
+      ACTION: 'split'
+      AT: '79%,72%'
+- runFlow: ../../../pages/multiLens/openActionMenu.yaml
+- tapOn: 'Close'
+- waitForAnimationToEnd:
+    timeout: 2500
+# 6. Back to the default corner (lower half, left edge): button at the bottom left
+- runFlow:
+    file: ../../../pages/multiLens/movePreviewBack.yaml
+    env:
+      BUTTON: '91%,80%'
+      AT: '79%,72%'
+- evalScript: ${output.mlPreviewAt = ''; output.mlButtonAt = ''}
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'camera button at the left edge, level with the preview bottom'
+- runFlow: ../../../pages/multiLens/openPreview.yaml
+- runFlow:
+    file: ../../../pages/multiLens/tapPreviewAction.yaml
+    env:
+      ACTION: 'split'
+- runFlow: ../../../pages/multiLens/openActionMenu.yaml
+- tapOn: 'Close'
+- waitForAnimationToEnd:
+    timeout: 2500

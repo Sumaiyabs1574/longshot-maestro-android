@@ -1,0 +1,7 @@
+# The connected camera's card shows its name (camera 1 in ../common/cameras.js, "Hawk" on the bench).
+appId: com.targetvision.longshot
+---
+- runScript: ../common/cameras.js
+- extendedWaitUntil:
+    visible: '${output.CAMERA_1}'
+    timeout: 30000

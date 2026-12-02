@@ -1,0 +1,7 @@
+# Sends Longshot to the background (Home), then brings it back without restarting it.
+appId: com.targetvision.longshot
+---
+- pressKey: Home
+- waitForAnimationToEnd:
+    timeout: 3000
+- runFlow: returnToApp.yaml

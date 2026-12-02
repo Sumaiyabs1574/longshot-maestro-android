@@ -1,0 +1,32 @@
+# Puts the Blinker Shot Settings back to the baseline, for onFlowComplete: timed Duration (not Infinite),
+# 10 s, and Capture on Mark OFF if this flow turned it on. Stops a running blink first.
+# Never fails: if the stream is not open (the flow failed elsewhere) it does nothing.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    when:
+      notVisible: 'Frame Correction'
+    commands:
+      - extendedWaitUntil:
+          visible: 'Frame Correction'
+          timeout: 25000
+          optional: true
+- runFlow:
+    when:
+      visible: 'Frame Correction'
+    commands:
+      - runFlow: openBlinkerPanel.yaml
+      - runFlow:
+          file: tapPanel.yaml
+          env:
+            NAME: 'timer'
+      - runFlow:
+          file: tapPanel.yaml
+          env:
+            NAME: 'duration'
+            VALUE: '10'
+      - runFlow:
+          file: setCaptureOnMark.yaml
+          env:
+            STATE: 'off'
+      - runFlow: closeBlinkerPanel.yaml

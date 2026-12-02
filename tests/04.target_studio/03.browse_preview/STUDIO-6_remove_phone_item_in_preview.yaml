@@ -1,0 +1,46 @@
+# LONG-1744 Preview & Select: the Preview of a phone item has REMOVE instead of SELECT. REMOVE takes it out of the
+# selection; removing the last phone item returns to the empty Phone tab.
+appId: com.targetvision.longshot
+name: "STUDIO-6 Remove A Phone Item From Its Preview"
+tags: [target-studio, browse-preview, long-1744, needs-phone-media]
+---
+- runFlow: ../../../pages/targetStudio/openChoosing.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/selectSource.yaml
+    env:
+      SOURCE: 'Phone'
+- runFlow: ../../../pages/targetStudio/openPhoneGallery.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/pickPhonePhotos.yaml
+    env:
+      COUNT: 2
+- runFlow: ../../../pages/targetStudio/confirmPhonePicker.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 2
+# 1. Tap the first phone tile -> Preview with REMOVE, no SELECT
+- runFlow:
+    file: ../../../pages/targetStudio/openPhonePreview.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/assertPhonePreviewPosition.yaml
+    env:
+      POS: '1 of 2'
+# 2. REMOVE -> one phone item left
+- runFlow: ../../../pages/targetStudio/tapRemove.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/assertPhonePreviewPosition.yaml
+    env:
+      POS: '1 of 1'
+- assertVisible: '(?s).*\n1 of 8 selected'
+# 3. REMOVE the last one -> empty Phone tab, nothing selected
+- runFlow: ../../../pages/targetStudio/tapRemove.yaml
+- runFlow: ../../../pages/targetStudio/assertChoosingOpen.yaml
+- runFlow: ../../../pages/targetStudio/assertPhoneEmpty.yaml
+- runFlow: ../../../pages/targetStudio/assertNothingSelected.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/assertNoSourceBadge.yaml
+    env:
+      SOURCE: 'Phone'

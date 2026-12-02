@@ -1,0 +1,56 @@
+# Drives the setup wizard step by step (not setupMeasurement.yaml) until Measurement is Active.
+# Qase skips Reference Point 2, but the wizard needs it, so it is placed too (same points as setupMeasurement.yaml).
+appId: com.targetvision.longshot
+name: "LONGSHOT-159 Full setup wizard end-to-end makes Measurement Active"
+tags: [target-view, measurement-setup, needs-camera, needs-longshot-wifi, visual-check]
+---
+- runFlow: ../../../pages/common/openTargetView.yaml
+# 1. Tap the measurement button -> setup wizard opens
+- runFlow: ../../../pages/measurement/tapMeasurementButton.yaml
+- runFlow: ../../../pages/measurement/skipFrameCorrectionIfShown.yaml
+# 2. Instruction page -> prompted to set reference points and Point of Aim
+- runFlow: ../../../pages/measurement/assertWizardInstructions.yaml
+# 3. Tap the live feed -> Reference Point 1 placed (wizard moves on to Reference Point 2)
+- runFlow:
+    file: ../../../pages/measurement/placeReferencePoint.yaml
+    env:
+      POINT: '40%,40%'
+- runFlow:
+    file: ../../../pages/measurement/assertWizardStep.yaml
+    env:
+      STEP: 'Reference Point 2'
+- runFlow:
+    file: ../../../pages/measurement/placeReferencePoint.yaml
+    env:
+      POINT: '60%,40%'
+# 4. Tap the target centre -> Point of Aim placed
+- runFlow:
+    file: ../../../pages/measurement/placePointOfAim.yaml
+    env:
+      POINT: '50%,50%'
+- takeScreenshot: LONGSHOT-159_markers_placed
+# Visual check: Reference Point 1, Reference Point 2 and PoA markers are on the feed
+# 5. Confirm -> distance calibration dialog
+- runFlow: ../../../pages/measurement/tapConfirm.yaml
+# 6. Reference distance 1.00 -> accepted
+- runFlow:
+    file: ../../../pages/measurement/enterReferenceDistance.yaml
+    env:
+      VALUE: '1.00'
+- runFlow:
+    file: ../../../pages/measurement/assertInputAccepted.yaml
+    env:
+      VALUE: '1.00'
+# 7. Target distance 100 -> accepted
+- runFlow:
+    file: ../../../pages/measurement/enterTargetDistance.yaml
+    env:
+      VALUE: '100'
+- runFlow:
+    file: ../../../pages/measurement/assertInputAccepted.yaml
+    env:
+      VALUE: '100'
+# 8. Submit -> setup completed
+- runFlow: ../../../pages/measurement/tapSubmit.yaml
+# 9. Target View -> Measurement status is Active
+- runFlow: ../../../pages/measurement/assertMeasurementActive.yaml

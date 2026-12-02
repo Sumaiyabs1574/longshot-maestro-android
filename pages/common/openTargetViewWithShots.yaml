@@ -1,0 +1,5 @@
+# Live feed with 3 shot markers placed (no measurement).
+appId: com.targetvision.longshot
+---
+- runFlow: openTargetView.yaml
+- runFlow: placeShotMarkers.yaml

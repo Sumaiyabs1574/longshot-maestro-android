@@ -1,0 +1,11 @@
+appId: com.targetvision.longshot
+name: "WIFI-3 No Wi-Fi shows message and Go to Settings"
+tags: [wifi, real-device]
+onFlowComplete:
+  - runFlow: ../../pages/wifi/wifiOn.yaml
+---
+- runFlow: ../../pages/wifi/wifiOff.yaml
+- runFlow: ../../pages/cameraTab/openCameraTab.yaml
+- runFlow: ../../pages/cameraTab/assertWifiOffMessage.yaml
+- runFlow: ../../pages/cameraTab/assertGoToSettingsVisible.yaml
+- runFlow: ../../pages/cameraTab/assertFreshOrLastCameraState.yaml

@@ -1,0 +1,4 @@
+# The Photo Picker still lists the photo remembered under env: KEY.
+appId: com.targetvision.longshot
+---
+- assertVisible: '${output.tsLabels[KEY]}'

@@ -1,0 +1,53 @@
+# LONGSHOT-670 (LONG-1763): The camera button rests at the bottom left, opens Shooter View the first time and hides while the preview shows.
+# A true first launch needs a fresh install (clearState on the camera Wi-Fi opens Google Play, see README), so
+# the flow starts from "last-used view = Shooter View" (ensureLastViewShooter) instead. Run it once by hand after
+# a fresh install too.
+# Tap points: pages/multiLens/mlPoint.js - worked out from the Figma, NOT measured on the phone yet (tag
+# needs-measure). Readable checks: the Action Menu items are text, so the menu proves split view and which phone
+# view is open; panes and the preview have no labels, so they are checked with pixel compares (pixelcheck.bat
+# must run) and screenshots.
+appId: com.targetvision.longshot
+name: 'LONGSHOT-670 Camera button opens Shooter View the first time'
+tags: [multi-lens-view, long-1763, camera-button, visual-check, needs-camera, needs-longshot-wifi, needs-measure]
+---
+- runFlow: ../../../pages/multiLens/startTargetViewShooter.yaml
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'camera button at the bottom left, no preview'
+# 2. Tap the camera button -> preview opens at the left edge with Shooter View
+- runFlow: ../../../pages/multiLens/openPreview.yaml
+- runFlow:
+    file: ../../../pages/multiLens/paneCompare.yaml
+    env:
+      SAVE: 'p_open'
+      LABEL: 'preview open'
+# 3. Camera button hidden while the preview shows
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'camera button hidden while the preview shows'
+# 4. Close -> preview closes, camera button back
+- runFlow: ../../../pages/multiLens/closePreview.yaml
+- runFlow:
+    file: ../../../pages/multiLens/paneCompare.yaml
+    env:
+      WITH: 'p_open'
+      REGION: '5%,72%,37%,90%'
+      EXPECT: 'changed'
+      LABEL: 'preview closed'
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'camera button back at the bottom left'
+# The preview really was Shooter View: from split view the Action Menu offers the OTHER view
+- runFlow: ../../../pages/multiLens/openPreview.yaml
+- runFlow:
+    file: ../../../pages/multiLens/tapPreviewAction.yaml
+    env:
+      ACTION: 'split'
+- runFlow: ../../../pages/multiLens/openActionMenu.yaml
+- assertVisible: 'Switch to Range View'
+- tapOn: 'Close'
+- waitForAnimationToEnd:
+    timeout: 2500

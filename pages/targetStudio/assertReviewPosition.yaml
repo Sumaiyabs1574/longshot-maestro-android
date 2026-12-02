@@ -1,0 +1,6 @@
+# Review shows item env: POS (e.g. '2 of 3') and its source env: SOURCE (regex: 'Longshot', 'Phone.*', ...).
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '${POS} selected.*${SOURCE}'
+    timeout: 5000

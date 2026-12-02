@@ -1,0 +1,10 @@
+# Starts a video recording: long-press Capture, accept the Android screen recording dialog
+# ("Start recording or casting with Longshot?" -> Start now) when it is shown, then wait for the timer.
+appId: com.targetvision.longshot
+---
+- runFlow: longPressCapture.yaml
+- runFlow:
+    when:
+      visible: '(?i).*start recording or casting.*'
+    file: allowScreenRecording.yaml
+- runFlow: assertRecording.yaml

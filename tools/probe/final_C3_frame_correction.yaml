@@ -1,0 +1,66 @@
+# LONG-1777 final build, area C3: Frame Correction (item 9). Starts with Frame Correction open, nothing changed.
+# Changes are thrown away with Close at the end (not CONFIRM). Every check is optional.
+appId: com.targetvision.longshot
+---
+- assertVisible:
+    id: 'crop_frame'
+    text: 'left 0%, top 0%, right 100%, bottom 100%'
+    optional: true
+- assertVisible:
+    text: '0°, Straighten'
+    selected: true
+    optional: true
+- assertVisible:
+    text: 'Straighten, 0°'
+    optional: true
+# selected follows a tap
+- tapOn: '.*, Vertical perspective'
+- assertVisible:
+    text: '.*, Vertical perspective'
+    selected: true
+    optional: true
+- assertVisible:
+    text: '.*, Straighten'
+    selected: false
+    optional: true
+- tapOn: '.*, Straighten'
+- assertVisible:
+    text: '.*, Straighten'
+    selected: true
+    optional: true
+# ruler drag to the minus side: true minus sign in both values
+- runFlow:
+    file: ../../pages/frameCorrection/dragSlider.yaml
+    env:
+      DIRECTION: 'minus'
+- assertVisible:
+    text: 'Straighten, −\d+(\.\d+)?°'
+    optional: true
+- assertVisible:
+    text: '−\d+(\.\d+)?°, Straighten'
+    optional: true
+- assertNotVisible:
+    text: '.*-\d.*Straighten.*'
+    optional: true
+# crop handle in: crop values change
+- runFlow:
+    file: ../../pages/frameCorrection/dragCropHandle.yaml
+    env:
+      HANDLE: 'topLeft'
+      MOVE: 'in'
+- assertNotVisible:
+    id: 'crop_frame'
+    text: 'left 0%, top 0%, right 100%, bottom 100%'
+    optional: true
+- assertVisible:
+    id: 'crop_frame'
+    text: 'left \d+%, top \d+%, right \d+%, bottom \d+%'
+    optional: true
+- takeScreenshot: final_C3_after_changes
+# throw the changes away
+- tapOn: 'Close'
+- extendedWaitUntil:
+    notVisible:
+      id: 'crop_frame'
+    timeout: 3000
+    optional: true

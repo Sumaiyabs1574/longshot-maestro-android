@@ -1,0 +1,5 @@
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    notVisible: 'CLEAR MARKERS'
+    timeout: 10000

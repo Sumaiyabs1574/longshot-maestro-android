@@ -1,0 +1,10 @@
+# Measurement is Active: back on the stream, the toolbar shows the Point-of-Aim control next to the ruler
+# icon. Builds with the LONG-1777 labels call it "Add Point of Aim" (disabled until a shot is placed); older
+# builds show only the Point-of-Aim counter (e.g. "1"). The app has no "Active" text.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible:
+      text: '[0-9]+|Add Point of Aim'
+      leftOf: 'Frame Correction'
+    timeout: 15000

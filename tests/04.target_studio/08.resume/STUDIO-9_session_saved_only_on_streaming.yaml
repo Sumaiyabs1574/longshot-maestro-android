@@ -1,0 +1,49 @@
+# LONG-1744 Entry & Resume: a session is saved only when the user reaches Streaming with a selection. A selection left
+# on the picker is not offered for resume; with no saved session Target Studio opens with nothing selected.
+# Test data: ensureLongshot* pages capture the Longshot media this flow needs when it is missing (camera on its Wi-Fi).
+appId: com.targetvision.longshot
+name: "STUDIO-9 Session Is Saved Only On Reaching Streaming"
+tags: [target-studio, resume, long-1744, p0, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/targetStudio/ensureLongshotPhotos.yaml
+# 1. Select two items and restart the app without CONTINUE
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 2
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 2
+- runFlow: ../../../pages/targetStudio/openTargetStudio.yaml
+# 2. No Resume sheet, Target Studio opens with nothing selected
+- runFlow: ../../../pages/targetStudio/assertNoResumeSheet.yaml
+- runFlow: ../../../pages/targetStudio/assertChoosingOpen.yaml
+- runFlow: ../../../pages/targetStudio/assertNothingSelected.yaml
+# 3. Select again and reach Streaming
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 2
+- runFlow: ../../../pages/targetStudio/tapContinue.yaml
+# 4. Restart -> Resume sheet with the 2 items
+- runFlow: ../../../pages/targetStudio/openTargetStudio.yaml
+- runFlow: ../../../pages/targetStudio/assertResumeSheet.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/assertResumeSummary.yaml
+    env:
+      ITEMS: 2
+      MARKERS: 0
+# 5. RESUME opens Streaming
+- runFlow: ../../../pages/targetStudio/tapResume.yaml
+- runFlow: ../../../pages/targetStudio/leaveToHome.yaml
+- runFlow: ../../../pages/targetStudio/tapTargetStudioStart.yaml
+- runFlow: ../../../pages/targetStudio/tapStartNew.yaml

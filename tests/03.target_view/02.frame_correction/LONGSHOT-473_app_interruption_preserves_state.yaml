@@ -1,0 +1,18 @@
+# TC-MS-031: sending the app to the background and back keeps Frame Correction and its values.
+# A phone call interruption is not covered (Home + return only).
+# Qase duplicates: LONGSHOT-506 (same case)
+appId: com.targetvision.longshot
+name: "LONGSHOT-473 App interruption preserves state"
+tags: [target-view, frame-correction, needs-camera, needs-longshot-wifi, visual-check]
+---
+- runFlow: ../../../pages/common/openFrameCorrection.yaml
+# Pre: corrections applied
+- runFlow: ../../../pages/frameCorrection/applyAllCorrections.yaml
+- takeScreenshot: LONGSHOT-473_before
+# 1. Send the app to the background -> 2. return -> Frame Correction displayed
+- runFlow: ../../../pages/common/sendToBackgroundAndReturn.yaml
+- runFlow: ../../../pages/frameCorrection/assertFrameCorrectionOpen.yaml
+# 3. Observe corrections -> corrections and crop preserved
+- runFlow: ../../../pages/frameCorrection/assertCorrectionsPreserved.yaml
+- takeScreenshot: LONGSHOT-473_after
+# Visual check: crop frame and photo in LONGSHOT-473_after match LONGSHOT-473_before.

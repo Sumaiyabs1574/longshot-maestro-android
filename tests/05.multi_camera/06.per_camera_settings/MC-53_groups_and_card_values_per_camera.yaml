@@ -1,0 +1,103 @@
+# Per-camera settings: Target 1's green and blue groups and their card values survive a switch; Target 2 shows
+# only its own group. Green = G1, Blue = G2 (groups are numbered in creation order); Blue is active, so its card
+# is the expanded one whose Group Size is compared. The marker colour is an app setting: put back at the end.
+# Target 1 / Target 2 of the Qase case = the first / second camera of the bench (output.CAMERA_1 / CAMERA_2 in
+# pages/common/cameras.js); the flow opens the first by name, and the CAMERAS panel on the feed switches by
+# position (first / second). Switching with the CAMERAS panel shows no "Resume Previous
+# Session?" prompt (only opening a camera from the Camera tab does), so each camera simply keeps its own values.
+appId: com.targetvision.longshot
+name: "MC-53 Shot marker groups and card values are kept per camera"
+tags: [multi-camera, per-camera-settings, shot-marker, shot-marker-card, needs-camera, needs-longshot-wifi, needs-2-cameras]
+env:
+  CAMERAS: '2'
+onFlowComplete:
+  - runFlow: ../../../pages/shotMarker/restoreMarkerDefaults.yaml
+---
+- runScript: ../../../pages/common/cameras.js
+- runFlow: ../../../pages/multiCamera/openMultiCameraTab.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/openCameraByName.yaml
+    env:
+      CAMERA_NAME: '${output.CAMERA_1}'
+# 1. Measurement Setup on Target 1, 3 green and 3 blue markers -> two groups with Group Size values
+- runFlow:
+    file: ../../../pages/common/setupMeasurement.yaml
+    env:
+      TARGET_DISTANCE: '100'
+- runFlow:
+    file: ../../../pages/shotMarker/setActiveColour.yaml
+    env:
+      COLOUR: 'Green'
+- runFlow: ../../../pages/common/placeShotMarkers.yaml
+- runFlow:
+    file: ../../../pages/shotMarker/setActiveColour.yaml
+    env:
+      COLOUR: 'Blue'
+- runFlow:
+    file: ../../../pages/targetView/placeShotMarker.yaml
+    env:
+      POINT: '28%,62%'
+- runFlow:
+    file: ../../../pages/targetView/placeShotMarker.yaml
+    env:
+      POINT: '34%,60%'
+- runFlow:
+    file: ../../../pages/targetView/placeShotMarker.yaml
+    env:
+      POINT: '31%,63%'
+- runFlow:
+    file: ../../../pages/targetView/assertGroupShots.yaml
+    env:
+      GROUP: 'G1'
+      SHOTS: '3'
+- runFlow:
+    file: ../../../pages/targetView/assertGroupShots.yaml
+    env:
+      GROUP: 'G2'
+      SHOTS: '3'
+- runFlow: ../../../pages/shotMarkerCard/expandCardIfCollapsed.yaml
+- runFlow:
+    file: ../../../pages/measurement/rememberCardValue.yaml
+    env:
+      OPTION: 'Group Size'
+      VAR: 'groupSizeT1Blue'
+# 2. Switch to Target 2, 2 markers -> the card shows only Target 2's group
+- runFlow:
+    file: ../../../pages/feedDisplay/switchCamera.yaml
+    env:
+      TO: 'second'
+- runFlow:
+    file: ../../../pages/common/setupMeasurement.yaml
+    env:
+      TARGET_DISTANCE: '100'
+- runFlow: ../../../pages/multiCamera/placeTwoShotMarkers.yaml
+- runFlow:
+    file: ../../../pages/targetView/assertGroupShots.yaml
+    env:
+      GROUP: 'G1'
+      SHOTS: '2'
+- runFlow:
+    file: ../../../pages/targetView/assertGroupAbsent.yaml
+    env:
+      GROUP: 'G2'
+# 3. Switch back to Target 1 -> green and blue groups with the card values of step 1
+- runFlow:
+    file: ../../../pages/feedDisplay/switchCamera.yaml
+    env:
+      TO: 'first'
+- runFlow:
+    file: ../../../pages/targetView/assertGroupShots.yaml
+    env:
+      GROUP: 'G1'
+      SHOTS: '3'
+- runFlow:
+    file: ../../../pages/targetView/assertGroupShots.yaml
+    env:
+      GROUP: 'G2'
+      SHOTS: '3'
+- runFlow: ../../../pages/shotMarkerCard/expandCardIfCollapsed.yaml
+- runFlow:
+    file: ../../../pages/measurement/assertCardValueSame.yaml
+    env:
+      OPTION: 'Group Size'
+      VAR: 'groupSizeT1Blue'

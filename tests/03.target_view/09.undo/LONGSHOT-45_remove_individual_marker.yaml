@@ -1,0 +1,30 @@
+# Tap and hold marker 2 (54%,48%) and drop it on the trash can: only that marker is removed, the others stay.
+# On app 5.4.5 holding a marker shows a magnifier and a trash can; the marker is deleted by dragging it onto
+# the trash can (deleteMarker.yaml), and the later markers re-index (old 3 becomes 2).
+# Marker numbers are drawn on the photo and not readable by Maestro, so the removal is checked through the
+# Group Shot Marker Card's shot count (Measurement Active): 3 shots before, 2 after, still group G1.
+appId: com.targetvision.longshot
+name: "LONGSHOT-45 Remove individual marker with tap and hold"
+tags: [target-view, undo, needs-camera, needs-longshot-wifi, manual-step]
+---
+- runFlow: ../../../pages/common/openTargetViewWithMeasurementAndShots.yaml
+- runFlow:
+    file: ../../../pages/targetView/assertGroupShots.yaml
+    env:
+      SHOTS: '3'
+      GROUP: 'G1'
+# 1. Tap and hold a specific marker -> it is highlighted
+# MANUAL: watch marker 2 while it is held -> it is highlighted (magnifier); Maestro cannot capture during the hold
+# 2. Drop it on the trash can -> selected marker removed
+- runFlow:
+    file: ../../../pages/targetView/deleteMarker.yaml
+    env:
+      POINT: '54%,48%'
+- runFlow:
+    file: ../../../pages/targetView/assertGroupShots.yaml
+    env:
+      SHOTS: '2'
+      GROUP: 'G1'
+# 3. Remaining markers stay in place
+- takeScreenshot: LONGSHOT-45_after_remove
+# Visual check: markers 1 and 2 at 46%,46% and 50%,54%; nothing at 54%,48%.

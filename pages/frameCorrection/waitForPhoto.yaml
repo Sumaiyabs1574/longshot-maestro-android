@@ -1,0 +1,8 @@
+# The photo inside Frame Correction shows a spinner for a few seconds; the spinner is not in the
+# UI tree, so we just give it time (waits for a text that never appears, never fails).
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: 'longshot-maestro-wait-marker-never-shown'
+    timeout: 6000
+    optional: true

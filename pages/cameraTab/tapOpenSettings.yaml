@@ -1,0 +1,4 @@
+# OPEN SETTINGS, or GO TO SETTINGS in the fresh state (see assertOpenSettingsVisible.yaml).
+appId: com.targetvision.longshot
+---
+- tapOn: 'Open Settings|Go to Settings'

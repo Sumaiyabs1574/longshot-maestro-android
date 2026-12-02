@@ -1,0 +1,38 @@
+# Tap-and-hold Undo -> Cancel keeps all markers; a normal Undo then removes only the latest one.
+appId: com.targetvision.longshot
+name: "LONGSHOT-44 Cancel clear all markers prompt"
+tags: [target-view, undo, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/common/openTargetViewWithShots.yaml
+# 1. Tap and hold Undo -> confirmation prompt
+- runFlow: ../../../pages/targetView/longPressUndo.yaml
+- runFlow: ../../../pages/undo/assertClearMarkersPrompt.yaml
+# 2. Tap Cancel -> prompt closes, all markers remain
+- runFlow: ../../../pages/undo/tapCancelClearMarkers.yaml
+- runFlow: ../../../pages/undo/assertClearMarkersPromptGone.yaml
+- runFlow:
+    file: ../../../pages/shotMarker/assertMarkerNumber.yaml
+    env:
+      NUMBER: '1'
+- runFlow:
+    file: ../../../pages/shotMarker/assertMarkerNumber.yaml
+    env:
+      NUMBER: '2'
+- runFlow:
+    file: ../../../pages/shotMarker/assertMarkerNumber.yaml
+    env:
+      NUMBER: '3'
+# 3. Tap Undo normally -> most recent marker removed, the rest stay
+- runFlow: ../../../pages/targetView/tapUndo.yaml
+- runFlow:
+    file: ../../../pages/shotMarker/assertMarkerNumberGone.yaml
+    env:
+      NUMBER: '3'
+- runFlow:
+    file: ../../../pages/shotMarker/assertMarkerNumber.yaml
+    env:
+      NUMBER: '1'
+- runFlow:
+    file: ../../../pages/shotMarker/assertMarkerNumber.yaml
+    env:
+      NUMBER: '2'

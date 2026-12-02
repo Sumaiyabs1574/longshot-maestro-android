@@ -1,0 +1,58 @@
+# Per-camera settings: undoing all of Target 2's markers leaves Target 1's markers alone.
+# Shot counts and the target distance are read from the Shot Marker Card, which the app only shows with
+# Measurement Active, so the flow sets up measurement on a camera before placing its markers.
+# Target 1 / Target 2 of the Qase case = the first / second camera of the bench (output.CAMERA_1 / CAMERA_2 in
+# pages/common/cameras.js); the flow opens the first by name, and the CAMERAS panel on the feed switches by
+# position (first / second). Switching with the CAMERAS panel shows no "Resume Previous
+# Session?" prompt (only opening a camera from the Camera tab does), so each camera simply keeps its own values.
+appId: com.targetvision.longshot
+name: "MC-55 Undo on one camera does not remove markers from the other camera"
+tags: [multi-camera, per-camera-settings, shot-marker, undo, needs-camera, needs-longshot-wifi, needs-2-cameras]
+env:
+  CAMERAS: '2'
+---
+- runScript: ../../../pages/common/cameras.js
+- runFlow: ../../../pages/multiCamera/openMultiCameraTab.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/openCameraByName.yaml
+    env:
+      CAMERA_NAME: '${output.CAMERA_1}'
+# 1. 3 markers on Target 1
+- runFlow:
+    file: ../../../pages/common/setupMeasurement.yaml
+    env:
+      TARGET_DISTANCE: '100'
+- runFlow: ../../../pages/common/placeShotMarkers.yaml
+- runFlow:
+    file: ../../../pages/targetView/assertGroupShots.yaml
+    env:
+      GROUP: 'G1'
+      SHOTS: '3'
+# 2. Switch to Target 2, 2 markers, Undo twice -> no markers on Target 2
+- runFlow:
+    file: ../../../pages/feedDisplay/switchCamera.yaml
+    env:
+      TO: 'second'
+- runFlow:
+    file: ../../../pages/common/setupMeasurement.yaml
+    env:
+      TARGET_DISTANCE: '100'
+- runFlow: ../../../pages/multiCamera/placeTwoShotMarkers.yaml
+- runFlow:
+    file: ../../../pages/targetView/assertGroupShots.yaml
+    env:
+      GROUP: 'G1'
+      SHOTS: '2'
+- runFlow: ../../../pages/targetView/tapUndo.yaml
+- runFlow: ../../../pages/targetView/tapUndo.yaml
+- runFlow: ../../../pages/targetView/assertShotMarkerCardHidden.yaml
+# 3. Switch back to Target 1 -> markers 1, 2, 3 still there
+- runFlow:
+    file: ../../../pages/feedDisplay/switchCamera.yaml
+    env:
+      TO: 'first'
+- runFlow:
+    file: ../../../pages/targetView/assertGroupShots.yaml
+    env:
+      GROUP: 'G1'
+      SHOTS: '3'

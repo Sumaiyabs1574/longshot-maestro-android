@@ -1,0 +1,38 @@
+# Undo Shot Marker removes markers; when no shot of the group is left the card is removed too.
+# Shots are counted on the group's card ("<shots>\nG1 ..."): the numbers drawn on the markers are not
+# readable, so those are screenshot checks. Checked on app 5.4.5: each Undo removes the latest shot and
+# the card goes away with the last one.
+appId: com.targetvision.longshot
+name: "LONGSHOT-148 Card removed on undo shot marker"
+tags: [target-view, shot-marker-card, needs-camera, needs-longshot-wifi, visual-check]
+---
+- runFlow: ../../../pages/common/openTargetViewWithMeasurementAndShots.yaml
+- runFlow:
+    file: ../../../pages/targetView/assertGroupShots.yaml
+    env:
+      GROUP: 'G1'
+      SHOTS: '3'
+# 1. Perform Undo Shot Marker -> shot marker removed
+- runFlow: ../../../pages/targetView/tapUndo.yaml
+- runFlow:
+    file: ../../../pages/targetView/assertGroupShots.yaml
+    env:
+      GROUP: 'G1'
+      SHOTS: '2'
+- runFlow:
+    file: ../../../pages/shotMarker/assertMarkerNumberGone.yaml
+    env:
+      NUMBER: '3'
+- runFlow: ../../../pages/targetView/tapUndo.yaml
+- runFlow:
+    file: ../../../pages/targetView/assertGroupShots.yaml
+    env:
+      GROUP: 'G1'
+      SHOTS: '1'
+- runFlow: ../../../pages/targetView/tapUndo.yaml
+# 2. Observe the feed -> Group Shot Marker Card removed, no group visuals
+- runFlow: ../../../pages/targetView/assertShotMarkerCardHidden.yaml
+- runFlow:
+    file: ../../../pages/shotMarker/assertMarkerNumberGone.yaml
+    env:
+      NUMBER: '1'

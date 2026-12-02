@@ -1,0 +1,11 @@
+# The Blinker is blinking. Nothing about the blink is labelled, but while it blinks the app hides the
+# stream toolbar (and the shot markers and the Shooter View button), and the toolbar's "Frame Correction" icon is
+# the stream's only readable label; it comes back when the blink stops (checked 2026-11-10, app 5.4.5).
+# The flashing itself (Blinker icon turns orange / white) can only be seen on a screenshot.
+# NOTE: the open Blinker Shot Settings panel also hides "Frame Correction" (it hides the whole UI tree),
+# so use this with the panel closed.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    notVisible: 'Frame Correction'
+    timeout: 5000

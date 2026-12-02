@@ -1,0 +1,15 @@
+# Turns Wi-Fi off itself (airplane mode) and always turns it back on at the end.
+appId: com.targetvision.longshot
+name: "LONGSHOT-5 Wi-Fi on/off state detected"
+tags: [camera, wifi]
+onFlowComplete:
+  - runFlow: ../../pages/wifi/wifiOn.yaml
+---
+# Wi-Fi ON -> no "enable Wi-Fi" message
+- launchApp
+- runFlow: ../../pages/cameraTab/openCameraTab.yaml
+- runFlow: ../../pages/cameraTab/assertWifiOffMessageGone.yaml
+# Wi-Fi OFF -> "enable Wi-Fi" message
+- runFlow: ../../pages/wifi/wifiOff.yaml
+- runFlow: ../../pages/cameraTab/openCameraTab.yaml
+- runFlow: ../../pages/cameraTab/assertWifiOffMessage.yaml

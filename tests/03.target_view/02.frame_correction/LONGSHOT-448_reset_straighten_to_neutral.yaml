@@ -1,0 +1,22 @@
+# TC-MS-006: a non-zero Straighten value goes back to 0 (Reset button or double-tap on the ruler).
+appId: com.targetvision.longshot
+name: "LONGSHOT-448 Reset Straighten to neutral"
+tags: [target-view, frame-correction, needs-camera, needs-longshot-wifi, visual-check]
+---
+- runFlow: ../../../pages/common/openFrameCorrection.yaml
+# Pre: a non-zero Straighten value is applied
+- runFlow:
+    file: ../../../pages/frameCorrection/selectTool.yaml
+    env:
+      TOOL: 'Straighten'
+- runFlow:
+    file: ../../../pages/frameCorrection/dragSlider.yaml
+    env:
+      DIRECTION: 'plus'
+- runFlow: ../../../pages/frameCorrection/assertSliderNotZero.yaml
+# 1. Return the control to 0 -> Straighten is neutral
+- runFlow: ../../../pages/frameCorrection/resetSlider.yaml
+- runFlow: ../../../pages/frameCorrection/assertSliderAtZero.yaml
+# 2. Observe the photo -> back to its original orientation
+- takeScreenshot: LONGSHOT-448_reset
+# Visual check: the photo is no longer rotated.

@@ -1,0 +1,35 @@
+# Zoom and pan work while blinking; the feed stays stable after the blink is stopped.
+# Pinch-zoom cannot be done by Maestro: that step is MANUAL; the pan is a one-finger drag.
+# Infinite Blink is turned on first: with the timed 10 s Duration the blink ran out before the pan's screenshot
+# (seen 2026-11-17: confirming the blink, the 1.5 s pan and the animation wait took ~11 s), so the case never
+# saw a pan during a blink. The settings are put back at the end (onFlowComplete), also if the flow fails midway.
+appId: com.targetvision.longshot
+name: "LONGSHOT-200 Pan and zoom during blinking"
+tags: [target-view, blinker, needs-camera, needs-longshot-wifi, manual-step, visual-check]
+onFlowComplete:
+  - runFlow: ../../../pages/blinker/restoreBlinkerDefaults.yaml
+---
+- runFlow: ../../../pages/common/openTargetViewWithShots.yaml
+- runFlow: ../../../pages/blinker/openBlinkerPanel.yaml
+- runFlow:
+    file: ../../../pages/blinker/ensureOptionOn.yaml
+    env:
+      OPTION: 'Infinite Blink'
+- runFlow: ../../../pages/blinker/closeBlinkerPanel.yaml
+# 1. Start blinking
+- runFlow: ../../../pages/blinker/startBlinking.yaml
+# 2. MANUAL: pinch to zoom -> feed zooms smoothly
+# 3. Pan the feed -> moves with the gesture, and the blink keeps going
+- runFlow:
+    file: ../../../pages/targetView/dragOnFeed.yaml
+    env:
+      FROM: '50%,60%'
+      TO: '35%,60%'
+      PAN: 'true'
+- runFlow: ../../../pages/blinker/assertBlinking.yaml
+- takeScreenshot: LONGSHOT-200_panned
+# Visual check: the (zoomed) feed moved left with the drag, still blinking (no toolbar, no markers).
+# 4. Stop blinking -> feed stable and responsive
+- runFlow: ../../../pages/blinker/stopBlinking.yaml
+- runFlow: ../../../pages/blinker/assertNotBlinking.yaml
+- runFlow: ../../../pages/cameraTab/assertLiveFeed.yaml

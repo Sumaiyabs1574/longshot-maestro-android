@@ -1,0 +1,32 @@
+# FR-4.2: after a restart the Camera tab opens on the camera that was used last.
+# GAP: the Qase case expects a "last camera card". With two cameras found, app 5.4.5 shows the camera
+# LIST instead and no last-camera card, so the flow checks the list and leaves the card to the screenshot.
+appId: com.targetvision.longshot
+name: "MC-19 Camera tab shows the last opened camera after relaunch"
+tags: [multi-camera, camera, needs-camera, needs-longshot-wifi, needs-2-cameras, visual-check]
+env:
+  CAMERAS: '2'
+---
+- runScript: ../../../pages/common/cameras.js
+- runFlow: ../../../pages/multiCamera/openMultiCameraTab.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/openCameraByName.yaml
+    env:
+      CAMERA_NAME: '${output.CAMERA_1}'
+# 1. Switch to the second camera
+- runFlow:
+    file: ../../../pages/feedDisplay/switchCamera.yaml
+    env:
+      TO: 'second'
+# 2. Restart the app, no data cleared
+- runFlow: ../../../pages/common/relaunch.yaml
+- runFlow: ../../../pages/cameraTab/openCameraTab.yaml
+# 3. The tab is back with both cameras. The screenshot shows which camera it offers first.
+- runFlow:
+    file: ../../../pages/multiCamera/assertCameraListed.yaml
+    env:
+      CAMERA_NAME: '${output.CAMERA_2}'
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'Camera tab after relaunch, the second camera was the one used last'

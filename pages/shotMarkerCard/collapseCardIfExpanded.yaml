@@ -1,0 +1,7 @@
+# Collapses the docked card if it is expanded (see expandCardIfCollapsed.yaml for the card text).
+appId: com.targetvision.longshot
+---
+- runFlow:
+    when:
+      visible: '(?s)[^\n]*\nG\d+ [^\n]*\n.*'
+    file: tapCard.yaml

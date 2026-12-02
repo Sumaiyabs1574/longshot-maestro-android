@@ -1,0 +1,117 @@
+# LONG-1777 final build, area A: Target View items 1, 3, 5, 6 (button), 10 (toolbar).
+# Starts in Target View with 3 shot markers (a11y_1_target_view_markers.yaml). Every check is optional so the
+# run reports all of them: COMPLETED = pass, WARNED = fail.
+appId: com.targetvision.longshot
+---
+# 1. shot markers, label first with position
+- assertVisible:
+    id: 'shot_marker'
+    text: 'Shot marker 1, group G1, Green, x \d+%, y \d+%, size 10, opacity 50%'
+    optional: true
+- assertVisible:
+    id: 'shot_marker'
+    text: 'Shot marker 3, group G1, Green, .*'
+    optional: true
+- assertNotVisible:
+    id: 'shot_marker'
+    text: 'Shot marker 3, group G1, Blue, .*'
+    optional: true
+# 10. toolbar and app bar labels
+- assertVisible:
+    text: 'Undo'
+    enabled: true
+    optional: true
+- assertVisible:
+    text: 'Capture'
+    optional: true
+- assertVisible:
+    text: 'Gallery'
+    optional: true
+- assertVisible:
+    text: 'Measurement'
+    selected: false
+    optional: true
+- assertVisible:
+    text: 'Cameras'
+    optional: true
+# 6. Blinker button
+- assertVisible:
+    id: 'blinker_button'
+    text: 'Blinker, Not blinking'
+    enabled: true
+    optional: true
+# 5. hide-all
+- assertVisible:
+    id: 'marker_settings_button'
+    text: 'Markers shown, Marker color, Green'
+    optional: true
+- longPressOn:
+    id: 'marker_settings_button'
+- assertVisible:
+    id: 'marker_settings_button'
+    text: 'Markers hidden, .*'
+    optional: true
+- assertNotVisible:
+    id: 'shot_marker'
+    optional: true
+- longPressOn:
+    id: 'marker_settings_button'
+- assertVisible:
+    id: 'shot_marker'
+    text: 'Shot marker 2, .*'
+    optional: true
+# 6. blink: button state, markers gone, Undo disabled; then back
+- tapOn:
+    id: 'blinker_button'
+- extendedWaitUntil:
+    visible:
+      id: 'blinker_button'
+      text: 'Blinker, Blinking'
+    timeout: 3000
+    optional: true
+- assertNotVisible:
+    id: 'shot_marker'
+    optional: true
+- assertVisible:
+    text: 'Undo'
+    enabled: false
+    optional: true
+- tapOn:
+    id: 'blinker_button'
+- extendedWaitUntil:
+    visible:
+      id: 'blinker_button'
+      text: 'Blinker, Not blinking'
+    timeout: 15000
+    optional: true
+- extendedWaitUntil:
+    visible:
+      id: 'shot_marker'
+      text: 'Shot marker 1, .*'
+    timeout: 5000
+    optional: true
+- assertVisible:
+    text: 'Undo'
+    enabled: true
+    optional: true
+# 1 + 10. undo removes markers; Undo disabled when nothing is left
+- tapOn: 'Undo'
+- assertNotVisible:
+    id: 'shot_marker'
+    text: 'Shot marker 3, .*'
+    optional: true
+- tapOn: 'Undo'
+- tapOn: 'Undo'
+- assertNotVisible:
+    id: 'shot_marker'
+    optional: true
+- assertVisible:
+    text: 'Undo'
+    enabled: false
+    optional: true
+# put the 3 markers back for the next areas
+- runFlow: ../../pages/common/placeShotMarkers.yaml
+- assertVisible:
+    id: 'shot_marker'
+    text: 'Shot marker 3, .*'
+    optional: true

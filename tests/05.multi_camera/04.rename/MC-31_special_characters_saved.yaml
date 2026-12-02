@@ -1,0 +1,35 @@
+# FR-4.4: numbers and special characters are kept exactly as typed.
+appId: com.targetvision.longshot
+name: "MC-31 Camera name with numbers and special characters is saved"
+tags: [multi-camera, camera, rename, needs-camera, needs-longshot-wifi, needs-2-cameras]
+env:
+  CAMERAS: '2'
+# Always leave the bench names right, even when the app wrongly saved a bad name or the flow failed
+# half way: openMultiCameraTab repairs any missing bench name (resetCameraNames).
+onFlowComplete:
+  - runFlow: ../../../pages/multiCamera/openMultiCameraTab.yaml
+---
+- runScript: ../../../pages/common/cameras.js
+- runFlow: ../../../pages/multiCamera/openMultiCameraTab.yaml
+- runFlow: ../../../pages/multiCamera/resetCameraNames.yaml
+# 1-2. Save the name "Range-2 #A_1"
+- runFlow:
+    file: ../../../pages/multiCamera/renameCamera.yaml
+    env:
+      ROW: '1'
+      NEW_NAME: 'Range-2 #A_1'
+# 3. Shown exactly as entered
+- runFlow:
+    file: ../../../pages/multiCamera/assertCameraListed.yaml
+    env:
+      CAMERA_NAME: 'Range-2 #A_1'
+# Put the bench name back
+- runFlow:
+    file: ../../../pages/multiCamera/renameCamera.yaml
+    env:
+      ROW: '1'
+      NEW_NAME: '${output.CAMERA_1}'
+- runFlow:
+    file: ../../../pages/multiCamera/assertCameraListed.yaml
+    env:
+      CAMERA_NAME: '${output.CAMERA_1}'

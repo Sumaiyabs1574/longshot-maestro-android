@@ -1,0 +1,4 @@
+# Source tab env: SOURCE shows env: COUNT selected items as a badge ("Phone\n5\nTab 2 of 2").
+appId: com.targetvision.longshot
+---
+- assertVisible: '(?s)${SOURCE}\n${COUNT}\nTab [12] of 2'

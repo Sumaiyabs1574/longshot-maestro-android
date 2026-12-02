@@ -1,0 +1,9 @@
+# The Shot Marker Card of the camera on screen has env SHOTS shots in its active group and shows the target
+# distance env DISTANCE (yd) in its header. Expands the card first if it is collapsed.
+# Expanded card text: "<shots>\nG<n> <distance> YD\n<PoA count>\n<values>..." (app 5.4.5).
+appId: com.targetvision.longshot
+---
+- runFlow: ../shotMarkerCard/expandCardIfCollapsed.yaml
+- extendedWaitUntil:
+    visible: '(?s)${SHOTS}\nG\d+ ${DISTANCE}(?:\.0+)? YD\n.*'
+    timeout: 10000

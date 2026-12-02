@@ -1,0 +1,8 @@
+# Taps the X left of "N selected" (top left, no label) and does NOT answer a dialog. With one item selected
+# the selection clears at once; with two or more "Discard selection?" opens (assertDiscardDialog.yaml).
+appId: com.targetvision.longshot
+---
+- tapOn:
+    point: '7%,6%'
+- waitForAnimationToEnd:
+    timeout: 1500

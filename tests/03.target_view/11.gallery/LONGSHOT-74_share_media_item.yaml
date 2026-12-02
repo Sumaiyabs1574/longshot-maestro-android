@@ -1,0 +1,18 @@
+# Share opens the Android share sheet; picking the target app is MANUAL.
+appId: com.targetvision.longshot
+name: "LONGSHOT-74 Share media item"
+tags: [target-view, gallery, needs-camera, needs-longshot-wifi, manual-step]
+---
+- runFlow: ../../../pages/gallery/openGalleryWithMedia.yaml
+# 1. Select a media item -> highlighted
+- runFlow:
+    file: ../../../pages/gallery/selectMediaItem.yaml
+    env:
+      POINT: '17%,30%'
+# 2. Tap Share -> system share sheet opens
+- runFlow: ../../../pages/gallery/tapShare.yaml
+- runFlow: ../../../pages/gallery/assertShareSheet.yaml
+# 3. MANUAL: select a sharing app -> that app opens with the media attached
+# 4. Return -> user is back in the Gallery
+- back
+- runFlow: ../../../pages/gallery/assertGalleryOpen.yaml

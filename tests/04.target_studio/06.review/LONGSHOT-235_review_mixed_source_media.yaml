@@ -1,0 +1,79 @@
+# TC-TS-027: Review moves through the selected items of both tabs (Longshot, phone gallery, phone camera) in selection
+# order, and CONTINUE in Review takes all three to Streaming (the session shows 3 items).
+# Test data: ensureLongshot* pages capture the Longshot media this flow needs when it is missing (camera on its Wi-Fi).
+# Qase duplicates: LONGSHOT-269, LONGSHOT-303, LONGSHOT-371, LONGSHOT-416 (same case)
+appId: com.targetvision.longshot
+name: "LONGSHOT-235 Review Mixed Source Media"
+tags: [target-studio, review, p1, long-1744, needs-phone-media, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/targetStudio/ensureLongshotPhotos.yaml
+# Images filter: a video item plays by itself and hides the viewer's header until it ends.
+- runFlow:
+    file: ../../../pages/targetStudio/selectFilter.yaml
+    env:
+      FILTER: 'Images'
+# 1. Select Longshot media
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 1
+# 2. Add phone-gallery media
+- runFlow:
+    file: ../../../pages/targetStudio/selectSource.yaml
+    env:
+      SOURCE: 'Phone'
+- runFlow: ../../../pages/targetStudio/openPhoneGallery.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/pickPhonePhotos.yaml
+    env:
+      COUNT: 1
+- runFlow: ../../../pages/targetStudio/confirmPhonePicker.yaml
+# 3. Add phone-camera media
+- runFlow: ../../../pages/targetStudio/openCamera.yaml
+- runFlow: ../../../pages/targetStudio/takeCameraPhoto.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/assertPhoneSummary.yaml
+    env:
+      TEXT: '1 from gallery · 1 from camera'
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 3
+# 4. Review from the selection bar: Longshot, then the two phone items
+- runFlow:
+    file: ../../../pages/targetStudio/openReview.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/assertReviewPosition.yaml
+    env:
+      POS: '1 of 3'
+      SOURCE: 'Longshot'
+- runFlow:
+    file: ../../../pages/targetStudio/swipeReview.yaml
+    env:
+      DIRECTION: 'next'
+- runFlow:
+    file: ../../../pages/targetStudio/assertReviewPosition.yaml
+    env:
+      POS: '2 of 3'
+      SOURCE: 'Phone.*'
+- runFlow:
+    file: ../../../pages/targetStudio/swipeReview.yaml
+    env:
+      DIRECTION: 'next'
+- runFlow:
+    file: ../../../pages/targetStudio/assertReviewPosition.yaml
+    env:
+      POS: '3 of 3'
+      SOURCE: '(Phone|Camera).*'
+# 5-6. CONTINUE in Review -> Streaming with all three
+- runFlow: ../../../pages/targetStudio/tapContinue.yaml
+- runFlow: ../../../pages/targetStudio/leaveToHome.yaml
+- runFlow: ../../../pages/targetStudio/tapTargetStudioStart.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/assertResumeSummary.yaml
+    env:
+      ITEMS: 3
+      MARKERS: 0
+- runFlow: ../../../pages/targetStudio/tapStartNew.yaml

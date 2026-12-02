@@ -1,0 +1,9 @@
+# Taps a grid step in the open MEASUREMENT menu. Pass env: STEP = 0.25 | 0.5 | 1.0 (also 0.50 / 1.00).
+# Tapped by position (menuPoints.js): the menu has no accessibility labels.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: ../measurement/selectUnit.yaml
+    env:
+      OPTION: 'Grid Overlay'
+      UNIT: '${STEP}'

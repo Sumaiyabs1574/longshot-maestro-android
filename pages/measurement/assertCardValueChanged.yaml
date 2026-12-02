@@ -1,0 +1,14 @@
+# The value row of env: OPTION is now DIFFERENT from the one kept by rememberCardValue.yaml (env: VAR).
+# Same card reading as rememberCardValue.yaml (works whatever unit the row is in, e.g. Group W/H switched
+# from IN to MOA). Fails if the row is gone.
+appId: com.targetvision.longshot
+---
+- waitForAnimationToEnd:
+    timeout: 2000
+- runScript:
+    file: cardRowRegex.js
+- copyTextFrom:
+    text: '${output.cardRe}'
+- runScript:
+    file: cardRowValue.js
+- assertTrue: ${output.cardRowValue != '' && output.cardRowValue != output[VAR]}

@@ -1,0 +1,19 @@
+# Confirm in the "Quit Measurement?" dialog -> measurement ends.
+# If the MEASUREMENT menu is still on screen afterwards (stream toolbar hidden), it is closed with its X.
+# Quitting resets the options, so the record of switched-off options (menuToggled.js) is cleared.
+appId: com.targetvision.longshot
+---
+- tapOn: 'Confirm'
+- extendedWaitUntil:
+    notVisible: '(?s)Quit Measurement\?.*'
+    timeout: 5000
+- runScript:
+    file: menuToggled.js
+    env:
+      RESET: 'true'
+- waitForAnimationToEnd:
+    timeout: 3000
+- runFlow:
+    when:
+      notVisible: 'Frame Correction'
+    file: closeMeasurementMenu.yaml

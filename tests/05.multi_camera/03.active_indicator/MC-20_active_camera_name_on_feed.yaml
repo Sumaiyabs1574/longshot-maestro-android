@@ -1,0 +1,21 @@
+# FR-4.3: the live feed shows which camera is active.
+# GAP: on app 5.4.5 the stream toolbar shows the Longshot logo and the icons, no camera name
+# (checked 2026-11-13), so this flow can only take the screenshot the case has to be judged on.
+appId: com.targetvision.longshot
+name: "MC-20 Live feed shows the name of the active camera"
+tags: [multi-camera, camera, needs-camera, needs-longshot-wifi, needs-2-cameras, visual-check]
+env:
+  CAMERAS: '2'
+---
+- runScript: ../../../pages/common/cameras.js
+# 1. Open the first camera
+- runFlow: ../../../pages/multiCamera/openMultiCameraTab.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/openCameraByName.yaml
+    env:
+      CAMERA_NAME: '${output.CAMERA_1}'
+# 2. What the toolbar shows as the active camera
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'live feed toolbar, name of the active camera (first camera)'

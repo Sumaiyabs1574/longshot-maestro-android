@@ -1,0 +1,8 @@
+# Shows the connected Wi-Fi name. Pass the name with env: WIFI_NAME
+# Maestro matches the WHOLE text. The Camera tab Wi-Fi row reads "<name>\nConnected" as one text, and the camera
+# card may also show the name alone (its subtitle), but not always (2026-11-10: only the row had it), so both count.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '${WIFI_NAME}(\nConnected)?'
+    timeout: 15000

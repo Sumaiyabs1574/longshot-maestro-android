@@ -1,0 +1,93 @@
+# The whole measurement workflow on the current camera stream, in the layout the flow has already set up
+# (same steps as CAPTURE-1): measurement setup (Frame Correction, Reference Points, Point of Aim, distances),
+# three shot markers, Group Size unit -> CM in the MEASUREMENT menu, Undo, and a second shot group in Blue.
+# Leaves you on the stream with Measurement Active, G2 active, 2 shots in G1 and 1 in G2.
+# env:
+#   LAYOUT    'portrait' (default) | 'landscape' | 'split' - picks the tap points (layoutPoint.js)
+#   RECORDING 'true' -> also checks the recording timer is still running after every step
+# Changes saved settings (Group Size CM, marker colour Blue): the calling flow must put them back with
+# shotMarker/restoreMarkerDefaults.yaml and measurement/restoreMeasurementDefaults.yaml, in portrait.
+appId: com.targetvision.longshot
+---
+# 1. Measurement setup -> Measurement Active
+- runFlow: setupMeasurement.yaml
+- runFlow: ../capture/assertRecordingIfOn.yaml
+- runFlow:
+    file: visualCheck.yaml
+    env:
+      LABEL: 'measurement active in layout'
+# 2. Three shots -> card shows 3 shots in G1
+- runScript:
+    file: layoutPoint.js
+    env:
+      NAME: 'shot1'
+- runFlow:
+    file: ../targetView/placeShotMarker.yaml
+    env:
+      POINT: '${output.layoutPoint}'
+- runScript:
+    file: layoutPoint.js
+    env:
+      NAME: 'shot2'
+- runFlow:
+    file: ../targetView/placeShotMarker.yaml
+    env:
+      POINT: '${output.layoutPoint}'
+- runScript:
+    file: layoutPoint.js
+    env:
+      NAME: 'shot3'
+- runFlow:
+    file: ../targetView/placeShotMarker.yaml
+    env:
+      POINT: '${output.layoutPoint}'
+- runFlow:
+    file: ../targetView/assertGroupShots.yaml
+    env:
+      SHOTS: '3'
+      GROUP: 'G1'
+- runFlow: ../capture/assertRecordingIfOn.yaml
+# 3. Group Size unit -> CM: card shows Group Size in CM
+- runFlow: ../measurement/openMeasurementMenu.yaml
+- runFlow:
+    file: ../measurement/selectUnit.yaml
+    env:
+      OPTION: 'Group Size'
+      UNIT: 'CM'
+- runFlow: ../measurement/closeMeasurementMenu.yaml
+- runFlow:
+    file: ../measurement/assertCardValueUnit.yaml
+    env:
+      OPTION: 'Group Size'
+      UNIT: 'CM'
+- runFlow: ../capture/assertRecordingIfOn.yaml
+# 4. Undo -> latest shot removed, 2 shots in G1
+- runFlow: ../targetView/tapUndo.yaml
+- runFlow:
+    file: ../targetView/assertGroupShots.yaml
+    env:
+      SHOTS: '2'
+      GROUP: 'G1'
+- runFlow: ../capture/assertRecordingIfOn.yaml
+# 5. New colour + shot -> new group G2 is the active card
+- runFlow:
+    file: ../shotMarker/setActiveColour.yaml
+    env:
+      COLOUR: 'Blue'
+- runScript:
+    file: layoutPoint.js
+    env:
+      NAME: 'shotOtherGroup'
+- runFlow:
+    file: ../targetView/placeShotMarker.yaml
+    env:
+      POINT: '${output.layoutPoint}'
+- runFlow:
+    file: ../targetView/assertGroupCardExpanded.yaml
+    env:
+      GROUP: 'G2'
+- runFlow: ../capture/assertRecordingIfOn.yaml
+- runFlow:
+    file: visualCheck.yaml
+    env:
+      LABEL: 'end of workflow'

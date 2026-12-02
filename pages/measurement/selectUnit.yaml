@@ -1,0 +1,14 @@
+# Taps a unit chip in one row of the open MEASUREMENT menu. Pass env: OPTION and UNIT
+# (IN, CM, MOA, MIL; Grid Overlay also 0.25 / 0.50 / 1.00). Tapped by position (menuPoints.js),
+# because the menu has no accessibility labels.
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: menuPoints.js
+    env:
+      OPTION: '${OPTION}'
+      UNIT: '${UNIT}'
+- tapOn:
+    point: '${output.menuPoint}'
+- waitForAnimationToEnd:
+    timeout: 2000

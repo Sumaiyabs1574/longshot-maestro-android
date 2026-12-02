@@ -1,0 +1,40 @@
+# FR-4.1: on a Wi-Fi that is not the camera network the app warns, and still shows the last connected cameras,
+# marked offline (grey dot instead of green). Confirmed as intended by QA on 2026-11-16: the Camera tab always
+# shows the last connected cameras, so "2 Cameras Found" and both tiles stay on another Wi-Fi.
+# The online/offline dot is not in the UI tree, so the grey dots are a screenshot check (visualCheck).
+# Switches the phone to "BS23 - Guest" in Android Settings and back to the camera Wi-Fi at the end.
+appId: com.targetvision.longshot
+name: "MC-06 Last connected cameras are shown offline when the phone is not on the Longshot Wi-Fi"
+tags: [multi-camera, camera, needs-camera, needs-longshot-wifi, needs-2-cameras, real-device, visual-check]
+env:
+  CAMERAS: '2'
+# Always put the phone back on the camera Wi-Fi, also when a check below fails, so the next flow does not start
+# on the wrong Wi-Fi.
+onFlowComplete:
+  - runFlow: ../../../pages/multiCamera/openMultiCameraTab.yaml
+---
+- runScript: ../../../pages/common/cameras.js
+- runFlow: ../../../pages/multiCamera/openMultiCameraTab.yaml
+# 1. Join a Wi-Fi that is not a Longshot camera network (the page restarts the app)
+- runFlow:
+    file: ../../../pages/wifi/connectSavedWifi.yaml
+    env:
+      WIFI_NAME: "BS23 - Guest"
+# 2. Camera tab: the "different Wi-Fi network" warning is shown
+- runFlow: ../../../pages/cameraTab/openCameraTab.yaml
+- runFlow: ../../../pages/cameraTab/assertNotConnectedToLongshot.yaml
+# 3. The last connected cameras are still listed, shown offline (grey dot)
+- runFlow:
+    file: ../../../pages/multiCamera/assertCameraListed.yaml
+    env:
+      CAMERA_NAME: '${output.CAMERA_1}'
+- runFlow:
+    file: ../../../pages/multiCamera/assertCameraListed.yaml
+    env:
+      CAMERA_NAME: '${output.CAMERA_2}'
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'both camera tiles have a grey offline dot, not green'
+# Put the phone back on the camera Wi-Fi for the next flow
+- runFlow: ../../../pages/common/ensureCameraWifi.yaml

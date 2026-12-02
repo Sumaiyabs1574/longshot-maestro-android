@@ -1,0 +1,41 @@
+# FR-4.4: an empty name must not be saved.
+# The sheet is closed with its own X (above the rows), which works whether the row is still being
+# edited or the save was accepted.
+appId: com.targetvision.longshot
+name: "MC-28 Empty camera name is not accepted"
+tags: [multi-camera, camera, rename, needs-camera, needs-longshot-wifi, needs-2-cameras, visual-check]
+env:
+  CAMERAS: '2'
+# Always leave the bench names right, even when the app wrongly saved a bad name or the flow failed
+# half way: openMultiCameraTab repairs any missing bench name (resetCameraNames).
+onFlowComplete:
+  - runFlow: ../../../pages/multiCamera/openMultiCameraTab.yaml
+---
+- runScript: ../../../pages/common/cameras.js
+- runFlow: ../../../pages/multiCamera/openMultiCameraTab.yaml
+- runFlow: ../../../pages/multiCamera/resetCameraNames.yaml
+# 1-2. Clear the name and try to save
+- runFlow: ../../../pages/multiCamera/openCameraSettings.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/startRename.yaml
+    env:
+      ROW: '1'
+- runFlow:
+    file: ../../../pages/multiCamera/clearCameraName.yaml
+    env:
+      ROW: '1'
+- runFlow:
+    file: ../../../pages/multiCamera/saveRename.yaml
+    env:
+      ROW: '1'
+# Whether the app blocks the tick or shows a message is only visible on the picture
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'Camera Settings after trying to save an empty camera name'
+- runFlow: ../../../pages/multiCamera/closeCameraSettings.yaml
+# 3. The camera still has its name
+- runFlow:
+    file: ../../../pages/multiCamera/assertCameraListed.yaml
+    env:
+      CAMERA_NAME: '${output.CAMERA_1}'

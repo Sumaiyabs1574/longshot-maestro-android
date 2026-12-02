@@ -1,0 +1,10 @@
+# Opens Longshot with every permission granted EXCEPT the phone camera (front camera / Shooter View),
+# so the Android camera permission dialog appears when the Shooter View is opened.
+# The next plain launchApp grants everything again (Maestro default).
+appId: com.targetvision.longshot
+---
+- launchApp:
+    stopApp: true
+    permissions:
+      all: allow
+      camera: unset

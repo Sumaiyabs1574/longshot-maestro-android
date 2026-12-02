@@ -1,0 +1,14 @@
+# "+" next to the Point-of-Aim counter in the stream toolbar (no label, tapped by position)
+# -> "Add Point of Aim" mode: the next tap on the photo places the new PoA.
+# Optional env LAYOUT: portrait (default) | landscape | split (../common/layoutPoint.js NAME addPoa).
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: ../common/layoutPoint.js
+    env:
+      NAME: 'addPoa'
+- tapOn:
+    point: '${output.layoutPoint}'
+- extendedWaitUntil:
+    visible: 'Add Point of Aim'
+    timeout: 10000

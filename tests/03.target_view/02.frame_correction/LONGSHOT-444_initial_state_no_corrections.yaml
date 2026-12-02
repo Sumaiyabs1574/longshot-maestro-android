@@ -1,0 +1,28 @@
+# TC-MS-002: right after opening, Straighten and Vertical perspective are 0 and the crop covers the full image.
+appId: com.targetvision.longshot
+name: "LONGSHOT-444 Initial state has no corrections applied"
+tags: [target-view, frame-correction, needs-camera, needs-longshot-wifi, visual-check]
+---
+- runFlow: ../../../pages/common/openFrameCorrection.yaml
+# 1. Observe the feed -> shown uncorrected, exactly as captured
+- takeScreenshot: LONGSHOT-444_feed_uncorrected
+# Visual check: the feed is not rotated, skewed or cropped.
+# 2. Straighten value -> neutral 0
+- runFlow:
+    file: ../../../pages/frameCorrection/selectTool.yaml
+    env:
+      TOOL: 'Straighten'
+- runFlow: ../../../pages/frameCorrection/assertSliderAtZero.yaml
+# 3. Vertical perspective value -> neutral 0
+- runFlow:
+    file: ../../../pages/frameCorrection/selectTool.yaml
+    env:
+      TOOL: 'Vertical perspective'
+- runFlow: ../../../pages/frameCorrection/assertSliderAtZero.yaml
+# 4. Crop frame -> covers the full image
+- runFlow:
+    file: ../../../pages/frameCorrection/selectTool.yaml
+    env:
+      TOOL: 'Crop'
+- takeScreenshot: LONGSHOT-444_crop_full_image
+# Visual check: the crop frame sits on the photo edges (nothing dimmed).

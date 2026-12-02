@@ -1,0 +1,8 @@
+# In Measurement Setup there is no "adjust" button: once REF 1, REF 2 and POA are placed the wizard
+# says "Press and hold a point to adjust" and the points can be dragged straight away.
+# So this only checks the wizard is in that state.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: 'Press and hold a point to adjust'
+    timeout: 5000

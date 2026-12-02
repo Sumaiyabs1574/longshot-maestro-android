@@ -1,0 +1,8 @@
+# "Delete this media?" dialog with CANCEL / DELETE.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '(?s)Delete this media\?.*'
+    timeout: 5000
+- assertVisible: 'CANCEL'
+- assertVisible: 'DELETE'

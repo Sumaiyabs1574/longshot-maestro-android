@@ -1,0 +1,8 @@
+appId: com.targetvision.longshot
+name: "LONGSHOT-157 Tap camera opens stream"
+tags: [camera, needs-camera, needs-longshot-wifi]
+---
+- launchApp
+- runFlow: ../../pages/cameraTab/openCameraTab.yaml
+- runFlow: ../../pages/cameraTab/openFirstCamera.yaml
+- runFlow: ../../pages/cameraTab/assertLiveFeed.yaml

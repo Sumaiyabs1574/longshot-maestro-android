@@ -1,0 +1,34 @@
+# LONGSHOT-675 (LONG-1763): A tap dims the preview and shows its three actions (pixel compare: the preview changes; screenshot: all three fit).
+# Tap points: pages/multiLens/mlPoint.js - worked out from the Figma, NOT measured on the phone yet (tag
+# needs-measure). Readable checks: the Action Menu items are text, so the menu proves split view and which phone
+# view is open; panes and the preview have no labels, so they are checked with pixel compares (pixelcheck.bat
+# must run) and screenshots.
+appId: com.targetvision.longshot
+name: 'LONGSHOT-675 Tapping the preview shows split view, switch camera and close'
+tags: [multi-lens-view, long-1763, preview, visual-check, needs-camera, needs-longshot-wifi, needs-measure]
+---
+- runFlow: ../../../pages/multiLens/startTargetViewShooter.yaml
+- runFlow: ../../../pages/multiLens/openPreview.yaml
+- runFlow:
+    file: ../../../pages/multiLens/paneCompare.yaml
+    env:
+      SAVE: 'p_plain'
+      LABEL: 'preview, no actions'
+# 1. Tap the preview -> scrim + split view, switch camera, close
+- runFlow: ../../../pages/multiLens/tapPreview.yaml
+- runFlow:
+    file: ../../../pages/multiLens/paneCompare.yaml
+    env:
+      WITH: 'p_plain'
+      REGION: '5%,72%,37%,90%'
+      EXPECT: 'changed'
+      LABEL: 'preview dimmed with its actions'
+# 2. All three inside the preview, none cut off or overlapping
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'three round buttons inside the preview, none cut off'
+- runFlow:
+    file: ../../../pages/multiLens/tapPreviewAction.yaml
+    env:
+      ACTION: 'close'

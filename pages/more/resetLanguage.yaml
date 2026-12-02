@@ -1,0 +1,10 @@
+# Puts the app back to English (for onFlowComplete). Works from any language and any screen of the app:
+# the language names in the sheet are never translated.
+appId: com.targetvision.longshot
+---
+- launchApp
+- runFlow: openMoreTab.yaml
+- runFlow:
+    file: selectLanguage.yaml
+    env:
+      LANG: en

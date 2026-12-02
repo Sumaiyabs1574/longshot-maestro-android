@@ -1,0 +1,18 @@
+# Refreshes the camera list on the Camera tab by pulling it down (pull-to-refresh). With a camera
+# connected there is no "Scan Now" button (that only shows when no camera is found, see tapScanNow.yaml);
+# the pull shows a round spinner under the Wi-Fi row (app 5.4.5). The spinner is not in the
+# accessibility tree, so it is caught on a screenshot right after the pull; the list must then show the
+# camera card again (OPEN, or SCAN if the camera was briefly lost).
+appId: com.targetvision.longshot
+---
+- swipe:
+    start: '50%,29%'
+    end: '50%,71%'
+    duration: 600
+- runFlow:
+    file: ../common/visualCheck.yaml
+    env:
+      LABEL: 'camera list refreshing spinner'
+- extendedWaitUntil:
+    visible: 'OPEN|SCAN'
+    timeout: 30000

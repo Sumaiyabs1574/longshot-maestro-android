@@ -1,0 +1,6 @@
+# The item in Browse Preview is selected: the button reads DESELECT (SELECT is not offered, so it cannot be
+# added twice).
+appId: com.targetvision.longshot
+---
+- assertVisible: 'DESELECT'
+- assertNotVisible: 'SELECT'

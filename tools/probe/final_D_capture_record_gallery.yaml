@@ -1,0 +1,55 @@
+# LONG-1777 final build, area D: Capture / recording labels (item 10) and Gallery thumbnails (item 13).
+# Opens Target View, takes a photo, records a ~4 s video, then reads the Gallery. Every check is optional.
+appId: com.targetvision.longshot
+---
+- runFlow: ../../pages/common/openTargetView.yaml
+- tapOn: 'Capture'
+- waitForAnimationToEnd:
+    timeout: 2000
+# recording
+- longPressOn: 'Capture'
+- runFlow:
+    when:
+      visible: '(?i).*start recording or casting.*'
+    file: ../../pages/capture/allowScreenRecording.yaml
+- extendedWaitUntil:
+    visible: 'Recording \d\d:\d\d:\d\d'
+    timeout: 10000
+    optional: true
+- assertVisible:
+    text: 'Capture, Recording'
+    optional: true
+- takeScreenshot: final_D_recording
+- tapOn: 'Capture, Recording'
+- extendedWaitUntil:
+    notVisible: 'Recording \d\d:\d\d:\d\d'
+    timeout: 5000
+    optional: true
+- assertVisible:
+    text: 'Capture'
+    optional: true
+# gallery thumbnails
+- tapOn: 'Gallery'
+- waitForAnimationToEnd:
+    timeout: 3000
+- extendedWaitUntil:
+    visible: '(Image|Video), \d{1,2} [A-Z][a-z]{2} \d{4} \d{1,2}:\d\d (AM|PM).*'
+    timeout: 10000
+    optional: true
+- assertVisible:
+    text: 'Image, \d{1,2} [A-Z][a-z]{2} \d{4} \d{1,2}:\d\d (AM|PM)'
+    optional: true
+- assertVisible:
+    text: 'Video, \d{1,2} [A-Z][a-z]{2} \d{4} \d{1,2}:\d\d (AM|PM)'
+    optional: true
+- assertVisible:
+    text: 'Video, .*'
+    selected: false
+    optional: true
+# selection mode: long press a thumbnail
+- longPressOn: 'Video, .*'
+- assertVisible:
+    text: 'Video, .*'
+    selected: true
+    optional: true
+- takeScreenshot: final_D_gallery_selected

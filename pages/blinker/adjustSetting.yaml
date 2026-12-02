@@ -1,0 +1,14 @@
+# Sets the blink Duration on the open Blinker Shot Settings sheet by tapping its slider tick.
+# Env SETTING must be 'Duration' (app 5.4.5 has no Intensity or Repetition control) and either
+# VALUE (5-20 s) or DIRECTION 'increase' | 'decrease' (= 11 / 9 s, one step from the default 10 s; the
+# Duration goes back to 10 s whenever the app restarts, checked 2026-11-10).
+# The value is drawn on the slider thumb only (not readable): flows add a screenshot.
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: durationValue.js
+- runFlow:
+    file: tapPanel.yaml
+    env:
+      NAME: 'duration'
+      VALUE: '${output.durationValue}'

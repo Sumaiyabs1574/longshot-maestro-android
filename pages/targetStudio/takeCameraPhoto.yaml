@@ -1,0 +1,7 @@
+# Shutter (round button above Photo / Video, no label). The photo is added straight away and the camera
+# closes back to the Phone tab - there is no confirm step on app 5.4.5.
+appId: com.targetvision.longshot
+---
+- tapOn:
+    point: '50%,85%'
+- runFlow: assertChoosingOpen.yaml

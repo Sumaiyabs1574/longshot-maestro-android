@@ -1,0 +1,9 @@
+# Closes the "Camera Settings" sheet with its X (top right of the sheet, no label: tapped by position,
+# checked on SM-A135F, 1080x2408, 2026-11-13).
+appId: com.targetvision.longshot
+---
+- tapOn:
+    point: '93%,70%'
+- extendedWaitUntil:
+    notVisible: 'Camera Settings'
+    timeout: 10000

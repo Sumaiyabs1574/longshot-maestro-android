@@ -1,0 +1,27 @@
+# TC-TS-014: SELECT in Browse Preview adds the item; the selection is kept back on Choosing.
+# Test data: ensureLongshot* pages capture the Longshot media this flow needs when it is missing (camera on its Wi-Fi).
+appId: com.targetvision.longshot
+name: "LONGSHOT-403 Select Media From Browse Preview"
+tags: [target-studio, browse-preview, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/targetStudio/ensureLongshotPhotos.yaml
+# 1. Open an unselected item
+- runFlow:
+    file: ../../../pages/targetStudio/openLongshotPreview.yaml
+    env:
+      INDEX: 1
+- runFlow: ../../../pages/targetStudio/assertPreviewItemNotSelected.yaml
+# 2. Tap SELECT -> selected
+- runFlow: ../../../pages/targetStudio/tapPreviewSelect.yaml
+- runFlow: ../../../pages/targetStudio/assertPreviewItemSelected.yaml
+# 3. Count +1
+- runFlow:
+    file: ../../../pages/targetStudio/assertPreviewSelectionCount.yaml
+    env:
+      COUNT: 1
+# 4. Back to Choosing -> kept
+- runFlow: ../../../pages/targetStudio/closePreview.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 1

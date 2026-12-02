@@ -1,0 +1,6 @@
+# X of Target Studio's camera (top left, no label) -> back without capturing.
+appId: com.targetvision.longshot
+---
+- tapOn:
+    point: '10%,6%'
+- runFlow: assertChoosingOpen.yaml

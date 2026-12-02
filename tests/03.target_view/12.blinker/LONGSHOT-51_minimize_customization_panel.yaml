@@ -1,0 +1,17 @@
+# Close (X) or a tap outside the card minimizes the panel; the live feed is not interrupted.
+# The open panel hides the whole UI tree; "Frame Correction" coming back shows it closed.
+appId: com.targetvision.longshot
+name: "LONGSHOT-51 Minimize customization panel"
+tags: [target-view, blinker, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/common/openTargetViewWithShots.yaml
+- runFlow: ../../../pages/blinker/openBlinkerPanel.yaml
+# 1. Tap Close (X) -> panel minimizes
+- runFlow: ../../../pages/blinker/closeBlinkerPanel.yaml
+- runFlow: ../../../pages/blinker/assertBlinkerPanelClosed.yaml
+# 2. OR tap outside the card -> panel minimizes
+- runFlow: ../../../pages/blinker/openBlinkerPanel.yaml
+- runFlow: ../../../pages/blinker/tapOutsidePanel.yaml
+- runFlow: ../../../pages/blinker/assertBlinkerPanelClosed.yaml
+# 3. Live feed is not interrupted
+- runFlow: ../../../pages/cameraTab/assertLiveFeed.yaml

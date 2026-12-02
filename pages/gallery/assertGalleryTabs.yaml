@@ -1,0 +1,6 @@
+# Top tab bar of the Gallery. The app labels the tabs All / Image / Video / Favorites.
+appId: com.targetvision.longshot
+---
+- assertVisible: 'Image'
+- assertVisible: 'Video'
+- assertVisible: 'Favorites'

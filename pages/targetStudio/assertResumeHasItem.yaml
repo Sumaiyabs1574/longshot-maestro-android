@@ -1,0 +1,4 @@
+# The Resume sheet lists the item remembered as env: KEY.
+appId: com.targetvision.longshot
+---
+- assertVisible: '(?s)${output.tsNames[KEY]}.*'

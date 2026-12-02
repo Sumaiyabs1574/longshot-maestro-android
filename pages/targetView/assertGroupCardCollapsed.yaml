@@ -1,0 +1,7 @@
+# The Shot Marker Card of group env: GROUP (e.g. 'G1') is a collapsed chip: only "<shots>\nG1"
+# (no distance, no values). See assertGroupCardExpanded.yaml.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '[^\n]*\n${GROUP}'
+    timeout: 10000

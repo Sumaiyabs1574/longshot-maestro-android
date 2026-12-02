@@ -1,0 +1,8 @@
+appId: com.targetvision.longshot
+name: "LONGSHOT-29 Go to Settings opens Wi-Fi settings"
+tags: [camera, wifi, needs-wifi-off]
+---
+- launchApp
+- runFlow: ../../pages/cameraTab/openCameraTab.yaml
+- runFlow: ../../pages/cameraTab/tapGoToSettings.yaml
+- assertVisible: '(?i)wi-?fi|internet|network'

@@ -1,0 +1,11 @@
+# Taps one of the More page switches.  env SWITCH = export | audio | stats
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: switchPoint.js
+    env:
+      SWITCH: ${SWITCH}
+- tapOn:
+    point: ${output.sw.tap}
+- waitForAnimationToEnd:
+    timeout: 1500

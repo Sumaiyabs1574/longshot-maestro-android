@@ -1,0 +1,12 @@
+# The More tab stays open (with all its items) after the app goes to the background and comes back.
+appId: com.targetvision.longshot
+name: "MORE-02 More tab kept after background"
+tags: [more-menu]
+---
+- runFlow: ../../../pages/more/resetLanguage.yaml
+- runFlow: ../../../pages/common/sendToBackgroundAndReturn.yaml
+- runFlow: ../../../pages/more/assertMorePageOpen.yaml
+- runFlow:
+    file: ../../../pages/more/assertMoreTexts.yaml
+    env:
+      LANG: en

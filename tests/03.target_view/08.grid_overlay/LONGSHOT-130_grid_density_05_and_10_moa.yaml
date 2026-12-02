@@ -1,0 +1,44 @@
+# Grid step 0.5 MOA (medium) then 1.0 MOA (coarser); feed keeps running. Defaults restored at the end.
+appId: com.targetvision.longshot
+name: "LONGSHOT-130 Change grid density to 0.5 MOA and 1.0 MOA"
+tags: [target-view, grid-overlay, needs-camera, needs-longshot-wifi, visual-check]
+onFlowComplete:
+  - runFlow: ../../../pages/measurement/restoreMeasurementDefaults.yaml
+---
+- runFlow: ../../../pages/common/openTargetViewWithMeasurement.yaml
+# 1. Select 0.5 MOA -> grid spacing updates
+- runFlow: ../../../pages/grid/openGridSettings.yaml
+- runFlow: ../../../pages/grid/openGridStepOptions.yaml
+- runFlow:
+    file: ../../../pages/grid/selectGridStep.yaml
+    env:
+      STEP: '0.5'
+- runFlow:
+    file: ../../../pages/grid/assertGridStepSelected.yaml
+    env:
+      STEP: '0.5'
+- runFlow: ../../../pages/measurement/closeMeasurementMenu.yaml
+# 2. Observe feed -> medium density grid
+- takeScreenshot: LONGSHOT-130_grid_05
+# Visual check: medium density grid
+# 3. Select 1.0 MOA -> highlighted
+- runFlow: ../../../pages/grid/openGridSettings.yaml
+- runFlow: ../../../pages/grid/openGridStepOptions.yaml
+- runFlow:
+    file: ../../../pages/grid/selectGridStep.yaml
+    env:
+      STEP: '1.0'
+- runFlow:
+    file: ../../../pages/grid/assertGridStepSelected.yaml
+    env:
+      STEP: '1.0'
+- runFlow: ../../../pages/measurement/closeMeasurementMenu.yaml
+# 4. Observe feed -> coarser grid
+- runFlow: ../../../pages/grid/assertGridOverlayVisible.yaml
+- takeScreenshot: LONGSHOT-130_grid_10
+# Visual check: grid lines about half as dense as in LONGSHOT-130_grid_05
+# 5. Monitor feed -> no flicker or interruption
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: LONGSHOT-130_grid_10_later
+# Visual check: same grid as the previous screenshot, feed still live, no flicker

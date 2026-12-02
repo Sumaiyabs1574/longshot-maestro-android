@@ -1,0 +1,7 @@
+# Shot group env: GROUP (e.g. 'G2') has no Shot Marker Card, expanded or collapsed: the group does not
+# exist (no shots in it). See assertGroupShots.yaml for the card text.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    notVisible: '(?s)[^\n]*\n${GROUP}(?: [^\n]*\n.*)?'
+    timeout: 10000

@@ -1,0 +1,770 @@
+v2.id,title,description,preconditions,postconditions,tags,priority,severity,type,behavior,automation,status,is_flaky,layer,steps_type,steps_actions,steps_result,steps_data,milestone_id,milestone,suite_id,suite_parent_id,suite,suite_without_cases,parameters,is_muted
+,,,,,,,,,,,,,,,,,,,,1,,Multiple Camera Management,1,,
+,,,,,,,,,,,,,,,,,,,,2,1,Camera Detection and List (FR-4.1),1,,
+,,,,,,,,,,,,,,,,,,,,3,1,Camera Switching (FR-4.2),1,,
+,,,,,,,,,,,,,,,,,,,,4,1,Active Camera Indicator (FR-4.3),1,,
+,,,,,,,,,,,,,,,,,,,,5,1,Rename Camera (FR-4.4),1,,
+,,,,,,,,,,,,,,,,,,,,6,1,Camera Name Consistency (FR-4.5),1,,
+,,,,,,,,,,,,,,,,,,,,7,1,Per-Camera Settings on Switch,1,,
+,All powered cameras on the Longshot Wi-Fi are listed on the Camera tab,FR-4.1: The system shall display all detected cameras connected to the Longshot Wi-Fi network.,"Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.",,"multi-camera,FR-4.1,smoke",high,critical,functional,positive,automated,actual,no,e2e,classic,"1. ""Launch Longshot.""
+2. ""Open the Camera tab.""
+3. ""Wait for detection to finish.""
+","1. ""App opens.""
+2. ""Camera tab loads and starts detecting cameras.""
+3. ""Target 1 and Target 2 are both listed under Longshot Cameras.""
+","1. """"
+2. """"
+3. """"
+",,,2,1,Camera Detection and List (FR-4.1),,,no
+,Three or more cameras are all listed,FR-4.1: The system shall display all detected cameras connected to the Longshot Wi-Fi network.,"Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+A third Longshot camera is available.",,"multi-camera,FR-4.1",medium,normal,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Power on a third Longshot camera (Target 3) on the same network.""
+2. ""Open the Camera tab and wait for detection.""
+3. ""Scroll the camera list if needed.""
+","1. ""Camera boots and joins the network.""
+2. ""Target 1, Target 2 and Target 3 are all listed.""
+3. ""Every camera is reachable in the list and none is cut off.""
+","1. """"
+2. """"
+3. """"
+",,,2,1,Camera Detection and List (FR-4.1),,,no
+,Camera drop-down on the live feed lists every detected camera,FR-4.1: The system shall display all detected cameras connected to the Longshot Wi-Fi network.,"Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.",,"multi-camera,FR-4.1",high,major,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Open the Camera tab and open the live feed of Target 1.""
+2. ""Tap the camera name drop-down on the live feed.""
+3. ""Check the cameras in the drop-down.""
+","1. ""Live feed of Target 1 is displayed.""
+2. ""The drop-down opens.""
+3. ""Target 1 and Target 2 are listed, and no camera that is not powered on is listed.""
+","1. """"
+2. """"
+3. """"
+",,,2,1,Camera Detection and List (FR-4.1),,,no
+,A camera powered on while the Camera tab is open is detected,FR-4.1: The system shall display all detected cameras connected to the Longshot Wi-Fi network.,"One Longshot camera (Target 1) is powered on.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+Target 2 is powered off.",,"multi-camera,FR-4.1",high,major,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Open the Camera tab with only Target 1 powered on.""
+2. ""Power on Target 2.""
+3. ""Wait for the automatic scan, or pull the camera list down to refresh.""
+","1. ""Only Target 1 is listed.""
+2. ""Target 2 boots and joins the network.""
+3. ""Target 2 appears in the list without restarting the app.""
+","1. """"
+2. """"
+3. """"
+",,,2,1,Camera Detection and List (FR-4.1),,,no
+,A camera powered off is removed from the list after refresh,FR-4.1: The system shall display all detected cameras connected to the Longshot Wi-Fi network.,"Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.",,"multi-camera,FR-4.1",high,major,functional,negative,is-not-automated,actual,no,e2e,classic,"1. ""Open the Camera tab.""
+2. ""Power off Target 2.""
+3. ""Pull the camera list down to refresh.""
+","1. ""Target 1 and Target 2 are listed.""
+2. ""Target 2 shuts down.""
+3. ""Target 2 is no longer listed as an available camera; Target 1 is still listed.""
+","1. """"
+2. """"
+3. """"
+",,,2,1,Camera Detection and List (FR-4.1),,,no
+,Last connected cameras are shown offline when the phone is not on the Longshot Wi-Fi,FR-4.1: The system shall display all detected cameras connected to the Longshot Wi-Fi network.,"Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.",,"multi-camera,FR-4.1",high,major,functional,negative,automated,actual,no,e2e,classic,"1. ""Connect the phone to a Wi-Fi network that is not a Longshot camera network (not MARKS-306540-7).""
+2. ""Open the Camera tab.""
+3. ""Check the camera list.""
+","1. ""Phone is connected to that network.""
+2. ""A Not connected to Longshot warning is shown.""
+3. ""Target 1 and Target 2 are still listed as the last connected cameras, marked offline (grey dot), not available.""
+","1. """"
+2. """"
+3. """"
+",,,2,1,Camera Detection and List (FR-4.1),,,no
+,Each camera is listed only once after repeated refreshes,FR-4.1: The system shall display all detected cameras connected to the Longshot Wi-Fi network.,"Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.",,"multi-camera,FR-4.1",medium,normal,functional,positive,automated,actual,no,e2e,classic,"1. ""Open the Camera tab.""
+2. ""Pull the camera list down to refresh 5 times in a row.""
+3. ""Check the camera list.""
+","1. ""Target 1 and Target 2 are listed.""
+2. ""Each refresh completes without an error.""
+3. ""Target 1 and Target 2 are each listed exactly once.""
+","1. """"
+2. """"
+3. """"
+",,,2,1,Camera Detection and List (FR-4.1),,,no
+,Camera tab changes from single camera view to multi-camera list when a second camera joins,FR-4.1: The system shall display all detected cameras connected to the Longshot Wi-Fi network.,"One Longshot camera (Target 1) is powered on.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+Target 2 is powered off.",,"multi-camera,FR-4.1",medium,normal,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Open the Camera tab with only Target 1 powered on.""
+2. ""Power on Target 2 and refresh the camera list.""
+","1. ""A single camera tile for Target 1 is shown.""
+2. ""The Camera tab shows the multi-camera list with Target 1 and Target 2.""
+","1. """"
+2. """"
+",,,2,1,Camera Detection and List (FR-4.1),,,no
+,Camera list is shown correctly in landscape,FR-4.1: The system shall display all detected cameras connected to the Longshot Wi-Fi network.,"Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.",,"multi-camera,FR-4.1,landscape",low,minor,functional,positive,automated,actual,no,e2e,classic,"1. ""Open the Camera tab in portrait.""
+2. ""Rotate the phone to landscape.""
+3. ""Rotate back to portrait.""
+","1. ""Target 1 and Target 2 are listed.""
+2. ""Both cameras are still listed, names are readable and not cut off.""
+3. ""The list is unchanged.""
+","1. """"
+2. """"
+3. """"
+",,,2,1,Camera Detection and List (FR-4.1),,,no
+,Open a selected camera from the Camera tab list,FR-4.2: The system shall allow the user to switch between available cameras.,"Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.",,"multi-camera,FR-4.2,smoke",high,critical,functional,positive,to-be-automated,actual,no,e2e,classic,"1. ""Open the Camera tab.""
+2. ""Tap Target 2.""
+3. ""Check the camera name on the live feed.""
+","1. ""Target 1 and Target 2 are listed.""
+2. ""The live feed of Target 2 opens.""
+3. ""Target 2 is shown as the current camera.""
+","1. """"
+2. """"
+3. """"
+",,,3,1,Camera Switching (FR-4.2),,,no
+,Switch camera from the live feed drop-down,FR-4.2: The system shall allow the user to switch between available cameras.,"Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",,"multi-camera,FR-4.2,smoke",high,critical,functional,positive,to-be-automated,actual,no,e2e,classic,"1. ""Tap the camera name drop-down (Target 1).""
+2. ""Select Target 2.""
+3. ""Check the picture on the feed.""
+","1. ""The drop-down lists Target 1 and Target 2.""
+2. ""The live feed switches to Target 2 within a few seconds.""
+3. ""The feed shows the view of Target 2, not the last frame of Target 1.""
+","1. """"
+2. """"
+3. """"
+",,,3,1,Camera Switching (FR-4.2),,,no
+,Switch back to the first camera from the drop-down,FR-4.2: The system shall allow the user to switch between available cameras.,"Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",,"multi-camera,FR-4.2",high,major,functional,positive,to-be-automated,actual,no,e2e,classic,"1. ""Switch from Target 1 to Target 2 using the drop-down.""
+2. ""Open the drop-down and select Target 1.""
+","1. ""Live feed of Target 2 is shown.""
+2. ""Live feed of Target 1 is shown again.""
+","1. """"
+2. """"
+",,,3,1,Camera Switching (FR-4.2),,,no
+,Repeated switching between cameras stays stable,FR-4.2: The system shall allow the user to switch between available cameras.,"Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",,"multi-camera,FR-4.2,stability",medium,major,functional,positive,to-be-automated,actual,no,e2e,classic,"1. ""Switch between Target 1 and Target 2 using the drop-down 10 times.""
+2. ""Watch the feed after the last switch for 30 seconds.""
+","1. ""Each switch shows the selected camera's live feed.""
+2. ""Feed is live and smooth; no freeze, black screen or crash.""
+","1. """"
+2. """"
+",,,3,1,Camera Switching (FR-4.2),,,no
+,Selecting the current camera in the drop-down keeps the feed unchanged,FR-4.2: The system shall allow the user to switch between available cameras.,"Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",,"multi-camera,FR-4.2",low,minor,functional,positive,to-be-automated,actual,no,e2e,classic,"1. ""Open the drop-down and select Target 1 (the current camera).""
+2. ""Check the feed.""
+","1. ""The drop-down closes.""
+2. ""Live feed of Target 1 continues without reloading or losing markers.""
+","1. """"
+2. """"
+",,,3,1,Camera Switching (FR-4.2),,,no
+,Switching to a camera that has gone offline is handled,FR-4.2: The system shall allow the user to switch between available cameras.,"Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",,"multi-camera,FR-4.2",high,major,functional,negative,is-not-automated,actual,no,e2e,classic,"1. ""Power off Target 2.""
+2. ""Open the drop-down and select Target 2 (if still listed).""
+3. ""Check the app.""
+","1. ""Target 2 shuts down.""
+2. ""The app shows that Target 2 is not reachable.""
+3. ""No crash or endless loading; the user can go back to Target 1.""
+","1. """"
+2. """"
+3. """"
+",,,3,1,Camera Switching (FR-4.2),,,no
+,Switch camera in landscape,FR-4.2: The system shall allow the user to switch between available cameras.,"Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",,"multi-camera,FR-4.2,landscape",low,normal,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Rotate the phone to landscape.""
+2. ""Switch to Target 2 using the drop-down.""
+3. ""Rotate back to portrait.""
+","1. ""Live feed of Target 1 is shown in landscape.""
+2. ""Live feed of Target 2 is shown in landscape.""
+3. ""Live feed of Target 2 is shown in portrait.""
+","1. """"
+2. """"
+3. """"
+",,,3,1,Camera Switching (FR-4.2),,,no
+,Switch camera while Split Screen is open,FR-4.2: The system shall allow the user to switch between available cameras.,"Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",,"multi-camera,FR-4.2,split-screen",medium,normal,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Open Split Screen (selfie view).""
+2. ""Switch to Target 2 using the drop-down.""
+","1. ""The camera panel and the selfie panel are both shown.""
+2. ""The camera panel shows the live feed of Target 2; the selfie panel keeps working.""
+","1. """"
+2. """"
+",,,3,1,Camera Switching (FR-4.2),,,no
+,Selected camera is kept after the app is backgrounded,FR-4.2: The system shall allow the user to switch between available cameras.,"Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",,"multi-camera,FR-4.2",medium,normal,functional,positive,to-be-automated,actual,no,e2e,classic,"1. ""Switch to Target 2.""
+2. ""Send the app to the background for 10 seconds and bring it back.""
+","1. ""Live feed of Target 2 is shown.""
+2. ""Live feed of Target 2 is shown again.""
+","1. """"
+2. """"
+",,,3,1,Camera Switching (FR-4.2),,,no
+,Camera tab shows the last opened camera after relaunch,FR-4.2: The system shall allow the user to switch between available cameras.,"Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",,"multi-camera,FR-4.2",medium,normal,functional,positive,to-be-automated,actual,no,e2e,classic,"1. ""Switch to Target 2.""
+2. ""Close the app completely and launch it again.""
+3. ""Check the last camera card.""
+","1. ""Live feed of Target 2 is shown.""
+2. ""Camera tab opens.""
+3. ""The last camera card shows Target 2.""
+","1. """"
+2. """"
+3. """"
+",,,3,1,Camera Switching (FR-4.2),,,no
+,Live feed shows the name of the active camera,FR-4.3: The system shall clearly indicate the currently active camera.,"Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.",,"multi-camera,FR-4.3,smoke",high,major,functional,positive,to-be-automated,actual,no,e2e,classic,"1. ""Open the Camera tab and open Target 1.""
+2. ""Check the camera name at the top of the live feed.""
+","1. ""Live feed of Target 1 opens.""
+2. ""Target 1 is shown as the active camera.""
+","1. """"
+2. """"
+",,,4,1,Active Camera Indicator (FR-4.3),,,no
+,Active camera is marked in the camera drop-down,FR-4.3: The system shall clearly indicate the currently active camera.,"Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",,"multi-camera,FR-4.3",high,major,functional,positive,to-be-automated,actual,no,e2e,classic,"1. ""Open the camera drop-down.""
+2. ""Check how the cameras are shown.""
+","1. ""Target 1 and Target 2 are listed.""
+2. ""Target 1 is clearly marked as selected (highlight or tick) and Target 2 is not.""
+","1. """"
+2. """"
+",,,4,1,Active Camera Indicator (FR-4.3),,,no
+,Only one camera is marked as active at a time,FR-4.3: The system shall clearly indicate the currently active camera.,"Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",,"multi-camera,FR-4.3",high,major,functional,positive,to-be-automated,actual,no,e2e,classic,"1. ""Switch to Target 2.""
+2. ""Open the camera drop-down.""
+","1. ""Live feed of Target 2 is shown.""
+2. ""Only Target 2 is marked as selected; Target 1 is not marked.""
+","1. """"
+2. """"
+",,,4,1,Active Camera Indicator (FR-4.3),,,no
+,Active camera indicator updates right after switching,FR-4.3: The system shall clearly indicate the currently active camera.,"Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",,"multi-camera,FR-4.3",high,major,functional,positive,to-be-automated,actual,no,e2e,classic,"1. ""Switch to Target 2.""
+2. ""Switch back to Target 1.""
+","1. ""The camera name on the live feed changes to Target 2 as soon as its feed is shown.""
+2. ""The camera name changes to Target 1.""
+","1. """"
+2. """"
+",,,4,1,Active Camera Indicator (FR-4.3),,,no
+,Active camera indicator is correct after returning from the background,FR-4.3: The system shall clearly indicate the currently active camera.,"Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",,"multi-camera,FR-4.3",medium,normal,functional,positive,to-be-automated,actual,no,e2e,classic,"1. ""Switch to Target 2.""
+2. ""Send the app to the background and bring it back.""
+","1. ""Target 2 is shown as active.""
+2. ""Target 2 is still shown as the active camera on the feed and in the drop-down.""
+","1. """"
+2. """"
+",,,4,1,Active Camera Indicator (FR-4.3),,,no
+,Active camera indicator is visible in landscape and Split Screen,FR-4.3: The system shall clearly indicate the currently active camera.,"Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",,"multi-camera,FR-4.3,landscape,split-screen",low,minor,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Rotate the phone to landscape.""
+2. ""Rotate back to portrait and open Split Screen.""
+","1. ""The active camera name (Target 1) is visible.""
+2. ""The active camera name (Target 1) is still visible.""
+","1. """"
+2. """"
+",,,4,1,Active Camera Indicator (FR-4.3),,,no
+,Rename a camera and save,FR-4.4: The system shall allow users to rename a detected camera.,"Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",Rename the camera back to its original name.,"multi-camera,FR-4.4,smoke",high,critical,functional,positive,automated,actual,no,e2e,classic,"1. ""Open Camera Settings.""
+2. ""Clear the name, enter QA Cam 1 and tap Save.""
+3. ""Close Camera Settings.""
+","1. ""Camera Settings opens with the Camera name field showing Target 1.""
+2. ""The name is saved without an error.""
+3. ""The live feed shows QA Cam 1 as the camera name.""
+","1. """"
+2. """"
+3. """"
+",,,5,1,Rename Camera (FR-4.4),,,no
+,Cancel rename keeps the original name,FR-4.4: The system shall allow users to rename a detected camera.,"Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",,"multi-camera,FR-4.4",medium,normal,functional,positive,automated,actual,no,e2e,classic,"1. ""Open Camera Settings.""
+2. ""Enter QA Cam 1 and close Camera Settings without saving.""
+3. ""Check the camera name on the live feed.""
+","1. ""Camera name shows Target 1.""
+2. ""Camera Settings closes.""
+3. ""The camera is still named Target 1.""
+","1. """"
+2. """"
+3. """"
+",,,5,1,Rename Camera (FR-4.4),,,no
+,Empty camera name is not accepted,FR-4.4: The system shall allow users to rename a detected camera.,"Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",,"multi-camera,FR-4.4,validation",high,major,functional,negative,automated,actual,no,e2e,classic,"1. ""Open Camera Settings.""
+2. ""Clear the name and tap Save.""
+3. ""Close Camera Settings.""
+","1. ""Camera name shows Target 1.""
+2. ""Save is blocked or a message asks for a name.""
+3. ""The camera is still named Target 1.""
+","1. """"
+2. """"
+3. """"
+",,,5,1,Rename Camera (FR-4.4),,,no
+,Name with only spaces is not accepted,FR-4.4: The system shall allow users to rename a detected camera.,"Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",,"multi-camera,FR-4.4,validation",medium,normal,functional,negative,automated,actual,no,e2e,classic,"1. ""Open Camera Settings.""
+2. ""Replace the name with 5 spaces and tap Save.""
+3. ""Close Camera Settings.""
+","1. ""Camera name shows Target 1.""
+2. ""Save is blocked or a message asks for a valid name.""
+3. ""The camera is still named Target 1.""
+","1. """"
+2. """"
+3. """"
+",,,5,1,Rename Camera (FR-4.4),,,no
+,Camera name length is limited,FR-4.4: The system shall allow users to rename a detected camera.,"Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",Rename the camera back to its original name.,"multi-camera,FR-4.4,validation",medium,normal,functional,negative,to-be-automated,actual,no,e2e,classic,"1. ""Open Camera Settings.""
+2. ""Enter a 100-character name and tap Save.""
+3. ""Check the camera name on the live feed and in the drop-down.""
+","1. ""Camera name shows Target 1.""
+2. ""Only the allowed number of characters is accepted, or a message shows the limit.""
+3. ""The name fits or is shortened with an ellipsis; layout is not broken.""
+","1. """"
+2. """"
+3. """"
+",,,5,1,Rename Camera (FR-4.4),,,no
+,Camera name with numbers and special characters is saved,FR-4.4: The system shall allow users to rename a detected camera.,"Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",Rename the camera back to its original name.,"multi-camera,FR-4.4",medium,normal,functional,positive,automated,actual,no,e2e,classic,"1. ""Open Camera Settings.""
+2. ""Enter Range-2 #A_1 and tap Save.""
+3. ""Check the camera name on the live feed.""
+","1. ""Camera name shows Target 1.""
+2. ""The name is saved.""
+3. ""Range-2 #A_1 is shown exactly as entered.""
+","1. """"
+2. """"
+3. """"
+",,,5,1,Rename Camera (FR-4.4),,,no
+,Duplicate camera name is not accepted,"FR-4.4: The system shall allow users to rename a detected camera.
+Expected behaviour to be confirmed with the product owner.","Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",,"multi-camera,FR-4.4,validation",medium,normal,functional,negative,automated,draft,no,e2e,classic,"1. ""Open Camera Settings of Target 1.""
+2. ""Enter Target 2 (the name of the other camera) and tap Save.""
+","1. ""Camera name shows Target 1.""
+2. ""A message says the name is already used and the name is not saved.""
+","1. """"
+2. """"
+",,,5,1,Rename Camera (FR-4.4),,,no
+,Leading and trailing spaces are removed from the name,"FR-4.4: The system shall allow users to rename a detected camera.
+Expected behaviour to be confirmed with the product owner.","Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",Rename the camera back to its original name.,"multi-camera,FR-4.4,validation",low,minor,functional,positive,automated,draft,no,e2e,classic,"1. ""Open Camera Settings.""
+2. ""Enter '  QA Cam 1  ' (spaces before and after) and tap Save.""
+3. ""Check the camera name on the live feed.""
+","1. ""Camera name shows Target 1.""
+2. ""The name is saved.""
+3. ""QA Cam 1 is shown without the extra spaces.""
+","1. """"
+2. """"
+3. """"
+",,,5,1,Rename Camera (FR-4.4),,,no
+,Renaming one camera does not change the other camera,FR-4.4: The system shall allow users to rename a detected camera.,"Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",Rename the camera back to its original name.,"multi-camera,FR-4.4",high,major,functional,positive,automated,actual,no,e2e,classic,"1. ""Rename Target 1 to QA Cam 1 in Camera Settings.""
+2. ""Open the camera drop-down.""
+","1. ""The name is saved.""
+2. ""QA Cam 1 and Target 2 are listed; Target 2 keeps its name.""
+","1. """"
+2. """"
+",,,5,1,Rename Camera (FR-4.4),,,no
+,Renamed camera keeps its name after the app restarts,FR-4.4: The system shall allow users to rename a detected camera.,"Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",Rename the camera back to its original name.,"multi-camera,FR-4.4,persistence",high,major,functional,positive,automated,actual,no,e2e,classic,"1. ""Rename Target 1 to QA Cam 1 and save.""
+2. ""Close the app completely and launch it again.""
+3. ""Check the camera list.""
+","1. ""The name is saved.""
+2. ""App opens on the Camera tab.""
+3. ""The camera is listed as QA Cam 1.""
+","1. """"
+2. """"
+3. """"
+",,,5,1,Rename Camera (FR-4.4),,,no
+,Renamed camera keeps its name after the camera is power cycled,FR-4.4: The system shall allow users to rename a detected camera.,"Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",Rename the camera back to its original name.,"multi-camera,FR-4.4,persistence",high,major,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Rename Target 1 to QA Cam 1 and save.""
+2. ""Power the camera off and on again and wait for it to reconnect.""
+3. ""Check the camera list.""
+","1. ""The name is saved.""
+2. ""The camera is detected again.""
+3. ""The camera is listed as QA Cam 1, not as Target 1.""
+","1. """"
+2. """"
+3. """"
+",,,5,1,Rename Camera (FR-4.4),,,no
+,Rename a camera in landscape,FR-4.4: The system shall allow users to rename a detected camera.,"Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",Rename the camera back to its original name.,"multi-camera,FR-4.4,landscape",low,normal,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Rotate the phone to landscape and open Camera Settings.""
+2. ""Tap the Camera name field.""
+3. ""Enter QA Cam 1 and tap Save.""
+","1. ""Camera Settings opens.""
+2. ""The keyboard opens and the field stays visible above it.""
+3. ""The name is saved and shown on the live feed.""
+","1. """"
+2. """"
+3. """"
+",,,5,1,Rename Camera (FR-4.4),,,no
+,New name is shown on the Camera tab list,FR-4.5: Updated camera names shall be reflected consistently throughout the application.,"Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",Rename the camera back to its original name.,"multi-camera,FR-4.5,smoke",high,major,functional,positive,automated,actual,no,e2e,classic,"1. ""Rename Target 1 to QA Cam 1 and save.""
+2. ""Go back to the Camera tab.""
+","1. ""The name is saved.""
+2. ""The camera is listed as QA Cam 1; Target 1 is no longer shown.""
+","1. """"
+2. """"
+",,,6,1,Camera Name Consistency (FR-4.5),,,no
+,New name is shown on the live feed and in the drop-down,FR-4.5: Updated camera names shall be reflected consistently throughout the application.,"Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",Rename the camera back to its original name.,"multi-camera,FR-4.5",high,major,functional,positive,to-be-automated,actual,no,e2e,classic,"1. ""Rename Target 1 to QA Cam 1 and save.""
+2. ""Check the camera name on the live feed.""
+3. ""Open the camera drop-down.""
+","1. ""The name is saved.""
+2. ""QA Cam 1 is shown.""
+3. ""QA Cam 1 is listed and marked as the active camera.""
+","1. """"
+2. """"
+3. """"
+",,,6,1,Camera Name Consistency (FR-4.5),,,no
+,New name is shown when Camera Settings is reopened,FR-4.5: Updated camera names shall be reflected consistently throughout the application.,"Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",Rename the camera back to its original name.,"multi-camera,FR-4.5",medium,normal,functional,positive,automated,actual,no,e2e,classic,"1. ""Rename Target 1 to QA Cam 1, save and close Camera Settings.""
+2. ""Open Camera Settings again.""
+","1. ""The name is saved.""
+2. ""The Camera name field shows QA Cam 1.""
+","1. """"
+2. """"
+",,,6,1,Camera Name Consistency (FR-4.5),,,no
+,New name is shown on the last camera card,FR-4.5: Updated camera names shall be reflected consistently throughout the application.,"Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",Rename the camera back to its original name.,"multi-camera,FR-4.5",medium,normal,functional,positive,automated,actual,no,e2e,classic,"1. ""Rename Target 1 to QA Cam 1 and save.""
+2. ""Close the app completely and launch it again.""
+3. ""Check the last camera card.""
+","1. ""The name is saved.""
+2. ""Camera tab opens.""
+3. ""The last camera card shows QA Cam 1.""
+","1. """"
+2. """"
+3. """"
+",,,6,1,Camera Name Consistency (FR-4.5),,,no
+,New name stays after switching cameras,FR-4.5: Updated camera names shall be reflected consistently throughout the application.,"Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",Rename the camera back to its original name.,"multi-camera,FR-4.5",medium,normal,functional,positive,automated,actual,no,e2e,classic,"1. ""Rename Target 1 to QA Cam 1 and save.""
+2. ""Switch to Target 2, then back to QA Cam 1.""
+","1. ""The name is saved.""
+2. ""The feed and drop-down show QA Cam 1 each time.""
+","1. """"
+2. """"
+",,,6,1,Camera Name Consistency (FR-4.5),,,no
+,"New name is shown in portrait, landscape and Split Screen",FR-4.5: Updated camera names shall be reflected consistently throughout the application.,"Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",Rename the camera back to its original name.,"multi-camera,FR-4.5,landscape,split-screen",low,minor,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Rename Target 1 to QA Cam 1 and save.""
+2. ""Rotate to landscape, then back to portrait and open Split Screen.""
+","1. ""The name is saved.""
+2. ""QA Cam 1 is shown as the camera name in every layout.""
+","1. """"
+2. """"
+",,,6,1,Camera Name Consistency (FR-4.5),,,no
+,Frame Correction of a camera is kept after switching away and back,"When the user switches cameras, the Frame Correction, Measurement Setup, Shot Markers and Blinker Shots of each camera are kept for that camera and are not carried to the other camera.","Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",,"multi-camera,frame-correction",high,critical,functional,positive,automated,actual,no,e2e,classic,"1. ""Open Frame Correction and set Straighten, Vertical Perspective and Crop, then tap Proceed.""
+2. ""Switch to Target 2, then switch back to Target 1.""
+3. ""Open Frame Correction on Target 1.""
+","1. ""Corrections are applied to Target 1.""
+2. ""Live feed of Target 1 is shown.""
+3. ""Straighten, Vertical Perspective and Crop show the values set in step 1.""
+","1. """"
+2. """"
+3. """"
+",,,7,1,Per-Camera Settings on Switch,,,no
+,Frame Correction of one camera is not applied to the other camera,"When the user switches cameras, the Frame Correction, Measurement Setup, Shot Markers and Blinker Shots of each camera are kept for that camera and are not carried to the other camera.","Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",,"multi-camera,frame-correction",high,critical,functional,positive,automated,actual,no,e2e,classic,"1. ""Set Frame Correction corrections on Target 1 and proceed.""
+2. ""Switch to Target 2 and open Frame Correction.""
+","1. ""Corrections are applied to Target 1.""
+2. ""Target 2 shows no corrections (Straighten and Vertical Perspective at 0, crop at full frame).""
+","1. """"
+2. """"
+",,,7,1,Per-Camera Settings on Switch,,,no
+,Each camera keeps its own different Frame Correction,"When the user switches cameras, the Frame Correction, Measurement Setup, Shot Markers and Blinker Shots of each camera are kept for that camera and are not carried to the other camera.","Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",,"multi-camera,frame-correction",high,major,functional,positive,automated,actual,no,e2e,classic,"1. ""Set Straighten to +5 on Target 1 and proceed.""
+2. ""Switch to Target 2, set Straighten to -5 and proceed.""
+3. ""Switch to Target 1 and open Frame Correction.""
+4. ""Switch to Target 2 and open Frame Correction.""
+","1. ""Correction applied to Target 1.""
+2. ""Correction applied to Target 2.""
+3. ""Straighten shows +5.""
+4. ""Straighten shows -5.""
+","1. """"
+2. """"
+3. """"
+4. """"
+",,,7,1,Per-Camera Settings on Switch,,,no
+,Measurement Setup of a camera is kept after switching away and back,"When the user switches cameras, the Frame Correction, Measurement Setup, Shot Markers and Blinker Shots of each camera are kept for that camera and are not carried to the other camera.","Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",,"multi-camera,measurement-setup",high,critical,functional,positive,automated,actual,no,e2e,classic,"1. ""Complete Measurement Setup on Target 1 (reference points, reference size, target distance, Point of Aim).""
+2. ""Switch to Target 2, then switch back to Target 1.""
+3. ""Check the measurement status and markers.""
+4. ""Open the distance settings.""
+","1. ""Measurement is Active on Target 1.""
+2. ""Live feed of Target 1 is shown.""
+3. ""Measurement is still Active; reference points and Point of Aim are at the same positions.""
+4. ""Reference size and target distance show the values entered in step 1.""
+","1. """"
+2. """"
+3. """"
+4. """"
+",,,7,1,Per-Camera Settings on Switch,,,no
+,Measurement Setup of one camera is not applied to the other camera,"When the user switches cameras, the Frame Correction, Measurement Setup, Shot Markers and Blinker Shots of each camera are kept for that camera and are not carried to the other camera.","Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",,"multi-camera,measurement-setup",high,critical,functional,positive,automated,actual,no,e2e,classic,"1. ""Complete Measurement Setup on Target 1.""
+2. ""Switch to Target 2.""
+","1. ""Measurement is Active on Target 1.""
+2. ""Measurement is not Active on Target 2; no reference points or Point of Aim from Target 1 are shown.""
+","1. """"
+2. """"
+",,,7,1,Per-Camera Settings on Switch,,,no
+,Each camera keeps its own Measurement Setup values,"When the user switches cameras, the Frame Correction, Measurement Setup, Shot Markers and Blinker Shots of each camera are kept for that camera and are not carried to the other camera.","Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",,"multi-camera,measurement-setup",high,major,functional,positive,automated,actual,no,e2e,classic,"1. ""Complete Measurement Setup on Target 1 with target distance 100 yd.""
+2. ""Switch to Target 2 and complete Measurement Setup with target distance 200 yd.""
+3. ""Switch to Target 1 and check the target distance.""
+4. ""Switch to Target 2 and check the target distance.""
+","1. ""Measurement is Active on Target 1.""
+2. ""Measurement is Active on Target 2.""
+3. ""Target distance is 100 yd.""
+4. ""Target distance is 200 yd.""
+","1. """"
+2. """"
+3. """"
+4. """"
+",,,7,1,Per-Camera Settings on Switch,,,no
+,Quit Measurement on one camera does not reset the other camera,"When the user switches cameras, the Frame Correction, Measurement Setup, Shot Markers and Blinker Shots of each camera are kept for that camera and are not carried to the other camera.","Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",,"multi-camera,measurement-setup",high,major,functional,positive,automated,actual,no,e2e,classic,"1. ""Complete Measurement Setup on Target 1 and on Target 2.""
+2. ""On Target 2, quit measurement and confirm.""
+3. ""Switch to Target 1.""
+","1. ""Measurement is Active on both cameras.""
+2. ""Measurement is not Active on Target 2.""
+3. ""Measurement is still Active on Target 1 with its reference points and Point of Aim.""
+","1. """"
+2. """"
+3. """"
+",,,7,1,Per-Camera Settings on Switch,,,no
+,Shot markers of a camera are kept after switching away and back,"When the user switches cameras, the Frame Correction, Measurement Setup, Shot Markers and Blinker Shots of each camera are kept for that camera and are not carried to the other camera.","Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",,"multi-camera,shot-marker",high,critical,functional,positive,automated,actual,no,e2e,classic,"1. ""Place 3 shot markers on Target 1.""
+2. ""Switch to Target 2, then switch back to Target 1.""
+3. ""Check the shot markers.""
+","1. ""Markers 1, 2 and 3 are shown.""
+2. ""Live feed of Target 1 is shown.""
+3. ""Markers 1, 2 and 3 are shown at the same positions with the same colour and numbers.""
+","1. """"
+2. """"
+3. """"
+",,,7,1,Per-Camera Settings on Switch,,,no
+,Shot markers of one camera are not shown on the other camera,"When the user switches cameras, the Frame Correction, Measurement Setup, Shot Markers and Blinker Shots of each camera are kept for that camera and are not carried to the other camera.","Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",,"multi-camera,shot-marker",high,critical,functional,positive,automated,actual,no,e2e,classic,"1. ""Place 3 shot markers on Target 1.""
+2. ""Switch to Target 2.""
+3. ""Place 1 shot marker on Target 2.""
+","1. ""Markers 1, 2 and 3 are shown.""
+2. ""No shot markers from Target 1 are shown on Target 2.""
+3. ""The marker is numbered 1 (numbering starts fresh for Target 2).""
+","1. """"
+2. """"
+3. """"
+",,,7,1,Per-Camera Settings on Switch,,,no
+,Shot marker groups and card values are kept per camera,"When the user switches cameras, the Frame Correction, Measurement Setup, Shot Markers and Blinker Shots of each camera are kept for that camera and are not carried to the other camera.","Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",,"multi-camera,shot-marker,shot-marker-card",high,major,functional,positive,automated,actual,no,e2e,classic,"1. ""Complete Measurement Setup on Target 1 and place 3 green and 3 blue shot markers.""
+2. ""Switch to Target 2 and place 2 shot markers.""
+3. ""Switch back to Target 1.""
+","1. ""Two groups are shown on the Shot Marker Card with Group Size values.""
+2. ""The Shot Marker Card shows only the Target 2 group.""
+3. ""The green and blue groups are shown with the same card values as in step 1.""
+","1. """"
+2. """"
+3. """"
+",,,7,1,Per-Camera Settings on Switch,,,no
+,Shot Marker Card notes are kept per camera,"When the user switches cameras, the Frame Correction, Measurement Setup, Shot Markers and Blinker Shots of each camera are kept for that camera and are not carried to the other camera.","Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",,"multi-camera,shot-marker-card",medium,normal,functional,positive,automated,actual,no,e2e,classic,"1. ""Place 3 shot markers on Target 1 and add the note T1 note to the Shot Marker Card.""
+2. ""Switch to Target 2, place 2 shot markers and add the note T2 note.""
+3. ""Switch back to Target 1 and open the card.""
+","1. ""The note is saved.""
+2. ""The note is saved.""
+3. ""The card shows T1 note, not T2 note.""
+","1. """"
+2. """"
+3. """"
+",,,7,1,Per-Camera Settings on Switch,,,no
+,Undo on one camera does not remove markers from the other camera,"When the user switches cameras, the Frame Correction, Measurement Setup, Shot Markers and Blinker Shots of each camera are kept for that camera and are not carried to the other camera.","Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",,"multi-camera,shot-marker,undo",high,major,functional,positive,automated,actual,no,e2e,classic,"1. ""Place 3 shot markers on Target 1.""
+2. ""Switch to Target 2, place 2 shot markers and tap Undo twice.""
+3. ""Switch back to Target 1.""
+","1. ""Markers 1, 2 and 3 are shown.""
+2. ""Target 2 has no markers.""
+3. ""Markers 1, 2 and 3 are still shown.""
+","1. """"
+2. """"
+3. """"
+",,,7,1,Per-Camera Settings on Switch,,,no
+,Clear all markers on one camera does not clear the other camera,"When the user switches cameras, the Frame Correction, Measurement Setup, Shot Markers and Blinker Shots of each camera are kept for that camera and are not carried to the other camera.","Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",,"multi-camera,shot-marker,undo",medium,major,functional,positive,automated,actual,no,e2e,classic,"1. ""Place 3 shot markers on Target 1.""
+2. ""Switch to Target 2, place 2 shot markers and clear all markers.""
+3. ""Switch back to Target 1.""
+","1. ""Markers are shown.""
+2. ""Target 2 has no markers.""
+3. ""Markers 1, 2 and 3 are still shown.""
+","1. """"
+2. """"
+3. """"
+",,,7,1,Per-Camera Settings on Switch,,,no
+,Blinker shot timeline is kept per camera,"When the user switches cameras, the Frame Correction, Measurement Setup, Shot Markers and Blinker Shots of each camera are kept for that camera and are not carried to the other camera.","Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",,"multi-camera,blinker",high,critical,functional,positive,to-be-automated,actual,no,e2e,classic,"1. ""Place 3 shot markers on Target 1.""
+2. ""Switch to Target 2, place 2 shot markers and open the Blinker panel.""
+3. ""Switch back to Target 1 and open the Blinker panel.""
+","1. ""3 shots are stored for Target 1.""
+2. ""The shot timeline shows only the 2 shots of Target 2.""
+3. ""The shot timeline shows the 3 shots of Target 1 and none from Target 2.""
+","1. """"
+2. """"
+3. """"
+",,,7,1,Per-Camera Settings on Switch,,,no
+,Blinker compares only shots of the active camera,"When the user switches cameras, the Frame Correction, Measurement Setup, Shot Markers and Blinker Shots of each camera are kept for that camera and are not carried to the other camera.","Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",,"multi-camera,blinker",high,major,functional,positive,to-be-automated,actual,no,e2e,classic,"1. ""Place 3 shot markers on Target 1, switch to Target 2 and place 2 shot markers.""
+2. ""Switch back to Target 1 and tap the Blinker icon.""
+3. ""Watch the blinking image.""
+","1. ""Shots are stored for both cameras.""
+2. ""Blinking starts on Target 1.""
+3. ""Only Target 1 shots are blinked against the Target 1 feed; no image from Target 2 appears.""
+","1. """"
+2. """"
+3. """"
+",,,7,1,Per-Camera Settings on Switch,,,no
+,Blinker needs two shots on the active camera even if the other camera has shots,"When the user switches cameras, the Frame Correction, Measurement Setup, Shot Markers and Blinker Shots of each camera are kept for that camera and are not carried to the other camera.","Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",,"multi-camera,blinker",medium,normal,functional,negative,automated,actual,no,e2e,classic,"1. ""Place 3 shot markers on Target 1.""
+2. ""Switch to Target 2, place 1 shot marker and tap the Blinker icon.""
+","1. ""Shots are stored for Target 1.""
+2. ""Blinking does not start on Target 2 (it has only 1 shot).""
+","1. """"
+2. """"
+",,,7,1,Per-Camera Settings on Switch,,,no
+,All per-camera settings are kept through repeated switching,"When the user switches cameras, the Frame Correction, Measurement Setup, Shot Markers and Blinker Shots of each camera are kept for that camera and are not carried to the other camera.","Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",,"multi-camera,frame-correction,measurement-setup,shot-marker,blinker,e2e",high,critical,functional,positive,automated,actual,no,e2e,classic,"1. ""On Target 1 apply Frame Correction, complete Measurement Setup and place 3 shot markers.""
+2. ""Switch to Target 2 and apply a different Frame Correction, Measurement Setup and 2 shot markers.""
+3. ""Switch between the cameras 5 times.""
+4. ""Check Target 1.""
+5. ""Check Target 2.""
+","1. ""All are shown on Target 1.""
+2. ""All are shown on Target 2.""
+3. ""Each switch completes without error.""
+4. ""Frame Correction, Measurement Setup, shot markers and Blinker timeline match step 1.""
+5. ""Frame Correction, Measurement Setup, shot markers and Blinker timeline match step 2.""
+","1. """"
+2. """"
+3. """"
+4. """"
+5. """"
+",,,7,1,Per-Camera Settings on Switch,,,no
+,Per-camera settings are kept when switching through the Camera tab,"When the user switches cameras, the Frame Correction, Measurement Setup, Shot Markers and Blinker Shots of each camera are kept for that camera and are not carried to the other camera.","Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",,"multi-camera,frame-correction,measurement-setup,shot-marker",high,major,functional,positive,automated,actual,no,e2e,classic,"1. ""On Target 1 apply Frame Correction, complete Measurement Setup and place 3 shot markers.""
+2. ""Go back to the Camera tab and open Target 2.""
+3. ""Go back to the Camera tab and open Target 1.""
+","1. ""All are shown on Target 1.""
+2. ""Target 2 opens with none of the Target 1 settings.""
+3. ""Frame Correction, Measurement Setup and shot markers of Target 1 are shown as in step 1.""
+","1. """"
+2. """"
+3. """"
+",,,7,1,Per-Camera Settings on Switch,,,no
+,Per-camera settings are kept after the app is backgrounded,"When the user switches cameras, the Frame Correction, Measurement Setup, Shot Markers and Blinker Shots of each camera are kept for that camera and are not carried to the other camera.","Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",,"multi-camera,measurement-setup,shot-marker",medium,normal,functional,positive,automated,actual,no,e2e,classic,"1. ""Set up Target 1 and Target 2 with different Measurement Setups and shot markers.""
+2. ""While on Target 2, send the app to the background for 10 seconds and bring it back.""
+3. ""Switch to Target 1.""
+","1. ""Both cameras have their own settings.""
+2. ""Target 2 settings are shown.""
+3. ""Target 1 settings are shown unchanged.""
+","1. """"
+2. """"
+3. """"
+",,,7,1,Per-Camera Settings on Switch,,,no
+,Per-camera settings are kept when switching in landscape,"When the user switches cameras, the Frame Correction, Measurement Setup, Shot Markers and Blinker Shots of each camera are kept for that camera and are not carried to the other camera.","Two Longshot cameras are powered on and named Target 1 and Target 2.
+The phone is connected to the Longshot camera Wi-Fi network MARKS-306540-7.
+Longshot is installed and location permission is granted.
+The live feed of Target 1 is open.",,"multi-camera,measurement-setup,shot-marker,landscape",low,normal,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Set up Target 1 with Measurement Setup and 3 shot markers.""
+2. ""Rotate to landscape, switch to Target 2 and back to Target 1.""
+","1. ""Settings are shown on Target 1.""
+2. ""Target 1 settings and marker positions are unchanged in landscape.""
+","1. """"
+2. """"
+",,,7,1,Per-Camera Settings on Switch,,,no

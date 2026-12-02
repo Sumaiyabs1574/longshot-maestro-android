@@ -1,0 +1,6 @@
+# Live feed -> Start measurement (ruler icon) -> Frame Correction, photo loaded.
+appId: com.targetvision.longshot
+---
+- runFlow: openTargetView.yaml
+- runFlow: ../frameCorrection/openFromStartMeasurement.yaml
+- runFlow: ../frameCorrection/assertFrameCorrectionOpen.yaml

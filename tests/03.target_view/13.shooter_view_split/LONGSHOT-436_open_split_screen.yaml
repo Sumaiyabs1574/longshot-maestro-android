@@ -1,0 +1,26 @@
+# TC-SCS-001: Split view opens from the phone view with two panels.
+# Updated for LONG-1763 (2026-11-19): camera button -> floating preview -> tap -> split view action; split view is
+# proved by the divider's Action Menu. Tap points: pages/multiLens/mlPoint.js (TODO(measure)).
+appId: com.targetvision.longshot
+name: "LONGSHOT-436 Open split screen from Shooter View"
+tags: [target-view, shooter-view-split, needs-camera, needs-longshot-wifi, needs-measure, visual-check]
+onFlowComplete:
+  - runFlow:
+      when:
+        true: ${output.splitOpen}
+      file: ../../../pages/shooterView/exitSplitScreen.yaml
+---
+- runFlow: ../../../pages/common/openTargetView.yaml
+# 1. Open Shooter View (camera button) -> preview opens
+- runFlow: ../../../pages/shooterView/openShooterView.yaml
+# 2. Tap the preview, then split view -> split view opens
+- runScript:
+    file: ../../../pages/shooterView/splitState.js
+    env:
+      OPEN: 'true'
+- runFlow: ../../../pages/shooterView/tapSplitScreen.yaml
+- runFlow: ../../../pages/shooterView/assertSplitScreen.yaml
+# 3. Layout -> two panels
+- takeScreenshot: LONGSHOT-436_split
+# Visual check: Target View top half, phone view bottom half, divider between.
+- runFlow: ../../../pages/shooterView/exitSplitScreen.yaml

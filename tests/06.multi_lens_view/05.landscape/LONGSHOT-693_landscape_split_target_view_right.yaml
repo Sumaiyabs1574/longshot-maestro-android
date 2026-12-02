@@ -1,0 +1,63 @@
+# LONGSHOT-693 (LONG-1763): Landscape split: Target View right, phone view left, upright divider; menu on the Target View side, also after a swap.
+# Tap points: pages/multiLens/mlPoint.js - worked out from the Figma, NOT measured on the phone yet (tag
+# needs-measure). Readable checks: the Action Menu items are text, so the menu proves split view and which phone
+# view is open; panes and the preview have no labels, so they are checked with pixel compares (pixelcheck.bat
+# must run) and screenshots.
+appId: com.targetvision.longshot
+name: 'LONGSHOT-693 Landscape split view puts Target View on the right with an upright divider'
+tags: [multi-lens-view, long-1763, split-view, landscape, action-menu, visual-check, needs-camera, needs-longshot-wifi, needs-measure]
+onFlowComplete:
+  - runFlow:
+      when:
+        true: ${output.splitOpen}
+      file: ../../../pages/multiLens/closeSplitView.yaml
+  - runFlow: ../../../pages/common/rotateToPortrait.yaml
+---
+- runFlow: ../../../pages/multiLens/startTargetViewShooter.yaml
+- runFlow: ../../../pages/common/rotateToLandscape.yaml
+# 1. Split view in landscape
+- runFlow:
+    file: ../../../pages/multiLens/openSplitView.yaml
+    env:
+      ORIENT: 'landscape'
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'Target View right, Shooter View left, upright divider'
+# 2. Divider -> menu on the right, centred on the grip
+- runFlow:
+    file: ../../../pages/multiLens/openActionMenu.yaml
+    env:
+      ORIENT: 'landscape'
+- assertVisible: 'Switch to Range View'
+- assertVisible: 'Swap sides'
+- assertVisible: 'Close'
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'Action Menu on the right, centred on the divider grip'
+# 3. Swap sides -> Target View left
+- tapOn: 'Swap sides'
+- waitForAnimationToEnd:
+    timeout: 2500
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'Target View left, Shooter View right'
+# 4. Menu on the Target View side (left)
+- runFlow:
+    file: ../../../pages/multiLens/openActionMenu.yaml
+    env:
+      ORIENT: 'landscape'
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'Action Menu on the left, centred on the grip'
+- tapOn: 'Swap sides'
+- waitForAnimationToEnd:
+    timeout: 2500
+- runFlow:
+    file: ../../../pages/multiLens/closeSplitView.yaml
+    env:
+      ORIENT: 'landscape'
+- runFlow: ../../../pages/common/rotateToPortrait.yaml

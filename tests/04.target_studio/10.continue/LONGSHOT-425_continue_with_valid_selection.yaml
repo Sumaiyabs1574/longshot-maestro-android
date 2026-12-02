@@ -1,0 +1,66 @@
+# TC-TS-036: CONTINUE moves the selection (image, video, phone photo) to the next stage with its types and the session (incl. markers).
+# Test data: ensureLongshot* pages capture the Longshot media this flow needs when it is missing (camera on its Wi-Fi).
+appId: com.targetvision.longshot
+name: "LONGSHOT-425 Continue With Valid Selection"
+tags: [target-studio, continue, p0, needs-phone-media, visual-check, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/targetStudio/ensureLongshotVideo.yaml
+- runFlow: ../../../pages/targetStudio/ensureLongshotPhotos.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/selectFilter.yaml
+    env:
+      FILTER: 'Images'
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/selectFilter.yaml
+    env:
+      FILTER: 'Videos'
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/selectSource.yaml
+    env:
+      SOURCE: 'Phone'
+- runFlow: ../../../pages/targetStudio/openPhoneGallery.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/pickPhonePhotos.yaml
+    env:
+      COUNT: 1
+- runFlow: ../../../pages/targetStudio/confirmPhonePicker.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 3
+# 1-2. Selected media in order
+# 3. Tap Continue -> next stage
+- runFlow: ../../../pages/targetStudio/tapContinue.yaml
+# 4. All selected media available
+- runFlow: ../../../pages/targetStudio/openWorkspaceMediaList.yaml
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'media list: image, video, phone photo'
+- runFlow: ../../../pages/targetStudio/openWorkspaceMediaList.yaml
+- runFlow: ../../../pages/targetStudio/placeWorkspaceMarker.yaml
+# 5-8. Source, complete video, session and shot markers preserved
+- runFlow: ../../../pages/targetStudio/leaveToHome.yaml
+- runFlow: ../../../pages/targetStudio/tapTargetStudioStart.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/assertResumeSummary.yaml
+    env:
+      ITEMS: 3
+      MARKERS: 1
+- runFlow:
+    file: ../../../pages/targetStudio/assertResumeHasType.yaml
+    env:
+      TYPE: 'Video'
+- runFlow:
+    file: ../../../pages/targetStudio/assertResumeHasType.yaml
+    env:
+      TYPE: 'Photo'
+- runFlow: ../../../pages/targetStudio/tapStartNew.yaml

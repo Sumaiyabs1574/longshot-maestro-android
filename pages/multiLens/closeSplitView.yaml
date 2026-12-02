@@ -1,0 +1,19 @@
+# Ends split view: Action Menu -> "Close" (was "Close selfie" before LONG-1763). Only taps when the menu showed up,
+# so a clean-up step cannot fail here; flows that need split closed check it afterwards. env: ORIENT.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: tryOpenActionMenu.yaml
+    env:
+      ORIENT: "${typeof ORIENT !== 'undefined' ? ORIENT : 'portrait'}"
+- runFlow:
+    when:
+      visible: 'Close'
+    commands:
+      - tapOn: 'Close'
+      - waitForAnimationToEnd:
+          timeout: 2000
+- runScript:
+    file: ../shooterView/splitState.js
+    env:
+      OPEN: 'false'

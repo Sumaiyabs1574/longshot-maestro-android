@@ -1,0 +1,6 @@
+# CANCEL in the "Delete this media?" dialog.
+appId: com.targetvision.longshot
+---
+- tapOn: 'CANCEL'
+- waitForAnimationToEnd:
+    timeout: 2000

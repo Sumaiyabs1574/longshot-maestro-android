@@ -1,0 +1,8 @@
+# The Shot Marker Card of group env: GROUP (e.g. 'G2') is expanded: "<shots>\nG2 100 YD\n<PoA count>\n..."
+# (group, distance and values). The active group - the one new shots go into - has the expanded card;
+# the other groups are collapsed chips (assertGroupCardCollapsed.yaml). App 5.4.5.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '(?s)[^\n]*\n${GROUP} [^\n]*\n.*'
+    timeout: 10000

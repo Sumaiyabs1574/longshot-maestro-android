@@ -1,0 +1,12 @@
+# Turns one unit group of Group Size OFF. Pass env: OPTION (Group Size) and UNIT = a unit of the group to
+# switch off: IN / CM -> the distance OFF chip, MOA / MIL -> the angular OFF chip.
+# (Before this fix the page tapped the unit itself, which selects it instead of turning it off.)
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: offChip.js
+- runFlow:
+    file: selectUnit.yaml
+    env:
+      OPTION: '${OPTION}'
+      UNIT: '${output.offChip}'

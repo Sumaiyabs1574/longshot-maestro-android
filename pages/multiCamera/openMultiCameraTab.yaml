@@ -1,0 +1,36 @@
+# Start point for every multi-camera test: app restarted -> portrait -> Camera tab -> both cameras listed.
+# The flow that calls this MUST set env CAMERAS: '2' in its header, so ../common/ensureCameraWifi.yaml
+# joins the two-camera Wi-Fi (MULTI_CAMERA_WIFI in ../common/cameras.js) instead of the HAWK Wi-Fi.
+appId: com.targetvision.longshot
+---
+- runScript: ../common/cameras.js
+- launchApp:
+    stopApp: true
+- runFlow: ../common/rotateToPortrait.yaml
+- runFlow: ../cameraTab/openCameraTab.yaml
+- runFlow: ../common/ensureCameraWifi.yaml
+# Both cameras found (heading is one node "Camera\n2 Cameras Found").
+- extendedWaitUntil:
+    visible: '(?s).*2 Cameras Found.*'
+    timeout: 30000
+# A camera can be left with the wrong name, or none at all: the app saves an empty name (MC-28,
+# seen 2026-11-16) and a rename flow can stop half way. Repair the bench names here, before the
+# name checks below, or one bad rename fails every flow after it.
+- extendedWaitUntil:
+    visible: '${output.CAMERA_1}'
+    timeout: 10000
+    optional: true
+- runFlow:
+    when:
+      notVisible: '${output.CAMERA_1}'
+    file: resetCameraNames.yaml
+- runFlow:
+    when:
+      notVisible: '${output.CAMERA_2}'
+    file: resetCameraNames.yaml
+- extendedWaitUntil:
+    visible: '${output.CAMERA_1}'
+    timeout: 30000
+- extendedWaitUntil:
+    visible: '${output.CAMERA_2}'
+    timeout: 30000

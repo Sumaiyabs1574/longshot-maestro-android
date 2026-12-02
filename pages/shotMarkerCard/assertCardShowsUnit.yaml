@@ -1,0 +1,7 @@
+# The card shows a value in env: UNIT (e.g. 'MIL', 'MOA', 'IN').
+# TODO(selector): scope to the card, e.g. { id: 'group_size_value', text: ... }
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '(?i).*\d\s*${UNIT}.*'
+    timeout: 5000

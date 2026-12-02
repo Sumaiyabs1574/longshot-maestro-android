@@ -1,0 +1,10 @@
+# Remembers the file name of the item shown in Review under env: KEY (output.tsNames[KEY]), like
+# rememberPreviewName.yaml. Review's header reads "Your selection\n<name>", so the name is line 2.
+appId: com.targetvision.longshot
+---
+- copyTextFrom: '(?s)Your selection\n.+'
+- runScript:
+    file: rememberName.js
+    env:
+      KEY: '${KEY}'
+      LINE: '1'

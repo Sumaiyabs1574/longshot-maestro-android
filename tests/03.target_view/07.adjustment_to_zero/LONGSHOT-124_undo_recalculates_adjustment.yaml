@@ -1,0 +1,27 @@
+# Undo removes the last marker and recalculates the adjustment; with no markers left it is hidden.
+appId: com.targetvision.longshot
+name: "LONGSHOT-124 Undo shot marker recalculates adjustment"
+tags: [target-view, adjustment-to-zero, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/common/openTargetViewWithMeasurementAndShots.yaml
+- runFlow:
+    file: ../../../pages/measurement/rememberCardValue.yaml
+    env:
+      OPTION: 'Adjustment to Zero'
+      VAR: 'adjBefore'
+# 1. Undo -> last marker removed
+- runFlow: ../../../pages/targetView/tapUndo.yaml
+# 2. Values recalculated
+- runFlow:
+    file: ../../../pages/measurement/assertCardValueChanged.yaml
+    env:
+      OPTION: 'Adjustment to Zero'
+      VAR: 'adjBefore'
+# 3. Remove the remaining markers
+- runFlow: ../../../pages/targetView/tapUndo.yaml
+- runFlow: ../../../pages/targetView/tapUndo.yaml
+# 4. Adjustment values hidden
+- runFlow:
+    file: ../../../pages/measurement/assertCardRowHidden.yaml
+    env:
+      OPTION: 'Adjustment to Zero'

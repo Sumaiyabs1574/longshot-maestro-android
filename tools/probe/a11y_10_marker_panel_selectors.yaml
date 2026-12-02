@@ -1,0 +1,49 @@
+# Probe for LONG-1777 build 2: do Maestro selectors work inside Shot Marker Settings?
+# Starts with the panel open (a11y_4_marker_panel.yaml). Puts every setting back before closing.
+appId: com.targetvision.longshot
+---
+- assertVisible: 'Shot Marker Settings.*'
+- assertVisible:
+    text: 'Green'
+    selected: true
+- assertVisible:
+    text: 'Blue'
+    selected: false
+- assertVisible:
+    text: 'CONTINUOUS'
+    selected: true
+- assertVisible: '10, MARKER SIZE'
+- assertVisible: '50%, OPACITY'
+# colour follows a tap
+- tapOn: 'Blue'
+- assertVisible:
+    text: 'Blue'
+    selected: true
+- assertVisible:
+    text: 'Green'
+    selected: false
+- assertVisible:
+    id: 'marker_settings_button'
+    text: '.*Marker color, Blue'
+- tapOn: 'Green'
+- assertVisible:
+    text: 'Green'
+    selected: true
+# numbering follows a tap
+- tapOn: 'PER GROUP'
+- assertVisible:
+    text: 'PER GROUP'
+    selected: true
+- assertVisible:
+    text: 'CONTINUOUS'
+    selected: false
+- tapOn: 'CONTINUOUS'
+- assertVisible:
+    text: 'CONTINUOUS'
+    selected: true
+# close by label
+- tapOn: 'Close'
+- assertNotVisible: 'Shot Marker Settings.*'
+- assertVisible:
+    id: 'shot_marker'
+    text: 'Shot marker 1, group G1, Green, .*'

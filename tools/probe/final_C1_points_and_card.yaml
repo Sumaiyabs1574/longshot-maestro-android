@@ -1,0 +1,51 @@
+# LONG-1777 final build, area C1: Reference Points / Point of Aim (item 7) and the group card (item 8).
+# Starts in the RP/PoA adjust mode (Measurement menu > "click here."), 3 shots, Measurement active.
+# Every check is optional: COMPLETED = pass, WARNED = fail.
+appId: com.targetvision.longshot
+---
+# 7. points
+- assertVisible:
+    id: 'reference_point'
+    text: 'Reference Point 1, x \d+%, y \d+%'
+    optional: true
+- assertVisible:
+    id: 'reference_point'
+    text: 'Reference Point 2, x \d+%, y \d+%'
+    optional: true
+- assertVisible:
+    id: 'point_of_aim'
+    text: 'Point of Aim 1, x \d+%, y \d+%, active'
+    optional: true
+- tapOn: 'Confirm Placement'
+- waitForAnimationToEnd:
+    timeout: 2000
+# 8. group card, docked
+- assertVisible:
+    text: '.*G1, Green.*'
+    optional: true
+- assertVisible:
+    text: 'Docked'
+    optional: true
+- assertVisible:
+    text: '(Up|Down) \d+\.\d\d MOA'
+    optional: true
+- assertVisible:
+    text: '(Left|Right) \d+\.\d\d MOA'
+    optional: true
+- assertVisible:
+    text: '\d+\.\d\d (IN|MOA)'
+    optional: true
+# float the card: it stays in the tree and says Floating
+- runFlow: ../../pages/shotMarkerCard/dragCard.yaml
+- assertVisible:
+    text: 'Floating'
+    optional: true
+- assertVisible:
+    text: '.*G1, Green.*'
+    optional: true
+- assertVisible:
+    text: '(Up|Down) \d+\.\d\d MOA'
+    optional: true
+- assertNotVisible:
+    text: 'Docked'
+    optional: true

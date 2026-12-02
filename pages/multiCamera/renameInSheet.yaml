@@ -1,0 +1,17 @@
+# Renames one camera while the "Camera Settings" sheet is already open.
+# Pass env: ROW ('1' or '2'), NEW_NAME
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: startRename.yaml
+    env:
+      ROW: '${ROW}'
+- runFlow:
+    file: typeCameraName.yaml
+    env:
+      ROW: '${ROW}'
+      NEW_NAME: '${NEW_NAME}'
+- runFlow:
+    file: saveRename.yaml
+    env:
+      ROW: '${ROW}'

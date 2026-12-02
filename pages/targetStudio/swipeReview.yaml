@@ -1,0 +1,8 @@
+# Review to the next / previous selected item. Pass env: DIRECTION = 'next' | 'previous'.
+# Same slow, wide swipe in the lower half as Browse Preview (swipePreview.yaml).
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: swipePreview.yaml
+    env:
+      DIRECTION: '${DIRECTION}'

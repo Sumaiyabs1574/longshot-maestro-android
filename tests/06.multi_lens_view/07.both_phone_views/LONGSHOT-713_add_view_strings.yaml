@@ -1,0 +1,29 @@
+# LONGSHOT-713 (LONG-1764): English only (steps 1-2): Maestro cannot change the phone language, so the other 9 languages stay manual in Qase.
+# Needs a phone that can run the front and rear cameras at once (tag dual-camera-phone); on other phones it fails at
+# "Add Range View" (LONGSHOT-709 covers those phones).
+# Tap points: pages/multiLens/mlPoint.js - worked out from the Figma, NOT measured on the phone yet (tag
+# needs-measure). Readable checks: the Action Menu items are text, so the menu proves split view and which phone
+# view is open; panes and the preview have no labels, so they are checked with pixel compares (pixelcheck.bat
+# must run) and screenshots.
+appId: com.targetvision.longshot
+name: 'LONGSHOT-713 "Add Range View" and "Add Shooter View" show in all 10 app languages'
+tags: [multi-lens-view, long-1764, dual-camera-phone, localisation, english-only, needs-camera, needs-longshot-wifi, needs-measure]
+onFlowComplete:
+  - runFlow:
+      when:
+        true: ${output.splitOpen}
+      file: ../../../pages/multiLens/closeSplitView.yaml
+---
+- runFlow: ../../../pages/multiLens/startTargetViewShooter.yaml
+- runFlow:
+    file: ../../../pages/multiLens/openSplitView.yaml
+- runFlow: ../../../pages/multiLens/openActionMenu.yaml
+- assertVisible: 'Add Range View'
+- tapOn: 'Switch to Range View'
+- waitForAnimationToEnd:
+    timeout: 2500
+- runFlow: ../../../pages/multiLens/openActionMenu.yaml
+- assertVisible: 'Add Shooter View'
+- tapOn: 'Close'
+- waitForAnimationToEnd:
+    timeout: 2500

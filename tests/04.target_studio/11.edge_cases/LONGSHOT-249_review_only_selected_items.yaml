@@ -1,0 +1,71 @@
+# TC-TS-041: Only the 2 selected items reach the next stage (session: 2 items, A and B, not C).
+# Test data: ensureLongshot* pages capture the Longshot media this flow needs when it is missing (camera on its Wi-Fi).
+# Qase duplicates: LONGSHOT-283, LONGSHOT-317, LONGSHOT-385, LONGSHOT-430 (same case)
+appId: com.targetvision.longshot
+name: "LONGSHOT-249 Review Only Selected Items"
+tags: [target-studio, edge-cases, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/targetStudio/ensureLongshotPhotos.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/openLongshotPreview.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/rememberPreviewName.yaml
+    env:
+      KEY: 'A'
+- runFlow: ../../../pages/targetStudio/closePreview.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/openLongshotPreview.yaml
+    env:
+      INDEX: 2
+- runFlow:
+    file: ../../../pages/targetStudio/rememberPreviewName.yaml
+    env:
+      KEY: 'B'
+- runFlow: ../../../pages/targetStudio/closePreview.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/openLongshotPreview.yaml
+    env:
+      INDEX: 3
+- runFlow:
+    file: ../../../pages/targetStudio/rememberPreviewName.yaml
+    env:
+      KEY: 'C'
+- runFlow: ../../../pages/targetStudio/closePreview.yaml
+# 1. Select A and B -> 2/8
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 2
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 2
+# 2. Review (CONTINUE)
+- runFlow: ../../../pages/targetStudio/tapContinue.yaml
+# 3-4. Exactly 2 items, C not among them
+- runFlow: ../../../pages/targetStudio/leaveToHome.yaml
+- runFlow: ../../../pages/targetStudio/tapTargetStudioStart.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/assertResumeSummary.yaml
+    env:
+      ITEMS: 2
+      MARKERS: 0
+- runFlow:
+    file: ../../../pages/targetStudio/assertResumeHasItem.yaml
+    env:
+      KEY: 'A'
+- runFlow:
+    file: ../../../pages/targetStudio/assertResumeHasItem.yaml
+    env:
+      KEY: 'B'
+- runFlow:
+    file: ../../../pages/targetStudio/assertResumeLacksItem.yaml
+    env:
+      KEY: 'C'
+- runFlow: ../../../pages/targetStudio/tapStartNew.yaml

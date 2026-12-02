@@ -1,0 +1,23 @@
+# TC-TS-008: Tapping the circle of a selected item deselects it: 1/8 -> 0/8 and CONTINUE turns disabled.
+# Test data: ensureLongshot* pages capture the Longshot media this flow needs when it is missing (camera on its Wi-Fi).
+appId: com.targetvision.longshot
+name: "LONGSHOT-397 Deselect Previously Selected Media"
+tags: [target-studio, selection, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/targetStudio/ensureLongshotPhotos.yaml
+# 1. Selection mode with one item
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 1
+# 2. Tap the selected item -> deselected
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 1
+# 3-4. Count 0/8, Review (CONTINUE) unavailable
+- runFlow: ../../../pages/targetStudio/assertNothingSelected.yaml

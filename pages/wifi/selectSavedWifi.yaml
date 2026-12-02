@@ -1,0 +1,72 @@
+# Connects to a saved Wi-Fi in Android Settings and STAYS in Settings.
+# Pass the name with env: WIFI_NAME. Use connectSavedWifi.yaml if you also want the app restarted.
+# Retried from a fresh Settings launch: it can open on another page, and the Wi-Fi list can
+# reorder during a scan so the tap lands on a different network.
+appId: com.android.settings
+---
+- retry:
+    maxRetries: 2
+    commands:
+      # The Android Wi-Fi panel left open by an earlier flow sits on top of Settings: close it first
+      - runFlow: closeWifiPanel.yaml
+      # A sign-in page left open by an earlier try sits on top of Settings: close it first
+      - runFlow:
+          when:
+            visible: "(?i)sign in to .*"
+          commands:
+            - back
+      # Open Settings
+      - launchApp:
+          appId: com.android.settings
+          stopApp: true
+
+      # Connections
+      - tapOn: "Connections"
+      - tapOn:
+          point: 6%,12%
+
+      # Turn Wi‑Fi ON if OFF
+      - runFlow:
+          when:
+            visible:
+              id: "switch_widget"
+              checked: false
+          commands:
+            - tapOn:
+                id: "switch_widget"
+            - waitForAnimationToEnd:
+                timeout: 5000
+
+      # Wait for scan
+      - waitForAnimationToEnd:
+          timeout: 5000
+
+      # Select configured Wi‑Fi
+      - scrollUntilVisible:
+          element:
+            text: "${WIFI_NAME}"
+          timeout: 30000
+
+      - tapOn: "${WIFI_NAME}"
+
+      # Optional popup
+      - tapOn:
+          text: "(?i).*(keep|stay).*|yes"
+          optional: true
+
+      # Verify connection. Samsung shows a gear "<name> Settings Button" only on the CURRENT network.
+      # An office Wi-Fi can need a browser sign-in ("BS23 - Air", captive portal, seen 2026-11-10; the tests now
+      # use "BS23 - Guest"): the phone is on it, but the
+      # status says "Sign in to the network." instead of Connected and Android may open the sign-in page.
+      # The app only needs the network name, so that counts as joined; the sign-in page is closed.
+      - extendedWaitUntil:
+          visible: "${WIFI_NAME} Settings Button"
+          timeout: 20000
+      - extendedWaitUntil:
+          visible: "(?i).*connected.*|(?i)sign in to the network.*"
+          timeout: 20000
+      - runFlow:
+          when:
+            visible: "(?i)sign in to ${WIFI_NAME}.*"
+          commands:
+            - back

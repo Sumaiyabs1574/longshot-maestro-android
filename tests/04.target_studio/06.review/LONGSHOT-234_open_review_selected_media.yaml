@@ -1,0 +1,106 @@
+# TC-TS-026: Tapping a thumbnail in the "Your selection" bar opens Review, which moves through the selected items only,
+# in selection order (the unselected item between them is skipped).
+# Test data: ensureLongshot* pages capture the Longshot media this flow needs when it is missing (camera on its Wi-Fi).
+# Qase duplicates: LONGSHOT-268, LONGSHOT-302, LONGSHOT-370, LONGSHOT-415 (same case)
+appId: com.targetvision.longshot
+name: "LONGSHOT-234 Open Review With Selected Media"
+tags: [target-studio, review, p0, long-1744, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/targetStudio/ensureLongshotPhotos.yaml
+# Images filter: a video item plays by itself and hides the viewer's header until it ends.
+- runFlow:
+    file: ../../../pages/targetStudio/selectFilter.yaml
+    env:
+      FILTER: 'Images'
+- runFlow:
+    file: ../../../pages/targetStudio/openLongshotPreview.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/rememberPreviewName.yaml
+    env:
+      KEY: 'A'
+- runFlow: ../../../pages/targetStudio/closePreview.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/openLongshotPreview.yaml
+    env:
+      INDEX: 3
+- runFlow:
+    file: ../../../pages/targetStudio/rememberPreviewName.yaml
+    env:
+      KEY: 'B'
+- runFlow: ../../../pages/targetStudio/closePreview.yaml
+# 1. Select items (1st then 3rd; 2nd stays unselected)
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 3
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 2
+# 2. Tap the first thumbnail in the selection bar -> Review
+- runFlow:
+    file: ../../../pages/targetStudio/openReview.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/assertReviewPosition.yaml
+    env:
+      POS: '1 of 2'
+      SOURCE: 'Longshot'
+- runFlow:
+    file: ../../../pages/targetStudio/assertReviewItem.yaml
+    env:
+      KEY: 'A'
+# 3-5. Next is the other selected item, and there is no third (the unselected 2nd is not in Review)
+- runFlow:
+    file: ../../../pages/targetStudio/swipeReview.yaml
+    env:
+      DIRECTION: 'next'
+- runFlow:
+    file: ../../../pages/targetStudio/assertReviewPosition.yaml
+    env:
+      POS: '2 of 2'
+      SOURCE: 'Longshot'
+- runFlow:
+    file: ../../../pages/targetStudio/assertReviewItem.yaml
+    env:
+      KEY: 'B'
+- runFlow:
+    file: ../../../pages/targetStudio/swipeReview.yaml
+    env:
+      DIRECTION: 'next'
+- runFlow:
+    file: ../../../pages/targetStudio/assertReviewPosition.yaml
+    env:
+      POS: '2 of 2'
+      SOURCE: 'Longshot'
+- runFlow:
+    file: ../../../pages/targetStudio/assertReviewItem.yaml
+    env:
+      KEY: 'B'
+# 6. The second thumbnail opens Review on the second item; leaving Review keeps the selection
+- runFlow: ../../../pages/targetStudio/closeReview.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/openReview.yaml
+    env:
+      INDEX: 2
+- runFlow:
+    file: ../../../pages/targetStudio/assertReviewPosition.yaml
+    env:
+      POS: '2 of 2'
+      SOURCE: 'Longshot'
+- runFlow:
+    file: ../../../pages/targetStudio/assertReviewItem.yaml
+    env:
+      KEY: 'B'
+- runFlow: ../../../pages/targetStudio/closeReview.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 2

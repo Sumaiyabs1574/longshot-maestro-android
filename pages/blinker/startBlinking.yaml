@@ -1,0 +1,28 @@
+# Starts the Blinker from the plain stream (panel closed, not blinking), whatever the snapshot count:
+# taps the Blinker button; if no blink started (fewer than 2 snapshots: "baseline not yet established"
+# banner), taps it once more, which takes the 2nd snapshot and starts blinking. Then checks it blinks.
+# Each tap that does not stop a blink adds a snapshot to the Blinker Shot Settings timeline.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: 'Frame Correction'
+    timeout: 30000
+- runFlow: tapBlinkerIcon.yaml
+- extendedWaitUntil:
+    notVisible: 'Frame Correction'
+    timeout: 3000
+    optional: true
+# NOT "when: visible 'Frame Correction'": while blinking the label is absent and Maestro waits ~7 s before
+# deciding "not visible", so a timed 10 s blink was nearly over before assertBlinking ran (LONGSHOT-49,
+# 2026-11-10). "notVisible" answers at once while blinking; the slow case is only when no blink started.
+- evalScript: ${output.blinkStarted = false}
+- runFlow:
+    when:
+      notVisible: 'Frame Correction'
+    commands:
+      - evalScript: ${output.blinkStarted = true}
+- runFlow:
+    when:
+      true: ${!output.blinkStarted}
+    file: tapBlinkerIcon.yaml
+- runFlow: assertBlinking.yaml

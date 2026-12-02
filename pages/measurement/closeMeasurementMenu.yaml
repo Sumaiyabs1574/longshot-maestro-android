@@ -1,0 +1,13 @@
+# Closes the MEASUREMENT menu with its X (top right; no label in the app, tapped by position).
+# Point per screen layout (env LAYOUT, default portrait): ../common/layoutPoint.js
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: ../common/layoutPoint.js
+    env:
+      NAME: 'menuClose'
+- tapOn:
+    point: '${output.layoutPoint}'
+- extendedWaitUntil:
+    visible: 'Frame Correction'
+    timeout: 5000

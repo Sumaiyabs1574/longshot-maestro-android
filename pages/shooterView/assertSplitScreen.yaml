@@ -1,0 +1,5 @@
+# Split view is active (portrait: Target View on top, phone view below). The panes have no labels, so this uses
+# the Action Menu, which only exists in split view (assertSplitScreenOpen.yaml). PORTRAIT ONLY.
+appId: com.targetvision.longshot
+---
+- runFlow: assertSplitScreenOpen.yaml

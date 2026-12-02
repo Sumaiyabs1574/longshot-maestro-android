@@ -1,0 +1,6 @@
+# No recording timer (see assertRecording.yaml).
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    notVisible: '(Recording )?[0-9]{2}:[0-9]{2}:[0-9]{2}'
+    timeout: 10000

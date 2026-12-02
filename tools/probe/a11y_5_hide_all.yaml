@@ -1,0 +1,4 @@
+# Probe for the LONG-1777 accessibility build: closes the marker panel and hides all markers (long-press).
+appId: com.targetvision.longshot
+---
+- runFlow: ../../pages/shotMarker/longPressMarkerIcon.yaml

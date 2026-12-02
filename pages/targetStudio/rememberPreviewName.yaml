@@ -1,0 +1,13 @@
+# Remembers the file name shown in Browse Preview's header under env: KEY (output.tsNames[KEY]), so later
+# steps can find the same item, e.g. in the Resume sheet.
+# Waits up to 30 s first: on a video item the header is hidden while the video plays (see assertPreviewOpen.yaml).
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '(?s).*\n[0-8] of 8 selected'
+    timeout: 30000
+- copyTextFrom: '(?s).*\n[0-8] of 8 selected'
+- runScript:
+    file: rememberName.js
+    env:
+      KEY: '${KEY}'

@@ -1,0 +1,26 @@
+# Puts the phone and the app back after a runFullFlow.yaml flow; safe to run twice (in the flow and again
+# in onFlowComplete). Pass env FLOW_LAYOUT = the layout the flow used ('portrait' | 'landscape' | 'split').
+# 1. stops a recording that is still running (Capture point of that layout)
+# 2. closes Split Screen if this flow left it open (shooterView/splitState.js)
+# 3. rotates to portrait
+# 4. puts the saved settings back (marker colour, Group Size unit) and quits measurement - portrait points
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: ../capture/stopRecording.yaml
+    env:
+      LAYOUT: '${FLOW_LAYOUT}'
+- runFlow:
+    when:
+      true: ${output.splitOpen === true}
+      visible: 'Frame Correction'
+    file: ../shooterView/exitSplitScreen.yaml
+- runFlow: rotateToPortrait.yaml
+- runFlow:
+    file: ../shotMarker/restoreMarkerDefaults.yaml
+    env:
+      LAYOUT: 'portrait'
+- runFlow:
+    file: ../measurement/restoreMeasurementDefaults.yaml
+    env:
+      LAYOUT: 'portrait'

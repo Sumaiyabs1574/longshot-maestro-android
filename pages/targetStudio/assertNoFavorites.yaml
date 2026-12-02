@@ -1,0 +1,5 @@
+# Favorites filter with no favorite.
+appId: com.targetvision.longshot
+---
+- assertVisible: 'No favorites yet'
+- assertVisible: 'Mark photos and videos as favorites in the Gallery to pick them here.'

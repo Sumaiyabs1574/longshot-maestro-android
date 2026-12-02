@@ -1,0 +1,7 @@
+# Share icon in the selection header (no label, tapped by position) -> Android share sheet.
+appId: com.targetvision.longshot
+---
+- tapOn:
+    point: '82%,6%'
+- waitForAnimationToEnd:
+    timeout: 3000

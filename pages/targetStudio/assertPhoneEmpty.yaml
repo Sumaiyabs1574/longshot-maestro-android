@@ -1,0 +1,4 @@
+# Phone tab with nothing added.
+appId: com.targetvision.longshot
+---
+- assertVisible: 'Nothing from your phone yet. Choose from your gallery or use the camera.'

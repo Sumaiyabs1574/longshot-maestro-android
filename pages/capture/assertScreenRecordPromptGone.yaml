@@ -1,0 +1,6 @@
+# The Android screen recording dialog is closed.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    notVisible: '(?i).*(start recording or casting|record or cast|start casting|will have access to all of the information).*'
+    timeout: 10000

@@ -1,0 +1,3 @@
+appId: com.targetvision.longshot
+---
+- assertVisible: "You are currently connected to a different Wi-Fi network. Please connect to the Longshot network."

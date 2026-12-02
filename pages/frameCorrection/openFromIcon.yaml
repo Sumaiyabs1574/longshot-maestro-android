@@ -1,0 +1,15 @@
+# Taps the Frame Correction icon on the stream toolbar until Frame Correction opens.
+# Unlike Start measurement this keeps the correction already applied. The screen has no SKIP from here.
+appId: com.targetvision.longshot
+---
+- repeat:
+    while:
+      notVisible: 'Straighten, fix perspective, crop'
+    times: 5
+    commands:
+      - tapOn: 'Frame Correction'
+      - extendedWaitUntil:
+          visible: 'Straighten, fix perspective, crop'
+          timeout: 3000
+          optional: true
+- runFlow: waitForPhoto.yaml

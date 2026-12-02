@@ -1,0 +1,7 @@
+# REMOVE in Review or in the Preview of a phone item: takes the current item out of the selection.
+# With items left the viewer moves on to another one; removing the last one returns to the empty picker.
+appId: com.targetvision.longshot
+---
+- tapOn: 'REMOVE'
+- waitForAnimationToEnd:
+    timeout: 2000

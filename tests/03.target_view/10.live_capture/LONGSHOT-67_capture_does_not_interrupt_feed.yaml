@@ -1,0 +1,21 @@
+# Still capture and video recording do not freeze or interrupt the live feed.
+appId: com.targetvision.longshot
+name: "LONGSHOT-67 Capture actions do not interrupt live feed"
+tags: [target-view, live-capture, needs-camera, needs-longshot-wifi, visual-check]
+---
+- runFlow: ../../../pages/common/openTargetView.yaml
+# 1. Capture an image -> captured
+- runFlow: ../../../pages/capture/tapCapture.yaml
+- runFlow: ../../../pages/capture/assertImageCaptured.yaml
+# 2. Live feed continues without freeze
+- runFlow: ../../../pages/cameraTab/assertLiveFeed.yaml
+- takeScreenshot: LONGSHOT-67_after_capture
+# 3. Start video recording -> starts smoothly
+- runFlow: ../../../pages/capture/startRecording.yaml
+- runFlow: ../../../pages/feedDisplay/watchFeed.yaml
+# 4. Stop recording -> stops cleanly
+- runFlow: ../../../pages/capture/stopRecording.yaml
+# 5. Live feed remains uninterrupted
+- runFlow: ../../../pages/cameraTab/assertLiveFeed.yaml
+- takeScreenshot: LONGSHOT-67_after_recording
+# Visual check: the feed picture changed between the two screenshots (not frozen) and has no glitches.

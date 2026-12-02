@@ -1,0 +1,64 @@
+# Per-camera settings: quitting measurement on Target 2 leaves Target 1 Active.
+# Shot counts and the target distance are read from the Shot Marker Card, which the app only shows with
+# Measurement Active, so the flow sets up measurement on a camera before placing its markers.
+# Target 1 / Target 2 of the Qase case = the first / second camera of the bench (output.CAMERA_1 / CAMERA_2 in
+# pages/common/cameras.js); the flow opens the first by name, and the CAMERAS panel on the feed switches by
+# position (first / second). Switching with the CAMERAS panel shows no "Resume Previous
+# Session?" prompt (only opening a camera from the Camera tab does), so each camera simply keeps its own values.
+appId: com.targetvision.longshot
+name: "MC-50 Quit Measurement on one camera does not reset the other camera"
+tags: [multi-camera, per-camera-settings, measurement-setup, needs-camera, needs-longshot-wifi, needs-2-cameras, visual-check]
+env:
+  CAMERAS: '2'
+---
+- runScript: ../../../pages/common/cameras.js
+- runFlow: ../../../pages/multiCamera/openMultiCameraTab.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/openCameraByName.yaml
+    env:
+      CAMERA_NAME: '${output.CAMERA_1}'
+# 1. Measurement Setup on Target 1 (100 yd) and on Target 2 (200 yd) -> Active on both
+- runFlow:
+    file: ../../../pages/common/setupMeasurement.yaml
+    env:
+      TARGET_DISTANCE: '100'
+- runFlow: ../../../pages/common/placeShotMarkers.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/assertCardDistance.yaml
+    env:
+      SHOTS: '3'
+      DISTANCE: '100'
+- runFlow:
+    file: ../../../pages/feedDisplay/switchCamera.yaml
+    env:
+      TO: 'second'
+- runFlow:
+    file: ../../../pages/common/setupMeasurement.yaml
+    env:
+      TARGET_DISTANCE: '200'
+- runFlow: ../../../pages/multiCamera/placeTwoShotMarkers.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/assertCardDistance.yaml
+    env:
+      SHOTS: '2'
+      DISTANCE: '200'
+# 2. Quit measurement on Target 2 and confirm -> Target 2 not Active
+- runFlow: ../../../pages/measurement/openMeasurementMenu.yaml
+- runFlow: ../../../pages/measurement/tapQuitMeasurement.yaml
+- runFlow: ../../../pages/measurement/confirmQuitMeasurement.yaml
+- runFlow: ../../../pages/measurement/assertMeasurementInactive.yaml
+# 3. Switch to Target 1 -> still Active, with its points, PoA and 100 yd
+- runFlow:
+    file: ../../../pages/feedDisplay/switchCamera.yaml
+    env:
+      TO: 'first'
+- runFlow: ../../../pages/measurement/assertMeasurementActive.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/assertCardDistance.yaml
+    env:
+      SHOTS: '3'
+      DISTANCE: '100'
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'Target 1 reference points and PoA still shown'

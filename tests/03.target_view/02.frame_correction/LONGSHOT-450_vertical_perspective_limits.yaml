@@ -1,0 +1,49 @@
+# TC-MS-008: Vertical perspective stops at its max / min value and still renders correctly.
+appId: com.targetvision.longshot
+name: "LONGSHOT-450 Vertical perspective respects limits"
+tags: [target-view, frame-correction, needs-camera, needs-longshot-wifi, visual-check]
+---
+- runFlow: ../../../pages/common/openFrameCorrection.yaml
+- runFlow:
+    file: ../../../pages/frameCorrection/selectTool.yaml
+    env:
+      TOOL: 'Vertical perspective'
+# 1. Drag to the maximum -> correction stops at the max value
+- runFlow:
+    file: ../../../pages/frameCorrection/dragSlider.yaml
+    env:
+      DIRECTION: 'max'
+- runFlow:
+    file: ../../../pages/frameCorrection/rememberSliderValue.yaml
+    env:
+      TOOL: 'Perspective max'
+- runFlow:
+    file: ../../../pages/frameCorrection/dragSlider.yaml
+    env:
+      DIRECTION: 'max'
+- runFlow:
+    file: ../../../pages/frameCorrection/assertSliderValue.yaml
+    env:
+      TOOL: 'Perspective max'
+- takeScreenshot: LONGSHOT-450_max
+# 2. Drag to the minimum -> correction stops at the min value
+- runFlow:
+    file: ../../../pages/frameCorrection/dragSlider.yaml
+    env:
+      DIRECTION: 'min'
+- runFlow:
+    file: ../../../pages/frameCorrection/rememberSliderValue.yaml
+    env:
+      TOOL: 'Perspective min'
+- runFlow:
+    file: ../../../pages/frameCorrection/dragSlider.yaml
+    env:
+      DIRECTION: 'min'
+- runFlow:
+    file: ../../../pages/frameCorrection/assertSliderValue.yaml
+    env:
+      TOOL: 'Perspective min'
+- takeScreenshot: LONGSHOT-450_min
+# 3. Observe the photo -> no broken, blank or over-distorted rendering
+- runFlow: ../../../pages/frameCorrection/assertFrameCorrectionOpen.yaml
+# Visual check (LONGSHOT-450_max / _min): the photo is drawn correctly, no blank areas or tearing.

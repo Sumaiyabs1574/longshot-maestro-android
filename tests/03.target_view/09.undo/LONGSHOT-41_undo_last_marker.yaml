@@ -1,0 +1,29 @@
+# 3 markers; Undo twice removes marker 3 then marker 2; marker 1 stays where it was.
+appId: com.targetvision.longshot
+name: "LONGSHOT-41 Undo last marker"
+tags: [target-view, undo, needs-camera, needs-longshot-wifi, visual-check]
+---
+- runFlow: ../../../pages/common/openTargetViewWithShots.yaml
+# 1. Tap Undo once -> the most recent marker disappears
+- runFlow: ../../../pages/targetView/tapUndo.yaml
+- runFlow:
+    file: ../../../pages/shotMarker/assertMarkerNumberGone.yaml
+    env:
+      NUMBER: '3'
+- runFlow:
+    file: ../../../pages/shotMarker/assertMarkerNumber.yaml
+    env:
+      NUMBER: '2'
+# 2. Tap Undo again -> the next most recent marker is removed
+- runFlow: ../../../pages/targetView/tapUndo.yaml
+- runFlow:
+    file: ../../../pages/shotMarker/assertMarkerNumberGone.yaml
+    env:
+      NUMBER: '2'
+# 3. Remaining markers stay, positions unchanged
+- runFlow:
+    file: ../../../pages/shotMarker/assertMarkerNumber.yaml
+    env:
+      NUMBER: '1'
+- takeScreenshot: LONGSHOT-41_remaining_marker
+# Visual check: marker 1 is still at 46%,46%.

@@ -1,0 +1,9 @@
+# Opens split view from the floating preview (LONG-1763): tap the preview, then its split view action (left of the
+# three). Before LONG-1763 it was a long-press on the small window and a split icon. No labels: by position
+# (multiLens/mlPoint.js, TODO(measure)). The preview must be open (openShooterView.yaml).
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: ../multiLens/tapPreviewAction.yaml
+    env:
+      ACTION: 'split'

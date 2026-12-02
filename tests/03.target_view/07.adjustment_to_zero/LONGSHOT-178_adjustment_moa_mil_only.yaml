@@ -1,0 +1,31 @@
+# The Adjustment to Zero unit selector offers only MOA and MIL (no size units).
+appId: com.targetvision.longshot
+name: "LONGSHOT-178 Adjustment to Zero allows MOA/MIL only"
+tags: [target-view, adjustment-to-zero, needs-camera, needs-longshot-wifi, visual-check]
+---
+- runFlow: ../../../pages/common/openTargetViewWithMeasurement.yaml
+- runFlow: ../../../pages/measurement/openMeasurementMenu.yaml
+# 1. Inspect the unit selector -> only MOA and MIL
+- runFlow:
+    file: ../../../pages/measurement/assertUnitAvailable.yaml
+    env:
+      OPTION: 'Adjustment to Zero'
+      UNIT: 'MOA'
+- runFlow:
+    file: ../../../pages/measurement/assertUnitAvailable.yaml
+    env:
+      OPTION: 'Adjustment to Zero'
+      UNIT: 'MIL'
+- runFlow:
+    file: ../../../pages/measurement/assertUnitAbsent.yaml
+    env:
+      OPTION: 'Adjustment to Zero'
+      UNIT: 'IN'
+- runFlow:
+    file: ../../../pages/measurement/assertUnitAbsent.yaml
+    env:
+      OPTION: 'Adjustment to Zero'
+      UNIT: 'CM'
+- takeScreenshot: LONGSHOT-178_adjustment_units
+# Visual check: the Adjustment to Zero row shows exactly two unit options, MOA and MIL
+- runFlow: ../../../pages/measurement/closeMeasurementMenu.yaml

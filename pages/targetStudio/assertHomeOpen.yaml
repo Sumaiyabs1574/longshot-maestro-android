@@ -1,0 +1,8 @@
+# Home with the Target Studio card ("Pick from your gallery - measure shots without the camera." and START).
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: 'Pick from your gallery.*'
+    timeout: 10000
+- assertVisible: 'START'
+- assertNotVisible: 'Your selection'

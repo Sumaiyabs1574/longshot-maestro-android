@@ -1,0 +1,4 @@
+# No error message / dialog / crash prompt on screen.
+appId: com.targetvision.longshot
+---
+- assertNotVisible: '(?i).*(error|went wrong|keeps stopping|isn.t responding).*'

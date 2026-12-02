@@ -1,0 +1,13 @@
+# Browse Preview: header "<file name>\nN of 8 selected", footer "<date> · <time> · i of n" (plus
+# " · Selection full" at 8 of 8), SELECT or DESELECT and CONTINUE.
+# A VIDEO item plays by itself and the header, footer and buttons are hidden until it ends (seen 2026-11-11: a 16 s
+# Longshot video, header back right after it ended), so the wait covers a whole video. 60 s: the recorded videos run
+# ~20 s plus loading, and 30 s was too short twice (LONGSHOT-468 on 2026-11-11, LONGSHOT-407 on 2026-11-13). A photo
+# shows the header at once, so the long wait costs nothing there.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '(?s).*\n[0-8] of 8 selected'
+    timeout: 60000
+- assertVisible: 'SELECT|DESELECT'
+- assertVisible: '.* · [0-9]+ of [0-9]+( · .*)?'

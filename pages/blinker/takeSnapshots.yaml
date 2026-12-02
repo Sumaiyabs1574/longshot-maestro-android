@@ -1,0 +1,20 @@
+# Adds snapshots to the Blinker timeline from the plain stream: every Blinker tap that does not stop a blink
+# takes one. Env COUNT = how many taps (snapshots). When a tap starts a blink (2nd snapshot onwards) the
+# blink is stopped again with the button, which takes no snapshot. After an app restart the timeline is
+# empty, so after openTargetView COUNT taps give exactly COUNT snapshots.
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: snapshotLoop.js
+- repeat:
+    times: ${output.snapshotCount}
+    commands:
+      - extendedWaitUntil:
+          visible: 'Frame Correction'
+          timeout: 30000
+      - runFlow: tapBlinkerIcon.yaml
+      - extendedWaitUntil:
+          notVisible: 'Frame Correction'
+          timeout: 2500
+          optional: true
+      - runFlow: stopBlinking.yaml

@@ -1,0 +1,10 @@
+# Stops a running blink by tapping the Blinker button again (does NOT tap the feed, so no new marker is
+# placed; checked 2026-11-10: the toolbar comes back at once). Only taps while blinking, so it cannot take an
+# extra snapshot when the blink already ended.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    when:
+      notVisible: 'Frame Correction'
+    file: tapBlinkerIcon.yaml
+- runFlow: assertNotBlinking.yaml

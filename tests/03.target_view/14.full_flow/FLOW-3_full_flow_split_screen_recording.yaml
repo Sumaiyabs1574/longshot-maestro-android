@@ -1,0 +1,60 @@
+# Not a Qase case. Like FLOW-1 (whole measurement workflow in Split Screen), but with a video recording
+# running from before the workflow until after it: the recording keeps going through every step, Split
+# Screen stays open, and the video is saved and plays. (Portrait without Split Screen: CAPTURE-1.)
+# The app data is NOT cleared: on the camera Wi-Fi the first launch after a clear goes to Google Play.
+# Split Screen is checked through the Shooter View panel's labelled long-press menu (shooterView/assertSplitScreenOpen).
+# Split tap points: pages/common/layoutPoint.js (measured 2026-11-06).
+appId: com.targetvision.longshot
+name: "FLOW-3 Full measurement flow in Split Screen during recording"
+tags: [target-view, full-flow, shooter-view-split, live-capture, needs-camera, needs-longshot-wifi, visual-check]
+onFlowComplete:
+  - runFlow:
+      file: ../../../pages/common/cleanUpFullFlow.yaml
+      env:
+        FLOW_LAYOUT: 'split'
+---
+# Live feed
+- runFlow: ../../../pages/common/openTargetView.yaml
+# 1. Open the Shooter View and Split Screen -> two panels
+- runFlow: ../../../pages/shooterView/enterSplitScreen.yaml
+# 2. Start recording (tap and hold Capture; accepts Android's screen recording dialog)
+- runFlow:
+    file: ../../../pages/capture/startRecording.yaml
+    env:
+      LAYOUT: 'split'
+# 3.-7. Full workflow while recording; the timer is checked after every step
+- runFlow:
+    file: ../../../pages/common/runFullFlow.yaml
+    env:
+      LAYOUT: 'split'
+      RECORDING: 'true'
+# Split Screen is still open after the whole workflow, still recording
+- runFlow: ../../../pages/shooterView/assertSplitScreenOpen.yaml
+- runFlow: ../../../pages/capture/assertRecording.yaml
+# Visual check (FLOW-3_check*_end_of_workflow): REC timer running, Shooter View live below; G2 card active,
+# G1 chip, markers in the camera panel.
+# 8. Stop recording -> stops, live feed continues
+- runFlow:
+    file: ../../../pages/capture/stopRecording.yaml
+    env:
+      LAYOUT: 'split'
+- runFlow: ../../../pages/cameraTab/assertLiveFeed.yaml
+# Close Split Screen, back to portrait defaults (also in onFlowComplete)
+- runFlow:
+    file: ../../../pages/common/cleanUpFullFlow.yaml
+    env:
+      FLOW_LAYOUT: 'split'
+# 9. Gallery -> the recording is saved today (Video tab)
+- runFlow: ../../../pages/common/openGallery.yaml
+- runFlow:
+    file: ../../../pages/gallery/selectGalleryTab.yaml
+    env:
+      TAB: 'Video'
+- runFlow: ../../../pages/gallery/assertGalleryHasToday.yaml
+# 10. Play the newest video -> the video shows the split session
+- runFlow: ../../../pages/gallery/openLatestMedia.yaml
+- runFlow: ../../../pages/gallery/playVideo.yaml
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'video plays the split screen session'

@@ -1,0 +1,14 @@
+# Cancel on the "Transfer Legacy Media?" dialog: the dialog closes, the More page stays.
+#   env LANG = the app language (default en)
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: strings.js
+    env:
+      LANG: ${LANG}
+- tapOn: ${output.more.cancel}
+- extendedWaitUntil:
+    notVisible: ${output.more.transferTitle}
+    timeout: 5000
+    label: 'Transfer dialog closed (${LANG})'
+- runFlow: assertMorePageOpen.yaml

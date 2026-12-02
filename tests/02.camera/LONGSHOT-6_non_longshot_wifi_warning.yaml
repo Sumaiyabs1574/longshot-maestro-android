@@ -1,0 +1,15 @@
+# Joins a non-Longshot Wi-Fi first: earlier flows leave the phone on the camera Wi-Fi (seen 2026-11-10:
+# "HAWK... Connected", so the warning could not show).
+# "How to connect" shows only with the generic card: after a camera was connected the card shows that camera and
+# OPEN SETTINGS instead (seen 2026-11-10; LONGSHOT-24 checks it is hidden), so either card state passes (as WIFI-1).
+appId: com.targetvision.longshot
+name: "LONGSHOT-6 Warning on non-Longshot Wi-Fi"
+tags: [camera, wifi, real-device]
+---
+- runFlow:
+    file: ../../pages/wifi/connectSavedWifi.yaml
+    env:
+      WIFI_NAME: "BS23 - Guest"
+- runFlow: ../../pages/cameraTab/openCameraTab.yaml
+- runFlow: ../../pages/cameraTab/assertNotConnectedToLongshot.yaml
+- runFlow: ../../pages/cameraTab/assertFreshOrLastCameraState.yaml

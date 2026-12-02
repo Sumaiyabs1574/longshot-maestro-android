@@ -1,0 +1,5 @@
+# Generic card (assorted camera image, titled "Longshot Cameras") and the "How to connect" button.
+appId: com.targetvision.longshot
+---
+- assertVisible: 'Longshot Cameras'
+- assertVisible: 'How to connect'

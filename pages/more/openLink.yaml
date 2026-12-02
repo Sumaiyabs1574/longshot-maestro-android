@@ -1,0 +1,22 @@
+# Taps one of the "Others" links and checks the page it opens in the browser (Chrome's address bar).
+#   env LINK = portal | translation | bug, LANG = the app language (default en)
+# Seen on 5.4.7 (112): Longshot Advisor Portal -> advisor.longshotcameras.com/app,
+# Request Translation -> advisor.longshotcameras.com/features, Report a Bug -> advisor.longshotcameras.com/bugs/new
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: strings.js
+    env:
+      LANG: ${LANG}
+- runScript:
+    file: linkInfo.js
+    env:
+      LINK: ${LINK}
+- tapOn: ${output.link.text}
+- extendedWaitUntil:
+    visible:
+      id: 'com.android.chrome:id/url_bar'
+      text: ${output.link.url}
+    timeout: 15000
+    label: 'Browser opens ${LINK} page'
+- takeScreenshot: '${LINK}_page'

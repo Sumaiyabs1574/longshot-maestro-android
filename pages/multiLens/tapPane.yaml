@@ -1,0 +1,14 @@
+# Taps a split view pane by position: env PANE = 'phonePane' | 'targetPane' | 'shooterPane' | 'rangePane' (the last
+# two: both phone views open). With both open, a tap dims that view and shows its x in the centre, so tapping the
+# same pane again within 2 s taps the x (LONG-1764). env: ORIENT.
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: mlPoint.js
+    env:
+      NAME: '${PANE}'
+      ORIENT: "${typeof ORIENT !== 'undefined' ? ORIENT : 'portrait'}"
+- tapOn:
+    point: '${output.mlPoint}'
+- waitForAnimationToEnd:
+    timeout: 800

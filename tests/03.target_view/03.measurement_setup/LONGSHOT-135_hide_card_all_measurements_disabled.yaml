@@ -1,0 +1,43 @@
+# Turns Group Size, Group W/H and Adjustment to Zero OFF -> the Group Shot Marker Card stays, with no
+# measurement rows: only its header (shots, G<n> distance, PoA count) and NOTE.
+# The Qase case title says the card is hidden; the app keeps it and that was confirmed as intended
+# (2026-11-09), so this checks the real behaviour. The Qase case still needs updating to match.
+# All options are switched back to their defaults at the end (onFlowComplete).
+appId: com.targetvision.longshot
+name: "LONGSHOT-135 Hide card when all measurements are disabled"
+tags: [target-view, measurement-setup, needs-camera, needs-longshot-wifi]
+onFlowComplete:
+  - runFlow: ../../../pages/measurement/restoreMeasurementDefaults.yaml
+---
+- runFlow: ../../../pages/common/openTargetViewWithMeasurementAndShots.yaml
+- runFlow: ../../../pages/measurement/openMeasurementMenu.yaml
+# 1. Disable Group Size
+- runFlow:
+    file: ../../../pages/measurement/toggleOption.yaml
+    env:
+      OPTION: 'Group Size'
+- runFlow:
+    file: ../../../pages/measurement/assertOptionOff.yaml
+    env:
+      OPTION: 'Group Size'
+# 2. Disable Group Width/Height
+- runFlow:
+    file: ../../../pages/measurement/toggleOption.yaml
+    env:
+      OPTION: 'Group W/H'
+- runFlow:
+    file: ../../../pages/measurement/assertOptionOff.yaml
+    env:
+      OPTION: 'Group W/H'
+# 3. Disable Adjustment to Zero
+- runFlow:
+    file: ../../../pages/measurement/toggleOption.yaml
+    env:
+      OPTION: 'Adjustment to Zero'
+- runFlow:
+    file: ../../../pages/measurement/assertOptionOff.yaml
+    env:
+      OPTION: 'Adjustment to Zero'
+- runFlow: ../../../pages/measurement/closeMeasurementMenu.yaml
+# 4. Observe the Target View -> card stays with only its header and NOTE (no measurement rows)
+- runFlow: ../../../pages/targetView/assertCardWithoutMeasurements.yaml

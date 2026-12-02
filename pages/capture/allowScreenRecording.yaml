@@ -1,0 +1,6 @@
+# Accepts the Android screen recording dialog: "Start recording or casting with Longshot?" -> Start now.
+appId: com.targetvision.longshot
+---
+- tapOn: 'Start now'
+- waitForAnimationToEnd:
+    timeout: 2000

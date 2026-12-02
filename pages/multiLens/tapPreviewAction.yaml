@@ -1,0 +1,21 @@
+# Taps one of the preview's actions: env ACTION = 'split' | 'switch' | 'close'. Taps the preview first to show
+# them. The buttons have no labels: their places come from the preview centre (mlPoint.js: split left, switch
+# centre, close right, 34 dp apart - Figma, TODO(measure)).
+# env: ORIENT; AT = preview centre when it is not at its default place.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: tapPreview.yaml
+    env:
+      ORIENT: "${typeof ORIENT !== 'undefined' ? ORIENT : 'portrait'}"
+      AT: "${typeof AT !== 'undefined' ? AT : ''}"
+- runScript:
+    file: mlPoint.js
+    env:
+      NAME: "${ACTION == 'split' ? 'previewSplit' : (ACTION == 'close' ? 'previewClose' : 'previewSwitch')}"
+      ORIENT: "${typeof ORIENT !== 'undefined' ? ORIENT : 'portrait'}"
+      AT: "${typeof AT !== 'undefined' ? AT : ''}"
+- tapOn:
+    point: '${output.mlPoint}'
+- waitForAnimationToEnd:
+    timeout: 2000

@@ -1,0 +1,75 @@
+# A language changed on the More page applies to the whole app, not only the More menu. For each of the 8
+# languages: the Gallery filter tabs are translated, and the Camera tab shows no English text (Wi-Fi messages
+# and buttons, the Target Studio card "Pick from your gallery..." / START).
+# On 5.4.7 (112) the Target Studio card stays in English in every language, so this case fails there.
+appId: com.targetvision.longshot
+name: "MORE-17 Other tabs follow the language"
+tags: [more-menu, language]
+onFlowComplete:
+  - runFlow: ../../../pages/more/resetLanguage.yaml
+---
+- runFlow: ../../../pages/more/resetLanguage.yaml
+- runFlow:
+    file: ../../../pages/more/selectLanguage.yaml
+    env:
+      LANG: esMX
+- runFlow:
+    file: ../../../pages/more/assertOtherTabsLanguage.yaml
+    env:
+      LANG: esMX
+- runFlow:
+    file: ../../../pages/more/selectLanguage.yaml
+    env:
+      LANG: esES
+- runFlow:
+    file: ../../../pages/more/assertOtherTabsLanguage.yaml
+    env:
+      LANG: esES
+- runFlow:
+    file: ../../../pages/more/selectLanguage.yaml
+    env:
+      LANG: vi
+- runFlow:
+    file: ../../../pages/more/assertOtherTabsLanguage.yaml
+    env:
+      LANG: vi
+- runFlow:
+    file: ../../../pages/more/selectLanguage.yaml
+    env:
+      LANG: zh
+- runFlow:
+    file: ../../../pages/more/assertOtherTabsLanguage.yaml
+    env:
+      LANG: zh
+- runFlow:
+    file: ../../../pages/more/selectLanguage.yaml
+    env:
+      LANG: ko
+- runFlow:
+    file: ../../../pages/more/assertOtherTabsLanguage.yaml
+    env:
+      LANG: ko
+- runFlow:
+    file: ../../../pages/more/selectLanguage.yaml
+    env:
+      LANG: de
+- runFlow:
+    file: ../../../pages/more/assertOtherTabsLanguage.yaml
+    env:
+      LANG: de
+- runFlow:
+    file: ../../../pages/more/selectLanguage.yaml
+    env:
+      LANG: fr
+- runFlow:
+    file: ../../../pages/more/assertOtherTabsLanguage.yaml
+    env:
+      LANG: fr
+- runFlow:
+    file: ../../../pages/more/selectLanguage.yaml
+    env:
+      LANG: it
+- runFlow:
+    file: ../../../pages/more/assertOtherTabsLanguage.yaml
+    env:
+      LANG: it

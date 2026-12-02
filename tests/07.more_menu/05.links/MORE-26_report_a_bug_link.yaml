@@ -1,0 +1,12 @@
+# Others > "Report a Bug" opens advisor.longshotcameras.com/bugs/new in the browser; back in Longshot the More page is still open.
+appId: com.targetvision.longshot
+name: "MORE-26 Report a Bug opens its page"
+tags: [more-menu, links, needs-internet]
+---
+- runFlow: ../../../pages/more/resetLanguage.yaml
+- runFlow:
+    file: ../../../pages/more/openLink.yaml
+    env:
+      LINK: bug
+      LANG: en
+- runFlow: ../../../pages/more/backToMoreFromBrowser.yaml

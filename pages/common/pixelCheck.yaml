@@ -1,0 +1,29 @@
+# A real pass/fail check for something Maestro cannot read (drawn on the feed, or no accessibility label):
+# the local helper (tools/pixelcheck, started by pixelcheck.bat; the run scripts start it) grabs the phone
+# screen with adb and measures pixels. This step FAILS the flow when the check fails.
+#   env: PX    = '<check> key=value ...'   (no spaces inside a value; several points separated by |)
+#        LABEL = what is checked, shown in the report
+# Checks (tools/pixelcheck/checks.js, colours measured on SM-A135F / app 5.4.5):
+#   feed                                  camera picture is on screen (not loading / black)
+#   markers count=3 at=46%,46%|54%,48%    shot marker discs (default colour green); also notAt=, min=, color=
+#                                         count=0 / notAt also require the camera picture on screen
+#   colour at=22%,47% is=orange           colour at a point (selected chip, switch); also not=
+#   grid expect=visible|hidden            grid lines on the camera picture (default colour red); minLines=
+#   compare with=<name> expect=changed|same   against a screen kept earlier with save=<name>
+#   any check: save=<name> keeps this screen; timeout=<ms> retries until it passes (things that appear);
+#              samples=<n> takes n screens 0.4 s apart and ALL must pass (things that must stay absent)
+# A screenshot is still saved (as before) so the report shows what was checked.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: visualCheck.yaml
+    env:
+      LABEL: '${LABEL}'
+- runScript:
+    file: pixelCheck.js
+    env:
+      PX: '${PX}'
+      LABEL: '${LABEL}'
+- assertTrue:
+    condition: ${output.px.ok}
+    label: ${output.px.label}

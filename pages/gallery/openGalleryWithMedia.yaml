@@ -1,0 +1,8 @@
+# Start point for Gallery tests that need media: captures 2 still images on the live feed,
+# then opens the Gallery (newest image first). Needs the camera on Longshot Wi-Fi.
+appId: com.targetvision.longshot
+---
+- runFlow: ../common/openTargetView.yaml
+- runFlow: ../capture/captureImage.yaml
+- runFlow: ../capture/captureImage.yaml
+- runFlow: ../common/openGallery.yaml

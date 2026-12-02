@@ -1,0 +1,6 @@
+# Leaves Review with its back arrow (top left, no label) -> the picker with the selection unchanged.
+appId: com.targetvision.longshot
+---
+- tapOn:
+    point: '7%,6%'
+- runFlow: assertChoosingOpen.yaml

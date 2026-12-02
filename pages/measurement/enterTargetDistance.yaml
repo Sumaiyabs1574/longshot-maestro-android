@@ -1,0 +1,23 @@
+# Types the Target Distance value. Pass env: VALUE
+# The field is the box right of the YD / M chips, under "Target Distance" (see enterReferenceDistance.yaml).
+# LANDSCAPE (env LAYOUT=landscape): the keyboard opened for Reference Size covers this field and SAVE, so the
+# keyboard is hidden first and again after typing. In landscape that closes only the keyboard, the dialog
+# stays (checked 2026-11-06); in portrait it is left alone (see enterReferenceDistance.yaml).
+appId: com.targetvision.longshot
+---
+- runFlow:
+    when:
+      true: ${typeof LAYOUT !== 'undefined' && String(LAYOUT).toLowerCase() == 'landscape'}
+    commands:
+      - hideKeyboard
+- tapOn:
+    below: 'Target Distance'
+    above: 'SAVE'
+    rightOf: 'M'
+- eraseText
+- inputText: '${VALUE}'
+- runFlow:
+    when:
+      true: ${typeof LAYOUT !== 'undefined' && String(LAYOUT).toLowerCase() == 'landscape'}
+    commands:
+      - hideKeyboard

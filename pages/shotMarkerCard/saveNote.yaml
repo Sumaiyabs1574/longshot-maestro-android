@@ -1,0 +1,31 @@
+# Types env: NOTE into the card's note box and saves it.
+# On this app NOTE "+" opens an inline "Add a note..." box (no Save button, no accessibility labels), so
+# the box is tapped by position and NOTE is collapsed again (same "+/^" spot) to keep the text.
+# Portrait: no hideKeyboard - Back leaves the camera stream instead of only closing the keyboard.
+# Landscape (env LAYOUT=landscape, checked 2026-11-09): the keyboard covers the NOTE row, and there Back
+# closes only the keyboard, so Back is pressed before NOTE is folded.
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: ../common/layoutPoint.js
+    env:
+      NAME: 'noteBox'
+- tapOn:
+    point: '${output.layoutPoint}'
+- eraseText
+- inputText: '${NOTE}'
+- runFlow:
+    when:
+      true: ${typeof LAYOUT !== 'undefined' && String(LAYOUT).toLowerCase() == 'landscape'}
+    commands:
+      - pressKey: Back
+      - waitForAnimationToEnd:
+          timeout: 1500
+- runScript:
+    file: ../common/layoutPoint.js
+    env:
+      NAME: 'noteToggle'
+- tapOn:
+    point: '${output.layoutPoint}'
+- waitForAnimationToEnd:
+    timeout: 2000

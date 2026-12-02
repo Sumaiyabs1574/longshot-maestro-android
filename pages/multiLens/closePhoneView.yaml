@@ -1,0 +1,16 @@
+# Both phone views open: closes one with its x (tap the view, then the x in its centre).
+# env PANE = 'shooterPane' | 'rangePane', ORIENT.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: tapPane.yaml
+    env:
+      PANE: '${PANE}'
+      ORIENT: "${typeof ORIENT !== 'undefined' ? ORIENT : 'portrait'}"
+- runFlow:
+    file: tapPane.yaml
+    env:
+      PANE: '${PANE}'
+      ORIENT: "${typeof ORIENT !== 'undefined' ? ORIENT : 'portrait'}"
+- waitForAnimationToEnd:
+    timeout: 2000

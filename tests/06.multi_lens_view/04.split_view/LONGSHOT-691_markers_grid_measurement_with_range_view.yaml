@@ -1,0 +1,60 @@
+# LONGSHOT-691 (LONG-1763): Range View never replaces Target View: with Range View in split view, measurement setup, 3 shot markers and the
+# grid work on Target View (env LAYOUT=split + PHONE_VIEW=range: opening the stream opens split view with Range
+# View, and feed taps go into the Target View pane - common/feedPoint.js). Then the floating preview with Range
+# View, one more shot.
+# Tap points: pages/multiLens/mlPoint.js - worked out from the Figma, NOT measured on the phone yet (tag
+# needs-measure). Readable checks: the Action Menu items are text, so the menu proves split view and which phone
+# view is open; panes and the preview have no labels, so they are checked with pixel compares (pixelcheck.bat
+# must run) and screenshots.
+appId: com.targetvision.longshot
+name: 'LONGSHOT-691 Measurement, shot markers and grid work with Range View open'
+tags: [multi-lens-view, long-1763, regression, split-view, visual-check, needs-camera, needs-longshot-wifi, needs-measure]
+env:
+  LAYOUT: 'split'
+  PHONE_VIEW: 'range'
+onFlowComplete:
+  - runFlow:
+      when:
+        true: ${output.splitOpen}
+      file: ../../../pages/multiLens/closeSplitView.yaml
+  - runFlow:
+      file: ../../../pages/measurement/restoreMeasurementDefaults.yaml
+      env:
+        LAYOUT: 'portrait'
+---
+- runFlow: ../../../pages/common/openTargetViewWithMeasurementAndShots.yaml
+# 1. Markers on Target View, card updates
+- runFlow:
+    file: ../../../pages/targetView/assertGroupShots.yaml
+    env:
+      SHOTS: '3'
+      GROUP: 'G1'
+# Still Range View in the phone pane
+- runFlow: ../../../pages/multiLens/openActionMenu.yaml
+- assertVisible: 'Switch to Shooter View'
+- runFlow: ../../../pages/multiLens/closeActionMenu.yaml
+# 2. Grid (on by default) drawn on Target View only
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'grid on the Target View pane only, markers on Target View'
+# 3. Floating preview with Range View, one more shot on Target View
+- runFlow: ../../../pages/multiLens/closeSplitView.yaml
+- runFlow:
+    file: ../../../pages/multiLens/openPreview.yaml
+- runFlow:
+    file: ../../../pages/targetView/placeShotMarker.yaml
+    env:
+      POINT: '35%,45%'
+      LAYOUT: 'portrait'
+- runFlow:
+    file: ../../../pages/targetView/assertGroupShots.yaml
+    env:
+      SHOTS: '4'
+      GROUP: 'G1'
+      LAYOUT: 'portrait'
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: '4th marker on Target View, Range View still in the preview'
+- runFlow: ../../../pages/multiLens/closePreview.yaml

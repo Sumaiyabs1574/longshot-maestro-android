@@ -1,0 +1,19 @@
+# Real pass/fail on an unlabelled pane: saves (SAVE=name) or compares (WITH=name, EXPECT=changed|same) the pixels
+# in env REGION ('x1%,y1%,x2%,y2%') with the pixelcheck helper (pixelcheck.bat must be running, see README).
+# env: LABEL, REGION, and SAVE or WITH (+ EXPECT, default changed).
+appId: com.targetvision.longshot
+---
+- runFlow:
+    when:
+      true: ${typeof SAVE !== 'undefined' && SAVE}
+    file: ../common/pixelCheck.yaml
+    env:
+      PX: 'feed save=${SAVE}'
+      LABEL: '${LABEL}'
+- runFlow:
+    when:
+      true: ${typeof WITH !== 'undefined' && WITH}
+    file: ../common/pixelCheck.yaml
+    env:
+      PX: "compare with=${WITH} expect=${typeof EXPECT !== 'undefined' && EXPECT ? EXPECT : 'changed'} region=${REGION}"
+      LABEL: '${LABEL}'

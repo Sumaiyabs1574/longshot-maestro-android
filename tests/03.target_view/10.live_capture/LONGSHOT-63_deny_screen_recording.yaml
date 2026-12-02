@@ -1,0 +1,20 @@
+# Denying the screen recording prompt: no recording starts and the app asks again next time.
+appId: com.targetvision.longshot
+name: "LONGSHOT-63 Deny screen recording permission"
+tags: [target-view, live-capture, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/capture/launchFreshWithPermissions.yaml
+- runFlow: ../../../pages/cameraTab/openCameraTab.yaml
+- runFlow: ../../../pages/cameraTab/openFirstCamera.yaml
+- runFlow: ../../../pages/cameraTab/assertLiveFeed.yaml
+# 1. Tap and hold Capture -> permission prompt
+- runFlow: ../../../pages/capture/longPressCapture.yaml
+- runFlow: ../../../pages/capture/assertScreenRecordPrompt.yaml
+# 2. Select Deny -> denied
+- runFlow: ../../../pages/capture/denyScreenRecording.yaml
+- runFlow: ../../../pages/capture/assertScreenRecordPromptGone.yaml
+# 3. Recording does not start; the app asks again next time
+- runFlow: ../../../pages/capture/assertNotRecording.yaml
+- runFlow: ../../../pages/capture/longPressCapture.yaml
+- runFlow: ../../../pages/capture/assertScreenRecordPrompt.yaml
+- runFlow: ../../../pages/capture/denyScreenRecording.yaml

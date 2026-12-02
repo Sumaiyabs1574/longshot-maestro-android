@@ -1,0 +1,7 @@
+appId: com.targetvision.longshot
+name: "LONGSHOT-9 How to connect visible"
+tags: [camera, wifi, needs-wifi-off]
+---
+- launchApp
+- runFlow: ../../pages/cameraTab/openCameraTab.yaml
+- runFlow: ../../pages/cameraTab/assertHowToConnectVisible.yaml

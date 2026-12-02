@@ -1,0 +1,11 @@
+# "Resume Previous Session?" (Dismiss / Resume) shows after OPEN when a session from today exists.
+# It covers the stream, so every flow that is not about resuming taps Dismiss. Does nothing if absent.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: 'Dismiss'
+    timeout: 4000
+    optional: true
+- tapOn:
+    text: 'Dismiss'
+    optional: true

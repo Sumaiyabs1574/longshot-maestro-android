@@ -1,0 +1,7 @@
+# Selection action bar is shown: header "N selected" with Favorite, Download, Share and Delete icons.
+# The icons have no labels, so we check the "N selected" header that carries them.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '[0-9]+ selected'
+    timeout: 5000

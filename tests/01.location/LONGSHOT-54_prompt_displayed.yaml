@@ -1,0 +1,7 @@
+appId: com.targetvision.longshot
+name: "LONGSHOT-54 Location prompt displayed"
+tags: [location, android, smoke]
+---
+- runFlow: ../../pages/common/launchFresh.yaml
+- runFlow: ../../pages/location/triggerPrompt.yaml
+- runFlow: ../../pages/location/assertPromptVisible.yaml

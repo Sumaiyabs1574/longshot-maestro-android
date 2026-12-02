@@ -1,0 +1,8 @@
+# Puts the active ruler back to 0. The app has no reset button and double-tap does nothing
+# (checked on device), so we drag back by one 'plus' step: use after exactly one DIRECTION 'plus'.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: dragSlider.yaml
+    env:
+      DIRECTION: 'minus'

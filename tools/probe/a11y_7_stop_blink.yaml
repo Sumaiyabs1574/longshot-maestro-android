@@ -1,0 +1,4 @@
+# Probe for the LONG-1777 accessibility build: stops the blink (markers should come back).
+appId: com.targetvision.longshot
+---
+- runFlow: ../../pages/blinker/stopBlinking.yaml

@@ -1,0 +1,9 @@
+# Waits until a timed blink ends by itself (Duration slider, 5-20 s, default 10 s; the toolbar comes back).
+# Optional env TIMEOUT in ms (default 30000) to check it ends within the set duration.
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: blinkTimeout.js
+- extendedWaitUntil:
+    visible: 'Frame Correction'
+    timeout: ${output.blinkTimeout}

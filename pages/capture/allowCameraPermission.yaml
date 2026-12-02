@@ -1,0 +1,3 @@
+appId: com.targetvision.longshot
+---
+- tapOn: '(?i)while using the app|allow'

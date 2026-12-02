@@ -1,0 +1,12 @@
+# Types the Reference Size value. Pass env: VALUE
+# The field has no label of its own: it is the box right of the In / Cm chips, under "Reference Size".
+# The keyboard pushes the dialog up, so we find it relative to the labels, never by screen position.
+# The keyboard is left open on purpose: Back would close the whole dialog.
+appId: com.targetvision.longshot
+---
+- tapOn:
+    below: 'Reference Size'
+    above: 'Target Distance'
+    rightOf: 'Cm'
+- eraseText
+- inputText: '${VALUE}'

@@ -1,0 +1,40 @@
+# Measurement Active: each option row has its default unit(s):
+# Group Size IN + MOA, Group W/H IN, Adjustment to Zero MOA, Grid Overlay MOA with step 0.25.
+appId: com.targetvision.longshot
+name: "LONGSHOT-173 Default unit selections"
+tags: [target-view, measurement-setup, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/common/openTargetViewWithMeasurement.yaml
+- runFlow: ../../../pages/measurement/openMeasurementMenu.yaml
+# 1. Inspect each row's selected unit
+- runFlow:
+    file: ../../../pages/measurement/assertUnitSelected.yaml
+    env:
+      OPTION: 'Group Size'
+      UNIT: 'IN'
+- runFlow:
+    file: ../../../pages/measurement/assertUnitSelected.yaml
+    env:
+      OPTION: 'Group Size'
+      UNIT: 'MOA'
+- runFlow:
+    file: ../../../pages/measurement/assertUnitSelected.yaml
+    env:
+      OPTION: 'Group W/H'
+      UNIT: 'IN'
+- runFlow:
+    file: ../../../pages/measurement/assertUnitSelected.yaml
+    env:
+      OPTION: 'Adjustment to Zero'
+      UNIT: 'MOA'
+- runFlow: ../../../pages/grid/scrollToGridSettings.yaml
+- runFlow:
+    file: ../../../pages/measurement/assertUnitSelected.yaml
+    env:
+      OPTION: 'Grid Overlay'
+      UNIT: 'MOA'
+- runFlow:
+    file: ../../../pages/grid/assertGridStepSelected.yaml
+    env:
+      STEP: '0.25'
+- runFlow: ../../../pages/measurement/closeMeasurementMenu.yaml

@@ -1,0 +1,13 @@
+# The camera card shows OPEN once the camera is found, or SCAN if the automatic scan missed it.
+# Taps SCAN when it shows. Use assertOpenButtonVisible.yaml to test the automatic scan itself.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: 'Open|Scan'
+    timeout: 30000
+- runFlow:
+    when:
+      visible: 'Scan'
+    commands:
+      - tapOn: 'Scan'
+- runFlow: assertOpenButtonVisible.yaml

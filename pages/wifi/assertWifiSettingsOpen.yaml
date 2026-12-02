@@ -1,0 +1,9 @@
+# Android Wi-Fi settings screen is open.
+# VERIFY on your phone: "switch_widget" is the Samsung Wi-Fi toggle (same id as connectSavedWifi).
+# If the app opens the small Wi-Fi panel instead, use a text from that panel.
+appId: com.android.settings
+---
+- extendedWaitUntil:
+    visible:
+      id: "switch_widget"
+    timeout: 10000

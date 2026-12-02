@@ -1,0 +1,23 @@
+# Answers the "Enable Camera Audio?" dialog.  env ANSWER = confirm | cancel, LANG = the app language
+# The dialog closes and the More page shows again.
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: strings.js
+    env:
+      LANG: ${LANG}
+- runFlow:
+    when:
+      true: ${ANSWER == 'confirm'}
+    commands:
+      - tapOn: ${output.more.confirm}
+- runFlow:
+    when:
+      true: ${ANSWER == 'cancel'}
+    commands:
+      - tapOn: ${output.more.cancel}
+- extendedWaitUntil:
+    notVisible: ${output.more.audioTitle}
+    timeout: 5000
+    label: 'Camera Audio dialog closed (${LANG})'
+- runFlow: assertMorePageOpen.yaml

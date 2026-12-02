@@ -1,0 +1,10 @@
+# "Tap to compare" control. NOT PRESENT in the app build tested on 2026-10-28: Frame Correction has
+# only Close, SKIP, CONFIRM, the three tools and the ruler, and press-and-hold on the photo does nothing.
+# Still missing in 5.4.5 (checked 2026-11-03). LONGSHOT-485/486/487 fail here until the feature exists;
+# the end-to-end flows 470/471 only call this page when a compare control is visible.
+# TODO(selector): real compare control once it ships.
+appId: com.targetvision.longshot
+---
+- tapOn: '(?i).*compare.*'
+- waitForAnimationToEnd:
+    timeout: 2000

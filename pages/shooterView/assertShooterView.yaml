@@ -1,0 +1,10 @@
+# A phone view is open on the stream: since LONG-1763 the floating preview, first at the LEFT edge above the
+# Streaming Toolbar (it was a small window at the bottom right). The preview has no accessibility label, so this
+# saves a screenshot <flow>_check<n>_shooter_view_window_open to check by eye and never fails by itself.
+# Flows that go on to split view prove the preview was there with assertSplitScreenOpen.yaml.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: ../common/visualCheck.yaml
+    env:
+      LABEL: 'Shooter View window open'

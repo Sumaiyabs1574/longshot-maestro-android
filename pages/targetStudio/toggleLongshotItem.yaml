@@ -1,0 +1,13 @@
+# Taps the selection circle of Longshot item env: INDEX (1 = newest; 3 per row). Selects an unselected
+# item, deselects a selected one (the app's "Tap a circle to add a photo or video").
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: longshotPoints.js
+    env:
+      INDEX: '${INDEX}'
+      ACTION: 'circle'
+- tapOn:
+    point: '${output.tsPoint}'
+- waitForAnimationToEnd:
+    timeout: 1500

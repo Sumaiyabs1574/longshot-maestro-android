@@ -1,0 +1,73 @@
+# LONGSHOT-683 (LONG-1763): Corner drags resize the preview, keeping 3:4, between a 112 px short side and the full screen less 16 px.
+# Sizes are checked on the screenshots. Corner points assume the bottom-left corner stays put while the
+# top-right handle is dragged (TODO(measure)). Ends by dragging the corner back to the default size.
+# Tap points: pages/multiLens/mlPoint.js - worked out from the Figma, NOT measured on the phone yet (tag
+# needs-measure). Readable checks: the Action Menu items are text, so the menu proves split view and which phone
+# view is open; panes and the preview have no labels, so they are checked with pixel compares (pixelcheck.bat
+# must run) and screenshots.
+appId: com.targetvision.longshot
+name: 'LONGSHOT-683 Corner drag resizes the preview within its limits and keeps 3:4'
+tags: [multi-lens-view, long-1763, resize, visual-check, needs-camera, needs-longshot-wifi, needs-measure]
+---
+- runFlow: ../../../pages/multiLens/startTargetViewShooter.yaml
+- runFlow: ../../../pages/multiLens/openPreview.yaml
+# 1. Drag the top-right corner outward -> grows, keeps 3:4
+- runFlow:
+    file: ../../../pages/multiLens/dragInResizeMode.yaml
+    env:
+      HOLD: '21%,81%'
+      FROM: '38%,71%'
+      TO: '50%,64%'
+      ORIENT: 'portrait'
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'preview larger, still 3:4'
+# 2. Drag it inward as far as it goes -> 112 x 149, still 3:4
+- runFlow:
+    file: ../../../pages/multiLens/dragInResizeMode.yaml
+    env:
+      HOLD: '27%,78%'
+      FROM: '50%,64%'
+      TO: '10%,90%'
+      ORIENT: 'portrait'
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'smallest preview 112x149, still 3:4'
+# 3. Tap it -> the three actions fit
+- runFlow:
+    file: ../../../pages/multiLens/tapPreview.yaml
+    env:
+      AT: '17%,83%'
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'three actions fit inside the smallest preview'
+- runFlow:
+    file: ../../../pages/multiLens/tapOutside.yaml
+# 4. Drag the corner outward as far as it goes -> full width less 16 px, not over the toolbar
+- runFlow:
+    file: ../../../pages/multiLens/dragInResizeMode.yaml
+    env:
+      HOLD: '17%,83%'
+      FROM: '31%,75%'
+      TO: '99%,3%'
+      ORIENT: 'portrait'
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'largest preview: full width less 16px margins, toolbar visible'
+# 5. Back to the default size
+- runFlow:
+    file: ../../../pages/multiLens/dragInResizeMode.yaml
+    env:
+      HOLD: '50%,63%'
+      FROM: '98%,34%'
+      TO: '38%,71%'
+      ORIENT: 'portrait'
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'preview back to about 144x192'
+- runFlow: ../../../pages/multiLens/closePreview.yaml

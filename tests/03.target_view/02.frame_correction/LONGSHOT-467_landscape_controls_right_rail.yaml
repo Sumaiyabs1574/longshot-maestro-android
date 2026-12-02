@@ -1,0 +1,22 @@
+# TC-MS-025: in landscape, Frame Correction puts controls and ruler on a right-hand rail.
+# Rotates the device; portrait is always restored at the end.
+# Qase duplicates: LONGSHOT-500 (same case)
+appId: com.targetvision.longshot
+name: "LONGSHOT-467 Landscape layout moves controls to right-hand rail"
+tags: [target-view, frame-correction, needs-camera, needs-longshot-wifi, landscape, visual-check]
+env:
+  LAYOUT: 'landscape'
+onFlowComplete:
+  - runFlow: ../../../pages/common/rotateToPortrait.yaml
+---
+- runFlow: ../../../pages/common/openTargetView.yaml
+# Pre: device in landscape
+- runFlow: ../../../pages/common/rotateToLandscape.yaml
+# 1. Open Frame Correction -> opens in landscape
+- runFlow: ../../../pages/frameCorrection/openFromStartMeasurement.yaml
+- runFlow: ../../../pages/frameCorrection/assertFrameCorrectionOpen.yaml
+# 2. Observe controls -> controls and ruler on the right-hand rail
+- takeScreenshot: LONGSHOT-467_landscape
+# Visual check: tools, ruler and proceed action sit on the right-hand rail.
+# 3. Observe the photo -> no overlap with the controls
+# Visual check (same screenshot): the photo is fully visible and not covered by the controls.

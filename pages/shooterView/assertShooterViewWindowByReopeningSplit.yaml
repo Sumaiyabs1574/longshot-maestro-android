@@ -1,0 +1,12 @@
+# STRICT check that the floating preview is on screen: split view can only be opened from it (preview tap -> split
+# action, tapSplitScreen.yaml), and the Action Menu proves split view opened (assertSplitScreenOpen.yaml). If the
+# preview is not there, the taps hit the plain feed, no menu appears, and this FAILS.
+# Leaves the app in split view (output.splitOpen = true): close it afterwards (shooterView/exitSplitScreen.yaml).
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: splitState.js
+    env:
+      OPEN: 'true'
+- runFlow: tapSplitScreen.yaml
+- runFlow: assertSplitScreenOpen.yaml

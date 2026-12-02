@@ -1,0 +1,18 @@
+# Live stream -> Start measurement -> Frame Correction -> Measurement Setup.
+# Measurement Setup only exists after Frame Correction. Default path: leave Frame Correction as it is
+# and CONFIRM. Optional env: FC_ACTION = 'skip' to use SKIP instead.
+appId: com.targetvision.longshot
+---
+- runFlow: tapMeasurementButton.yaml
+- runFlow: ../frameCorrection/waitForPhoto.yaml
+- runScript:
+    file: fcAction.js
+- runFlow:
+    when:
+      true: ${output.fcSkip}
+    file: skipFrameCorrectionIfShown.yaml
+- runFlow:
+    when:
+      true: ${!output.fcSkip}
+    file: ../frameCorrection/tapProceed.yaml
+- runFlow: assertWizardInstructions.yaml

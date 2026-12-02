@@ -1,0 +1,9 @@
+# Docked collapsed card: only the shot count and group identifier (a chip like "3  G1"), no target
+# distance and no measurement values (app 5.4.5; confirmed as the intended content). The card text is one
+# element: collapsed it is exactly "<shots>\nG<n>"; expanded it adds "<distance>", the PoA count and values.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '[0-9]+\nG\d+'
+    timeout: 10000
+- assertNotVisible: '(?s)[^\n]*\nG\d+ [^\n]*\n.*'

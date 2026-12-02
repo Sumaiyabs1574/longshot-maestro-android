@@ -1,0 +1,23 @@
+# LONG-1777 final build, area B3: Cameras panel (item 11). Starts in Target View with the panel open
+# (tap "Cameras"). Every check is optional: COMPLETED = pass, WARNED = fail.
+appId: com.targetvision.longshot
+---
+- assertVisible:
+    text: 'Camera \d+, Online'
+    selected: true
+    enabled: true
+    optional: true
+- assertVisible:
+    text: 'CAMERAS 1/1.*'
+    optional: true
+- tapOn: 'Close'
+- extendedWaitUntil:
+    notVisible: 'Camera \d+, Online'
+    timeout: 3000
+    optional: true
+- assertNotVisible:
+    text: 'REFRESH'
+    optional: true
+- assertVisible:
+    text: 'Cameras'
+    optional: true

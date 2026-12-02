@@ -1,0 +1,31 @@
+# Grid Overlay ON shows the measurement grid on the live feed.
+# Grid Overlay is ON by default (LONGSHOT-172), so it is switched OFF first. Defaults restored at the end.
+appId: com.targetvision.longshot
+name: "LONGSHOT-125 Enable Grid Overlay on live Target View"
+tags: [target-view, grid-overlay, needs-camera, needs-longshot-wifi, visual-check]
+onFlowComplete:
+  - runFlow: ../../../pages/measurement/restoreMeasurementDefaults.yaml
+---
+- runFlow: ../../../pages/common/openTargetViewWithMeasurement.yaml
+# 1. Open the Measurements section -> options displayed
+# 2. Locate the Grid Overlay toggle
+- runFlow: ../../../pages/grid/openGridSettings.yaml
+- runFlow:
+    file: ../../../pages/measurement/ensureOptionOff.yaml
+    env:
+      OPTION: 'Grid Overlay'
+# 3. Toggle ON Grid Overlay -> switch ON
+- runFlow:
+    file: ../../../pages/measurement/toggleOption.yaml
+    env:
+      OPTION: 'Grid Overlay'
+- runFlow:
+    file: ../../../pages/measurement/assertOptionOn.yaml
+    env:
+      OPTION: 'Grid Overlay'
+# 4. Return to Target View
+- runFlow: ../../../pages/measurement/closeMeasurementMenu.yaml
+# 5. Grid overlay appears
+- runFlow: ../../../pages/grid/assertGridOverlayVisible.yaml
+- takeScreenshot: LONGSHOT-125_grid_on
+# Visual check: measurement grid drawn over the live feed

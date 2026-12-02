@@ -1,0 +1,88 @@
+# TC-TS-028: REMOVE in Review takes the current item out of the selection; Review moves on to the item left and the
+# picker shows one item selected.
+# Test data: ensureLongshot* pages capture the Longshot media this flow needs when it is missing (camera on its Wi-Fi).
+# Qase duplicates: LONGSHOT-270, LONGSHOT-304, LONGSHOT-372, LONGSHOT-417 (same case)
+appId: com.targetvision.longshot
+name: "LONGSHOT-236 Remove Current Item From Review"
+tags: [target-studio, review, p1, long-1744, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/targetStudio/ensureLongshotPhotos.yaml
+# Images filter: a video item plays by itself and hides the viewer's header until it ends.
+- runFlow:
+    file: ../../../pages/targetStudio/selectFilter.yaml
+    env:
+      FILTER: 'Images'
+- runFlow:
+    file: ../../../pages/targetStudio/openLongshotPreview.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/rememberPreviewName.yaml
+    env:
+      KEY: 'A'
+- runFlow: ../../../pages/targetStudio/closePreview.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/openLongshotPreview.yaml
+    env:
+      INDEX: 2
+- runFlow:
+    file: ../../../pages/targetStudio/rememberPreviewName.yaml
+    env:
+      KEY: 'B'
+- runFlow: ../../../pages/targetStudio/closePreview.yaml
+# 1. Two items selected
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 2
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 2
+# 2. Review on the first item
+- runFlow:
+    file: ../../../pages/targetStudio/openReview.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/assertReviewPosition.yaml
+    env:
+      POS: '1 of 2'
+      SOURCE: 'Longshot'
+- runFlow:
+    file: ../../../pages/targetStudio/assertReviewItem.yaml
+    env:
+      KEY: 'A'
+# 3. Remove it
+- runFlow: ../../../pages/targetStudio/tapRemove.yaml
+# 4. Review now holds only the other item
+- runFlow:
+    file: ../../../pages/targetStudio/assertReviewPosition.yaml
+    env:
+      POS: '1 of 1'
+      SOURCE: 'Longshot'
+- runFlow:
+    file: ../../../pages/targetStudio/assertReviewItem.yaml
+    env:
+      KEY: 'B'
+# 5. Back on the picker: count -1, the removed item is no longer selected
+- runFlow: ../../../pages/targetStudio/closeReview.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 1
+- runFlow:
+    file: ../../../pages/targetStudio/assertSourceBadge.yaml
+    env:
+      SOURCE: 'Longshot'
+      COUNT: 1
+- runFlow:
+    file: ../../../pages/targetStudio/openLongshotPreview.yaml
+    env:
+      INDEX: 1
+- runFlow: ../../../pages/targetStudio/assertPreviewItemNotSelected.yaml
+- runFlow: ../../../pages/targetStudio/closePreview.yaml

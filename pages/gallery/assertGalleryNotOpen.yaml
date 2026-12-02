@@ -1,0 +1,4 @@
+# The Gallery screen did NOT open. TODO(selector): same selector as assertGalleryOpen.yaml
+appId: com.targetvision.longshot
+---
+- assertNotVisible: '(?i)images'

@@ -1,0 +1,16 @@
+# Fixture: makes sure the Longshot tab has a video. If the Videos filter says "No videos yet", records a
+# short video on the camera stream (screen recording; Android asks "Start recording or casting" each time).
+appId: com.targetvision.longshot
+---
+- runFlow: openChoosing.yaml
+- runFlow:
+    file: selectFilter.yaml
+    env:
+      FILTER: 'Videos'
+- runFlow:
+    when:
+      visible: 'No videos yet'
+    commands:
+      - runFlow: ../common/openLiveTargetView.yaml
+      - runFlow: ../capture/recordShortVideo.yaml
+      - runFlow: openChoosing.yaml

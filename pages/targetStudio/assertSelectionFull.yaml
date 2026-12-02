@@ -1,0 +1,9 @@
+# 8 of 8: "Selection full. Remove one to add another." and the Phone gallery / Camera buttons stop
+# being tappable (they lose their clickable state).
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: assertSelectionCount.yaml
+    env:
+      COUNT: 8
+- assertVisible: 'Selection full. Remove one to add another.'

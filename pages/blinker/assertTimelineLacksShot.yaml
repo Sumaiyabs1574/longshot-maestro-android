@@ -1,0 +1,8 @@
+# The timeline of the open Blinker Shot Settings sheet does NOT hold what env SHOT describes. Not readable
+# by Maestro (see assertTimelineHasShot.yaml), so this is a screenshot check.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: assertShotTimeline.yaml
+    env:
+      LABEL: 'no ${SHOT}'

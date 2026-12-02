@@ -1,0 +1,19 @@
+# Qase case has no steps: derived from the title. While recording, shot markers can be placed and
+# undone, and the recording keeps running; the video is saved afterwards.
+appId: com.targetvision.longshot
+name: "LONGSHOT-171 User can perform supported actions during recording"
+tags: [target-view, live-capture, needs-camera, needs-longshot-wifi, no-qase-steps, visual-check]
+---
+- runFlow: ../../../pages/common/openTargetView.yaml
+- runFlow: ../../../pages/capture/startRecording.yaml
+# Place shot markers while recording
+- runFlow: ../../../pages/common/placeShotMarkers.yaml
+- runFlow: ../../../pages/capture/assertRecording.yaml
+# Undo one marker while recording
+- runFlow: ../../../pages/targetView/tapUndo.yaml
+- runFlow: ../../../pages/capture/assertRecording.yaml
+- takeScreenshot: LONGSHOT-171_during_recording
+# Visual check: 2 markers left, REC indicator still running.
+- runFlow: ../../../pages/capture/stopRecording.yaml
+- runFlow: ../../../pages/common/openGallery.yaml
+- runFlow: ../../../pages/gallery/assertGalleryNotEmpty.yaml

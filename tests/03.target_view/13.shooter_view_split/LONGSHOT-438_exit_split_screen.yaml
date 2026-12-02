@@ -1,0 +1,22 @@
+# TC-SCS-003: exit split view. Updated for LONG-1763: divider -> Action Menu -> "Close" (was "Close selfie" on the
+# panel's long-press menu). Closed = the stream toolbar back and a divider tap opening no menu (strict), plus a
+# screenshot of the plain feed.
+appId: com.targetvision.longshot
+name: "LONGSHOT-438 Exit split screen"
+tags: [target-view, shooter-view-split, needs-camera, needs-longshot-wifi, needs-measure, visual-check]
+onFlowComplete:
+  - runFlow:
+      when:
+        true: ${output.splitOpen}
+      file: ../../../pages/shooterView/exitSplitScreen.yaml
+---
+- runFlow: ../../../pages/common/openTargetView.yaml
+- runFlow: ../../../pages/shooterView/enterSplitScreen.yaml
+# 1. Exit split view (Close)
+- runFlow: ../../../pages/shooterView/exitSplitScreen.yaml
+# 2. Split view is closed: plain live feed, toolbar back
+- runFlow: ../../../pages/shooterView/assertSplitScreenClosed.yaml
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'split closed, plain live feed'

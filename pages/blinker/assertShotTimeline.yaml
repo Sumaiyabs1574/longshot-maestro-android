@@ -1,0 +1,12 @@
+# The snapshot timeline of the open Blinker Shot Settings sheet. Each snapshot is a time ("15:54:52") over a
+# thumbnail, OLDEST on the left (app 5.4.5, 2026-11-10); none = "--:--:--" and an empty picture.
+# None of it is readable by Maestro (the sheet hides the UI tree), so this saves a screenshot to check by eye.
+# Optional env LABEL says what it must show (e.g. '3 snapshots, newest on the right').
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: panelLabel.js
+- runFlow:
+    file: ../common/visualCheck.yaml
+    env:
+      LABEL: 'timeline - ${output.panelLabel}'

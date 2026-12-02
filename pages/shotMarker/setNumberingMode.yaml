@@ -1,0 +1,10 @@
+# Opens the marker panel, picks numbering env: MODE ('Per Group' | 'Continuous'), closes the panel.
+# Also used in onFlowComplete to put the mode back.
+appId: com.targetvision.longshot
+---
+- runFlow: openMarkerPanel.yaml
+- runFlow:
+    file: selectNumbering.yaml
+    env:
+      MODE: '${MODE}'
+- runFlow: closeMarkerPanel.yaml

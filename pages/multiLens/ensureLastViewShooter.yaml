@@ -1,0 +1,26 @@
+# Makes Shooter View the last-used phone view (the camera button opens the last-used one and the app keeps it across
+# restarts, so a flow cannot know it otherwise). The views have no labels, but the split view Action Menu says
+# which one is open: "Switch to Shooter View" means Range View is open.
+# preview -> split view -> menu -> switch if needed -> Close, then restarts Target View for a clean start
+# (common/openTargetView.yaml restarts the app). Portrait.
+appId: com.targetvision.longshot
+---
+- runFlow: openPreview.yaml
+- runFlow:
+    file: tapPreviewAction.yaml
+    env:
+      ACTION: 'split'
+- runFlow: openActionMenu.yaml
+- runFlow:
+    when:
+      visible: 'Switch to Shooter View'
+    commands:
+      - tapOn: 'Switch to Shooter View'
+      - waitForAnimationToEnd:
+          timeout: 2500
+      - runFlow: openActionMenu.yaml
+- assertVisible: 'Switch to Range View'
+- tapOn: 'Close'
+- waitForAnimationToEnd:
+    timeout: 2000
+- runFlow: ../common/openTargetView.yaml

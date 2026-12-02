@@ -1,0 +1,9 @@
+# The Group Size value differs from the one saved by saveCardValue.yaml.
+# Same reading as ../measurement/assertCardValueChanged.yaml.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: ../measurement/assertCardValueChanged.yaml
+    env:
+      OPTION: 'Group Size'
+      VAR: 'cardValueBefore'

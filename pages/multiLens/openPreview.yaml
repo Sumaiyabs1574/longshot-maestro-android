@@ -1,0 +1,23 @@
+# Opens the floating phone-view preview: camera button, then accepts the Android camera permission dialog if
+# it shows. The preview has no label, so this saves a screenshot (<flow>_check<n>_preview open) and never fails
+# by itself; flows prove the preview with a pixel compare or the split view Action Menu.
+# env: ORIENT, AT (camera button point when the preview was moved) - see tapCameraButton.yaml
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: tapCameraButton.yaml
+    env:
+      ORIENT: "${typeof ORIENT !== 'undefined' ? ORIENT : 'portrait'}"
+      AT: "${typeof AT !== 'undefined' ? AT : ''}"
+- runFlow:
+    when:
+      visible: '(?i).*take pictures and record video.*'
+    file: ../capture/allowCameraPermission.yaml
+- extendedWaitUntil:
+    visible: 'longshot-maestro-wait-marker-never-shown'
+    timeout: 2500
+    optional: true
+- runFlow:
+    file: ../common/visualCheck.yaml
+    env:
+      LABEL: 'preview open'

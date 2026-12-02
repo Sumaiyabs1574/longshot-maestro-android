@@ -1,0 +1,6 @@
+# TODO(selector): status text / green dot id of an online camera tile.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '(?i).*(online|connected).*'
+    timeout: 30000

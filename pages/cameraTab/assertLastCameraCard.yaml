@@ -1,0 +1,8 @@
+# Last connected camera card replaces the generic card. Pass the name with env: CAMERA_NAME
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '${CAMERA_NAME}'
+    timeout: 15000
+- assertNotVisible: 'Longshot Cameras'
+- assertNotVisible: 'How to connect'

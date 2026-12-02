@@ -1,0 +1,58 @@
+# Target View -> camera button -> preview -> split view, proved with the Action Menu.
+# The phone pane ends on Shooter View (switched back if the last-used view was Range View), unless
+# env PHONE_VIEW (optional): 'range' switches the phone pane to Range View; 'both' adds the second phone view
+# ("Add Range View" / "Add Shooter View" - FAILS on a phone that cannot run two cameras). env ORIENT.
+# Leaves the menu closed and output.splitOpen = true.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: openPreview.yaml
+    env:
+      ORIENT: "${typeof ORIENT !== 'undefined' ? ORIENT : 'portrait'}"
+- runFlow:
+    file: tapPreviewAction.yaml
+    env:
+      ACTION: 'split'
+      ORIENT: "${typeof ORIENT !== 'undefined' ? ORIENT : 'portrait'}"
+- runScript:
+    file: ../shooterView/splitState.js
+    env:
+      OPEN: 'true'
+- runFlow:
+    file: openActionMenu.yaml
+    env:
+      ORIENT: "${typeof ORIENT !== 'undefined' ? ORIENT : 'portrait'}"
+- runFlow:
+    when:
+      true: ${typeof PHONE_VIEW === 'undefined' || String(PHONE_VIEW) != 'range'}
+      visible: 'Switch to Shooter View'
+    commands:
+      - tapOn: 'Switch to Shooter View'
+      - waitForAnimationToEnd:
+          timeout: 2500
+      - runFlow:
+          file: openActionMenu.yaml
+          env:
+            ORIENT: "${typeof ORIENT !== 'undefined' ? ORIENT : 'portrait'}"
+- runFlow:
+    when:
+      true: ${typeof PHONE_VIEW !== 'undefined' && String(PHONE_VIEW) == 'range'}
+    commands:
+      - tapOn: 'Switch to Range View'
+      - waitForAnimationToEnd:
+          timeout: 2500
+- runFlow:
+    when:
+      true: ${typeof PHONE_VIEW !== 'undefined' && String(PHONE_VIEW) == 'both'}
+    commands:
+      - assertVisible:
+          text: 'Add Range View|Add Shooter View'
+      - tapOn: 'Add Range View|Add Shooter View'
+      - waitForAnimationToEnd:
+          timeout: 3000
+- runFlow:
+    when:
+      true: ${typeof PHONE_VIEW === 'undefined' || (String(PHONE_VIEW) != 'range' && String(PHONE_VIEW) != 'both')}
+    file: closeActionMenu.yaml
+    env:
+      ORIENT: "${typeof ORIENT !== 'undefined' ? ORIENT : 'portrait'}"

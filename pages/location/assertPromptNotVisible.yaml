@@ -1,0 +1,3 @@
+appId: com.targetvision.longshot
+---
+- assertNotVisible: '(?i).*access this device.s location.*'

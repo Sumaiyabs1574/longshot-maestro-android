@@ -1,0 +1,8 @@
+# Taps the target centre to place the Point of Aim (PoA). Pass env: POINT
+# VERIFY: if the wizard needs a "Next" / "Set PoA" tap first, add it here.
+appId: com.targetvision.longshot
+---
+- tapOn:
+    point: '${POINT}'
+- waitForAnimationToEnd:
+    timeout: 2000

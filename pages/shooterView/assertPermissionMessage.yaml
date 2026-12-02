@@ -1,0 +1,9 @@
+# In-app message shown when the camera permission is denied. On app 5.4.5 (seen 2026-11-10) it is an orange
+# banner under the toolbar: "Camera permission denied" with "Open Settings" and an X; the Shooter View tile shows
+# a camera icon instead of a picture.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '(?i)camera permission denied'
+    timeout: 10000
+- assertVisible: 'Open Settings'

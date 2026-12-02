@@ -1,0 +1,33 @@
+# LONGSHOT-690 (LONG-1763): PARTIAL: only step 1 (whole picture with dark bars, not cropped) is automated, for both cameras. Maestro has
+# no pinch gesture, so the zoom (up to 5x), pan and Target View zoom steps stay manual in Qase.
+# Tap points: pages/multiLens/mlPoint.js - worked out from the Figma, NOT measured on the phone yet (tag
+# needs-measure). Readable checks: the Action Menu items are text, so the menu proves split view and which phone
+# view is open; panes and the preview have no labels, so they are checked with pixel compares (pixelcheck.bat
+# must run) and screenshots.
+appId: com.targetvision.longshot
+name: 'LONGSHOT-690 Phone view in split view zooms up to 5x and pans; full picture with dark bars'
+tags: [multi-lens-view, long-1763, split-view, zoom, visual-check, partial-manual, needs-camera, needs-longshot-wifi, needs-measure]
+onFlowComplete:
+  - runFlow:
+      when:
+        true: ${output.splitOpen}
+      file: ../../../pages/multiLens/closeSplitView.yaml
+---
+- runFlow: ../../../pages/multiLens/startTargetViewShooter.yaml
+- runFlow:
+    file: ../../../pages/multiLens/openSplitView.yaml
+# 1. Whole camera picture with dark bars, not cropped
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'Shooter View pane: whole picture with dark bars, not cropped'
+# 7. Same for Range View
+- runFlow:
+    file: ../../../pages/multiLens/chooseAction.yaml
+    env:
+      ITEM: 'Switch to Range View'
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'Range View pane: whole picture with dark bars, not cropped'
+- runFlow: ../../../pages/multiLens/closeSplitView.yaml

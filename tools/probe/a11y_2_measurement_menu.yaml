@@ -1,0 +1,5 @@
+# Probe for the LONG-1777 accessibility build: Measurement Active with 3 shots, MEASUREMENT menu left open.
+appId: com.targetvision.longshot
+---
+- runFlow: ../../pages/common/openTargetViewWithMeasurementAndShots.yaml
+- runFlow: ../../pages/measurement/openMeasurementMenu.yaml

@@ -1,0 +1,31 @@
+# Opens the Gallery from the app's bottom navigation.
+# From the camera list (OPEN / SCAN shown): Gallery in the bottom navigation - portrait 50%,94%, landscape
+# 49%,86% (centred bar; ../common/layoutPoint.js NAME galleryTab, optional env LAYOUT).
+# From a camera stream (Frame Correction shown): the gallery icon of the stream's bottom bar (portrait
+# 73%,96%); note it opens the stream's own "Gallery" page, which lists no captures on app 5.4.5 - use
+# common/openGallery.yaml (relaunch -> camera list) to check saved media.
+# Off the camera Wi-Fi the camera list has no OPEN / SCAN, but the "Target Studio" card is always on it
+# (LONGSHOT-78 on "BS23 - Guest", 2026-11-10), so that also counts as the camera list.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: 'Frame Correction|OPEN|SCAN|Target Studio'
+    timeout: 30000
+- runFlow:
+    when:
+      visible: 'Frame Correction'
+    commands:
+      - tapOn:
+          point: '73%,96%'
+- runFlow:
+    when:
+      visible: 'OPEN|SCAN|Target Studio'
+    commands:
+      - runScript:
+          file: ../common/layoutPoint.js
+          env:
+            NAME: 'galleryTab'
+      - tapOn:
+          point: '${output.layoutPoint}'
+- waitForAnimationToEnd:
+    timeout: 2000

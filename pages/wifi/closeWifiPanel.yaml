@@ -1,0 +1,16 @@
+# Closes the Android Wi-Fi panel if it is open: the "Wi-Fi" sheet with On, Current network, Available networks
+# and "Details | Done", which opens when the Wi-Fi row on the Camera tab is tapped (LONGSHOT-23, WIFI-5).
+# It stays on top of EVERY app, even after launchApp with stopApp, so a flow that leaves it open breaks the
+# next ones (seen 2026-11-10: LONGSHOT-156 found it on top of Longshot and of Settings, no "Connections").
+# Takes ~7 s when the panel is not open (Maestro waits before deciding "not visible"): use only where needed.
+appId: com.android.settings
+---
+- runFlow:
+    when:
+      visible: 'Details'
+    commands:
+      - tapOn:
+          text: 'Done'
+          optional: true
+      - waitForAnimationToEnd:
+          timeout: 2000

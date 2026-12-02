@@ -1,0 +1,10 @@
+# Taps a control of the open Blinker Shot Settings sheet by position. Env NAME (+ VALUE / INDEX, COUNT):
+# see blinkerPanelPoint.js. Example: NAME 'duration' VALUE '5'; NAME 'infinite'; NAME 'snapshot' INDEX '1' COUNT '3'.
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: blinkerPanelPoint.js
+- tapOn:
+    point: '${output.blinkerPanelPoint}'
+- waitForAnimationToEnd:
+    timeout: 1500

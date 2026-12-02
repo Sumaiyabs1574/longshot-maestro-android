@@ -1,0 +1,12 @@
+# Removes Phone item env: INDEX (1 = first) with the x on its tile (top right, no label; 3 per row).
+# Removes it from Target Studio only; the phone's own photo stays on the device.
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: phonePoints.js
+    env:
+      INDEX: '${INDEX}'
+- tapOn:
+    point: '${output.tsPoint}'
+- waitForAnimationToEnd:
+    timeout: 1500

@@ -1,0 +1,13 @@
+# Switch camera on the floating preview (Shooter View <-> Range View). env: ORIENT, AT.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: tapPreviewAction.yaml
+    env:
+      ACTION: 'switch'
+      ORIENT: "${typeof ORIENT !== 'undefined' ? ORIENT : 'portrait'}"
+      AT: "${typeof AT !== 'undefined' ? AT : ''}"
+- extendedWaitUntil:
+    visible: 'longshot-maestro-wait-marker-never-shown'
+    timeout: 1500
+    optional: true

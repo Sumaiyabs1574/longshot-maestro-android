@@ -1,0 +1,20 @@
+# Fixture: makes sure the Longshot tab has a favorite. If the Favorites filter says "No favorites yet",
+# marks the newest item as favorite in the app Gallery (long-press to select, star in the header).
+appId: com.targetvision.longshot
+---
+- runFlow: openChoosing.yaml
+- runFlow:
+    file: selectFilter.yaml
+    env:
+      FILTER: 'Favorites'
+- runFlow:
+    when:
+      visible: 'No favorites yet'
+    commands:
+      - runFlow: ../common/openGallery.yaml
+      - runFlow:
+          file: ../gallery/selectMediaItem.yaml
+          env:
+            POINT: '17%,30%'
+      - runFlow: ../gallery/tapFavorite.yaml
+      - runFlow: openChoosing.yaml

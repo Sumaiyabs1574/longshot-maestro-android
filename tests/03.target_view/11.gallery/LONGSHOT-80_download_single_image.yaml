@@ -1,0 +1,20 @@
+# Downloading one selected image saves it to the phone gallery: "Saved to gallery" shows and the selection clears.
+appId: com.targetvision.longshot
+name: "LONGSHOT-80 Download single image"
+tags: [target-view, gallery, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/gallery/openGalleryWithMedia.yaml
+# 1. Select the newest image -> "1 selected"
+- runFlow:
+    file: ../../../pages/gallery/selectMediaItem.yaml
+    env:
+      POINT: '17%,30%'
+- extendedWaitUntil:
+    visible: '1 selected'
+    timeout: 5000
+# 2. Tap Download -> "Saved to gallery", selection cleared
+- runFlow: ../../../pages/gallery/tapDownload.yaml
+- takeScreenshot: LONGSHOT-80_saved
+- runFlow: ../../../pages/gallery/assertSavedToGallery.yaml
+# 3. Still in the Gallery
+- runFlow: ../../../pages/gallery/assertGalleryOpen.yaml

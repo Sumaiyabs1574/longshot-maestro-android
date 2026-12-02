@@ -1,0 +1,48 @@
+# Per-camera settings: back on Target 1 the Blinker blinks Target 1's snapshots.
+# The Blinker compares SNAPSHOTS, one per Blinker tap (shot markers are not snapshots unless Capture on Mark
+# is ON), so the "shots" of the Qase case are Blinker taps here (pages/blinker/takeSnapshots.yaml). With fewer
+# than 2 snapshots a tap shows a banner and does not blink: that is the readable proof of each camera's count.
+# That it blinks at once proves Target 1 kept its snapshots; that no Target 2 picture appears is a
+# screenshot taken while it blinks.
+# Target 1 / Target 2 of the Qase case = the first / second camera of the bench (output.CAMERA_1 / CAMERA_2 in
+# pages/common/cameras.js); the flow opens the first by name, and the CAMERAS panel on the feed switches by
+# position (first / second). Switching with the CAMERAS panel shows no "Resume Previous
+# Session?" prompt (only opening a camera from the Camera tab does), so each camera simply keeps its own values.
+appId: com.targetvision.longshot
+name: "MC-58 Blinker compares only shots of the active camera"
+tags: [multi-camera, per-camera-settings, blinker, needs-camera, needs-longshot-wifi, needs-2-cameras, visual-check]
+env:
+  CAMERAS: '2'
+---
+- runScript: ../../../pages/common/cameras.js
+- runFlow: ../../../pages/multiCamera/openMultiCameraTab.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/openCameraByName.yaml
+    env:
+      CAMERA_NAME: '${output.CAMERA_1}'
+# 1. 3 snapshots on Target 1, switch to Target 2, 2 snapshots
+- runFlow:
+    file: ../../../pages/blinker/takeSnapshots.yaml
+    env:
+      COUNT: '3'
+- runFlow:
+    file: ../../../pages/feedDisplay/switchCamera.yaml
+    env:
+      TO: 'second'
+- runFlow:
+    file: ../../../pages/blinker/takeSnapshots.yaml
+    env:
+      COUNT: '2'
+# 2. Switch back to Target 1, tap the Blinker -> blinking starts
+- runFlow:
+    file: ../../../pages/feedDisplay/switchCamera.yaml
+    env:
+      TO: 'first'
+- runFlow: ../../../pages/blinker/tapBlinkerIcon.yaml
+- runFlow: ../../../pages/blinker/assertBlinking.yaml
+# 3. Watch the blink -> only Target 1 pictures against the Target 1 feed
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'blinking only Target 1 pictures no Target 2 image'
+- runFlow: ../../../pages/blinker/stopBlinking.yaml

@@ -1,0 +1,6 @@
+# Start point for Multi-Lens View flows: Target View open in portrait, no preview open, last-used phone view =
+# Shooter View. (The preview's saved place is put back by the flows that move it: movePreviewBack.yaml.)
+appId: com.targetvision.longshot
+---
+- runFlow: ../common/openTargetView.yaml
+- runFlow: ensureLastViewShooter.yaml

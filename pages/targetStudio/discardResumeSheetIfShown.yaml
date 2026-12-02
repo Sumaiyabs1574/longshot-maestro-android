@@ -1,0 +1,8 @@
+# Answers a "Resume today's session?" sheet with START NEW when it is shown; ends on Choosing.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    when:
+      visible: 'RESUME'
+    file: tapStartNew.yaml
+- runFlow: assertChoosingOpen.yaml

@@ -1,0 +1,14 @@
+# Remembers the value of the tool env: TOOL (its button reads "<value>, <tool>", see selectTool.yaml).
+# Read back by assertSliderValue.yaml. TOOL may carry a suffix used only as the key
+# (e.g. 'Straighten max'); the tool name is the part before " max"/" min".
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: toolName.js
+    env:
+      KEY: '${TOOL}'
+- copyTextFrom: '(?s)[^,]*, ${output.toolName}.*'
+- runScript:
+    file: rememberValue.js
+    env:
+      KEY: '${TOOL}'

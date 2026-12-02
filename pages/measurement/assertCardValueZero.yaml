@@ -1,0 +1,9 @@
+# The values of env: OPTION ('Group Size' | 'Group W/H' | 'Adjustment to Zero') in the Group Shot
+# Marker Card are 0 (or a dash "-" / "–"). The row is found by its units (see cardRowRegex.js).
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: cardRowRegex.js
+- extendedWaitUntil:
+    visible: '${output.cardZeroRe}'
+    timeout: 10000

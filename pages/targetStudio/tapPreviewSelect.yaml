@@ -1,0 +1,10 @@
+# SELECT / DESELECT in Browse Preview (toggles the current item).
+# Waits up to 30 s first: on a video item the buttons are hidden while the video plays (see assertPreviewOpen.yaml).
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: 'SELECT|DESELECT'
+    timeout: 30000
+- tapOn: 'SELECT|DESELECT'
+- waitForAnimationToEnd:
+    timeout: 1500

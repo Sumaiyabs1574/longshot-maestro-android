@@ -1,0 +1,19 @@
+# TC-TS-004: Images filter shows images only: no video tile (videos carry a duration label) in the grid.
+# Test data: ensureLongshot* pages capture the Longshot media this flow needs when it is missing (camera on its Wi-Fi).
+appId: com.targetvision.longshot
+name: "LONGSHOT-393 Filter Longshot Images"
+tags: [target-studio, choosing, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/targetStudio/ensureLongshotVideo.yaml
+- runFlow: ../../../pages/targetStudio/ensureLongshotPhotos.yaml
+# 1. Open Choosing
+- runFlow: ../../../pages/targetStudio/openChoosing.yaml
+# 2. Tap Images -> active
+- runFlow:
+    file: ../../../pages/targetStudio/selectFilter.yaml
+    env:
+      FILTER: 'Images'
+# 3. Only images are listed
+- runFlow: ../../../pages/targetStudio/assertLongshotHasMedia.yaml
+# 4. Video items are excluded
+- runFlow: ../../../pages/targetStudio/assertNoVideoTiles.yaml

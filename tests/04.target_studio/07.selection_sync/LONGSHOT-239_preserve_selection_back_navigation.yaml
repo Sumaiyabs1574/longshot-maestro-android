@@ -1,0 +1,60 @@
+# TC-TS-031: Going to another Target Studio view and back keeps the selection and its order.
+# Test data: ensureLongshot* pages capture the Longshot media this flow needs when it is missing (camera on its Wi-Fi).
+# Qase duplicates: LONGSHOT-273, LONGSHOT-307, LONGSHOT-375, LONGSHOT-420 (same case)
+appId: com.targetvision.longshot
+name: "LONGSHOT-239 Preserve Selection on Back Navigation"
+tags: [target-studio, selection-sync, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/targetStudio/ensureLongshotPhotos.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/openLongshotPreview.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/rememberPreviewName.yaml
+    env:
+      KEY: 'A'
+- runFlow: ../../../pages/targetStudio/closePreview.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/openLongshotPreview.yaml
+    env:
+      INDEX: 2
+- runFlow:
+    file: ../../../pages/targetStudio/rememberPreviewName.yaml
+    env:
+      KEY: 'B'
+- runFlow: ../../../pages/targetStudio/closePreview.yaml
+# 1. Select several items
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 2
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 2
+# 2. Another Target Studio view
+- runFlow:
+    file: ../../../pages/targetStudio/openLongshotPreview.yaml
+    env:
+      INDEX: 3
+# 3. Back
+- runFlow: ../../../pages/targetStudio/closePreview.yaml
+# 4. Still selected
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 2
+# 5. Order unchanged (session lists A before B)
+- runFlow: ../../../pages/targetStudio/leaveToHome.yaml
+- runFlow: ../../../pages/targetStudio/tapTargetStudioStart.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/assertResumeOrder.yaml
+    env:
+      FIRST: 'A'
+      SECOND: 'B'
+- runFlow: ../../../pages/targetStudio/tapStartNew.yaml

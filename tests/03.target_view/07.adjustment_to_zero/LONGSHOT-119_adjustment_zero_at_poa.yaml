@@ -1,0 +1,31 @@
+# Shots placed exactly on the PoA (50%,50%, set by pages/common/setupMeasurement.yaml) -> adjustment shows 0.
+# VERIFY: a tap on the PoA must place a shot, not grab the PoA marker.
+appId: com.targetvision.longshot
+name: "LONGSHOT-119 Adjustment values show zero when shots align with PoA"
+tags: [target-view, adjustment-to-zero, needs-camera, needs-longshot-wifi, visual-check]
+---
+- runFlow: ../../../pages/common/openTargetViewWithMeasurement.yaml
+# 1. Point of Aim is set -> PoA visible
+- takeScreenshot: LONGSHOT-119_poa
+# Visual check: PoA marker in the centre of the feed
+# 2. Place shot markers exactly at the PoA
+- runFlow:
+    file: ../../../pages/targetView/placeShotMarker.yaml
+    env:
+      POINT: '50%,50%'
+- runFlow:
+    file: ../../../pages/targetView/placeShotMarker.yaml
+    env:
+      POINT: '50%,50%'
+- runFlow:
+    file: ../../../pages/targetView/placeShotMarker.yaml
+    env:
+      POINT: '50%,50%'
+# 3. Horizontal and vertical adjustment show 0
+- runFlow:
+    file: ../../../pages/measurement/assertCardValueZero.yaml
+    env:
+      OPTION: 'Adjustment to Zero'
+# 4. Formatting
+- takeScreenshot: LONGSHOT-119_zero_adjustment
+# Visual check: both values read 0 clearly (no "-0", no direction arrow)

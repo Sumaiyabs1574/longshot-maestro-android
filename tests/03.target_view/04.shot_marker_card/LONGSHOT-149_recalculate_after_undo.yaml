@@ -1,0 +1,29 @@
+# 4 shots; Undo removes one and the card's Group Size value is recalculated.
+# Shots are counted on the group's card ("<shots>\nG1 ..."); the Group Size value is read by its units.
+appId: com.targetvision.longshot
+name: "LONGSHOT-149 Measurements recalculated after undo"
+tags: [target-view, shot-marker-card, needs-camera, needs-longshot-wifi, visual-check]
+---
+- runFlow: ../../../pages/common/openTargetViewWithMeasurementAndShots.yaml
+- runFlow:
+    file: ../../../pages/targetView/placeShotMarker.yaml
+    env:
+      POINT: '40%,62%'
+- runFlow: ../../../pages/shotMarkerCard/expandCardIfCollapsed.yaml
+- runFlow:
+    file: ../../../pages/targetView/assertGroupShots.yaml
+    env:
+      GROUP: 'G1'
+      SHOTS: '4'
+- runFlow: ../../../pages/shotMarkerCard/saveCardValue.yaml
+# 1. Perform Undo Shot Marker -> one shot removed
+- runFlow: ../../../pages/targetView/tapUndo.yaml
+- runFlow:
+    file: ../../../pages/targetView/assertGroupShots.yaml
+    env:
+      GROUP: 'G1'
+      SHOTS: '3'
+# 2. Observe remaining measurements -> recalculated
+- runFlow: ../../../pages/shotMarkerCard/assertCardValueChanged.yaml
+- takeScreenshot: LONGSHOT-149_after_undo
+# Visual check: values match the 3 remaining shots (smaller group than with the 4th shot); marker 4 is gone.

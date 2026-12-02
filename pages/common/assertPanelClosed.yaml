@@ -1,0 +1,11 @@
+# A sheet or panel over the stream has closed: its title (env TITLE, a regex, see assertPanelOpen.yaml) is
+# gone from the tree within 3 s and the stream toolbar ("Frame Correction") is readable.
+# On builds without labels the title never shows, so only the toolbar check matters there.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    notVisible: '${TITLE}'
+    timeout: 3000
+- extendedWaitUntil:
+    visible: 'Frame Correction'
+    timeout: 10000

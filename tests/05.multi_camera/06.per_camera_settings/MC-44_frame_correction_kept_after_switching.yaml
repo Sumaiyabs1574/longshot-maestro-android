@@ -1,0 +1,40 @@
+# Per-camera settings: Target 1's Frame Correction is still there after switching to Target 2 and back.
+# Straighten and Vertical perspective are read from the tool buttons; the crop frame is a screenshot check.
+# Target 1 / Target 2 of the Qase case = the first / second camera of the bench (output.CAMERA_1 / CAMERA_2 in
+# pages/common/cameras.js); the flow opens the first by name, and the CAMERAS panel on the feed switches by
+# position (first / second). Switching with the CAMERAS panel shows no "Resume Previous
+# Session?" prompt (only opening a camera from the Camera tab does), so each camera simply keeps its own values.
+appId: com.targetvision.longshot
+name: "MC-44 Frame Correction of a camera is kept after switching away and back"
+tags: [multi-camera, per-camera-settings, frame-correction, needs-camera, needs-longshot-wifi, needs-2-cameras, visual-check]
+env:
+  CAMERAS: '2'
+---
+- runScript: ../../../pages/common/cameras.js
+- runFlow: ../../../pages/multiCamera/openMultiCameraTab.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/openCameraByName.yaml
+    env:
+      CAMERA_NAME: '${output.CAMERA_1}'
+# 1. Straighten, Vertical perspective and Crop on Target 1, CONFIRM -> applied to Target 1
+- runFlow:
+    file: ../../../pages/multiCamera/applyCameraCorrection.yaml
+    env:
+      KEY: 'T1'
+      DIRECTION: 'plus'
+      CROP: 'yes'
+# 2. Switch to Target 2, then back to Target 1 -> Target 1 feed
+- runFlow:
+    file: ../../../pages/feedDisplay/switchCamera.yaml
+    env:
+      TO: 'second'
+- runFlow:
+    file: ../../../pages/feedDisplay/switchCamera.yaml
+    env:
+      TO: 'first'
+# 3. Frame Correction on Target 1 -> the values of step 1
+- runFlow:
+    file: ../../../pages/multiCamera/assertCameraCorrection.yaml
+    env:
+      KEY: 'T1'
+      LABEL: 'Target 1 crop top-left moved in as set'

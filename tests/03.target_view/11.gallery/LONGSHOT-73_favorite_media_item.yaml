@@ -1,0 +1,29 @@
+# Favorite an item: it shows in Favorites and keeps the favorite icon on its original tab.
+# The item stays a favorite (it is the image this flow just captured).
+appId: com.targetvision.longshot
+name: "LONGSHOT-73 Favorite media item"
+tags: [target-view, gallery, needs-camera, needs-longshot-wifi, visual-check]
+---
+- runFlow: ../../../pages/gallery/openGalleryWithMedia.yaml
+# 1. Select a media item -> highlighted
+- runFlow:
+    file: ../../../pages/gallery/selectMediaItem.yaml
+    env:
+      POINT: '17%,30%'
+# 2. Tap Favorite -> marked as favorite
+- runFlow: ../../../pages/gallery/tapFavorite.yaml
+# 3. Favorites tab -> item appears
+- runFlow:
+    file: ../../../pages/gallery/selectGalleryTab.yaml
+    env:
+      TAB: 'Favorites'
+- runFlow: ../../../pages/gallery/assertGalleryNotEmpty.yaml
+- takeScreenshot: LONGSHOT-73_favorites
+# Visual check: the image just captured is listed in Favorites.
+# 4. Back to the original tab -> favorite icon still on the item
+- runFlow:
+    file: ../../../pages/gallery/selectGalleryTab.yaml
+    env:
+      TAB: 'Images'
+- takeScreenshot: LONGSHOT-73_images_icon
+# Visual check: the first thumbnail shows the favorite (heart/star) icon.

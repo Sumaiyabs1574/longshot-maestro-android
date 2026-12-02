@@ -1,0 +1,22 @@
+# Selects one Frame Correction tool. Pass env: TOOL = 'Straighten' | 'Vertical perspective' |
+# 'Horizontal perspective' | 'Crop'. Crop has no button in the app (handles are always active),
+# so 'Crop' does nothing.
+# Tool buttons read "<value>, <tool>", with the value repeated on a second line when the tool has a
+# value but is not selected (e.g. "+5°, Straighten\n+5°"); the pattern accepts both.
+# The buttons are toggles (tapping the active one switches it off and disables the ruler),
+# so we only tap when the tool is not already selected.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    when:
+      true: ${TOOL != 'Crop'}
+    commands:
+      - runFlow:
+          when:
+            notVisible:
+              text: '(?s)[^,]*, ${TOOL}.*'
+              selected: true
+          commands:
+            - tapOn: '(?s)[^,]*, ${TOOL}.*'
+            - waitForAnimationToEnd:
+                timeout: 2000

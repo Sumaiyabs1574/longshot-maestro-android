@@ -1,0 +1,9 @@
+# Expands the second docked card (a collapsed chip under the expanded first card, e.g. "3  G1" under the
+# active group's card) by tapping it; it opens below the first card (app 5.4.5, SM-A135F portrait).
+# Tapped by position: the chip is at 90 %,33 % while the first card is expanded with its note folded.
+appId: com.targetvision.longshot
+---
+- tapOn:
+    point: '90%,33%'
+- waitForAnimationToEnd:
+    timeout: 2000

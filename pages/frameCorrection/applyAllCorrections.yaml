@@ -1,0 +1,38 @@
+# Applies a Straighten (+), a Vertical perspective (+) and a crop (top-left corner in),
+# remembering both ruler values so assertCorrectionsPreserved.yaml can check them later.
+# Optional env: LAYOUT = 'landscape'.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: selectTool.yaml
+    env:
+      TOOL: 'Straighten'
+- runFlow:
+    file: dragSlider.yaml
+    env:
+      DIRECTION: 'plus'
+- runFlow:
+    file: rememberSliderValue.yaml
+    env:
+      TOOL: 'Straighten'
+- runFlow:
+    file: selectTool.yaml
+    env:
+      TOOL: 'Vertical perspective'
+- runFlow:
+    file: dragSlider.yaml
+    env:
+      DIRECTION: 'plus'
+- runFlow:
+    file: rememberSliderValue.yaml
+    env:
+      TOOL: 'Vertical perspective'
+- runFlow:
+    file: selectTool.yaml
+    env:
+      TOOL: 'Crop'
+- runFlow:
+    file: dragCropHandle.yaml
+    env:
+      HANDLE: 'topLeft'
+      MOVE: 'in'

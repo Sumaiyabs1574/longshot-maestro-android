@@ -1,0 +1,7 @@
+# Not blinking: the stream toolbar ("Frame Correction") is shown (see assertBlinking.yaml).
+# A single Blinker tap with fewer than 2 snapshots shows a banner and does NOT blink, so this also checks that.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: 'Frame Correction'
+    timeout: 5000

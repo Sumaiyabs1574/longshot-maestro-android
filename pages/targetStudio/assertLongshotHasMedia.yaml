@@ -1,0 +1,8 @@
+# The Longshot grid lists media: items are grouped under a date header ("Today", or a date).
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible:
+      text: 'Today|Yesterday|[A-Z][a-z]+ [0-9]{1,2}(, [0-9]{4})?|[0-9]{1,2} [A-Z][a-z]+( [0-9]{4})?'
+      below: '(?s)All\nTab 1 of 4'
+    timeout: 10000

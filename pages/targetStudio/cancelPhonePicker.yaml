@@ -1,0 +1,6 @@
+# Closes the Photo Picker without adding anything (Back closes the picker sheet).
+# VERIFY: the picker has no Cancel button on this phone; Back is the system way to dismiss it.
+appId: com.targetvision.longshot
+---
+- pressKey: Back
+- runFlow: assertChoosingOpen.yaml

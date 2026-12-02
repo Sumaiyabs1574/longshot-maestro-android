@@ -1,0 +1,12 @@
+# Capturing with full/unavailable storage shows a storage error.
+# Precondition is MANUAL: fill the phone storage before running, free it afterwards.
+appId: com.targetvision.longshot
+name: "LONGSHOT-66 Storage unavailable handling"
+tags: [target-view, live-capture, needs-camera, needs-longshot-wifi, manual-step]
+---
+# MANUAL: fill the device storage (or make it unavailable) -> almost no free space left
+- runFlow: ../../../pages/common/openTargetView.yaml
+# 1. Tap Capture Image
+- runFlow: ../../../pages/capture/tapCapture.yaml
+# 2. Storage error message is displayed
+- runFlow: ../../../pages/capture/assertStorageError.yaml

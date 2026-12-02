@@ -1,0 +1,89 @@
+# Two groups (Red, Blue) in Per Group, then Continuous + new marker, then Per Group + new marker.
+# Continuous: all 7 markers numbered 1..7. Back to Per Group: Red 1-3, Blue 1-5.
+# Group sizes are checked on the Shot Marker Cards (Red = G1, Blue = G2: groups are numbered in the order
+# they are created); the numbers on the markers are not readable, so those checks are screenshots.
+# Colour and numbering are put back at the end. All markers are placed inside the photo (y 39-64%).
+appId: com.targetvision.longshot
+name: "LONGSHOT-189 Numbering after switching between modes"
+tags: [target-view, shot-marker, needs-camera, needs-longshot-wifi, visual-check]
+onFlowComplete:
+  - runFlow: ../../../pages/shotMarker/restoreMarkerDefaults.yaml
+---
+- runFlow: ../../../pages/common/openTargetViewWithMeasurement.yaml
+# 1. Create markers using Per Group (two groups of 3)
+- runFlow:
+    file: ../../../pages/shotMarker/setNumberingMode.yaml
+    env:
+      MODE: 'Per Group'
+- runFlow: ../../../pages/shotMarker/createTwoGroups.yaml
+- runFlow:
+    file: ../../../pages/targetView/assertGroupShots.yaml
+    env:
+      GROUP: 'G1'
+      SHOTS: '3'
+- runFlow:
+    file: ../../../pages/targetView/assertGroupShots.yaml
+    env:
+      GROUP: 'G2'
+      SHOTS: '3'
+- runFlow:
+    file: ../../../pages/shotMarker/assertMarkerNumberTwice.yaml
+    env:
+      NUMBER: '3'
+# 2. Change to Continuous
+- runFlow:
+    file: ../../../pages/shotMarker/setNumberingMode.yaml
+    env:
+      MODE: 'Continuous'
+# 3. Add new markers -> continue the overall sequence
+- runFlow:
+    file: ../../../pages/targetView/placeShotMarker.yaml
+    env:
+      POINT: '37%,57%'
+- runFlow:
+    file: ../../../pages/targetView/assertGroupShots.yaml
+    env:
+      GROUP: 'G2'
+      SHOTS: '4'
+- runFlow:
+    file: ../../../pages/shotMarker/assertMarkerNumber.yaml
+    env:
+      NUMBER: '7'
+- runFlow:
+    file: ../../../pages/shotMarker/assertMarkerNumberOnce.yaml
+    env:
+      NUMBER: '1'
+# 4. Switch back to Per Group
+- runFlow:
+    file: ../../../pages/shotMarker/setNumberingMode.yaml
+    env:
+      MODE: 'Per Group'
+# 5. Add more markers -> existing and new numbers follow Per Group, no unexpected renumbering
+- runFlow:
+    file: ../../../pages/targetView/placeShotMarker.yaml
+    env:
+      POINT: '24%,56%'
+- runFlow:
+    file: ../../../pages/targetView/assertGroupShots.yaml
+    env:
+      GROUP: 'G2'
+      SHOTS: '5'
+- runFlow:
+    file: ../../../pages/targetView/assertGroupShots.yaml
+    env:
+      GROUP: 'G1'
+      SHOTS: '3'
+- runFlow:
+    file: ../../../pages/shotMarker/assertMarkerNumber.yaml
+    env:
+      NUMBER: '5'
+- runFlow:
+    file: ../../../pages/shotMarker/assertMarkerNumberTwice.yaml
+    env:
+      NUMBER: '1'
+- runFlow:
+    file: ../../../pages/shotMarker/assertMarkerNumberGone.yaml
+    env:
+      NUMBER: '7'
+- takeScreenshot: LONGSHOT-189_numbers_after_switch
+# Visual check: Red group 1-3, Blue group 1-5.

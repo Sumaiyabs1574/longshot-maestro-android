@@ -1,0 +1,52 @@
+# Adds a 4th marker, deletes it (hold + drop on the trash can), taps Undo, adds another marker; numbers stay
+# consistent.
+# On app 5.4.5 a plain long-press deletes nothing: the marker is deleted by dragging it onto the trash can
+# that appears while it is held (deleteMarker.yaml).
+# Marker numbers are drawn on the photo and not readable by Maestro, so each step is checked through the
+# Group Shot Marker Card's shot count (Measurement Active, group G1); the numbering itself is a visual check.
+# VERIFY: Qase does not say whether Undo after a deletion removes the latest marker (3 -> 2) or brings back
+#   the deleted one (3 -> 4); both are accepted, and both end with numbers that run without gaps.
+appId: com.targetvision.longshot
+name: "LONGSHOT-188 Numbering after undo"
+tags: [target-view, shot-marker, needs-camera, needs-longshot-wifi]
+---
+# 1. Add several markers
+- runFlow: ../../../pages/common/openTargetViewWithMeasurementAndShots.yaml
+- runFlow:
+    file: ../../../pages/targetView/placeShotMarker.yaml
+    env:
+      POINT: '40%,62%'
+- runFlow:
+    file: ../../../pages/targetView/assertGroupShots.yaml
+    env:
+      SHOTS: '4'
+      GROUP: 'G1'
+# 2. Delete the latest marker (hold it and drop it on the trash can)
+- runFlow:
+    file: ../../../pages/targetView/deleteMarker.yaml
+    env:
+      POINT: '40%,62%'
+- runFlow:
+    file: ../../../pages/targetView/assertGroupShots.yaml
+    env:
+      SHOTS: '3'
+      GROUP: 'G1'
+# 3. Tap Undo -> latest marker removed (2) or the deleted one back (4)
+- runFlow: ../../../pages/targetView/tapUndo.yaml
+- runFlow:
+    file: ../../../pages/targetView/assertGroupShots.yaml
+    env:
+      SHOTS: '(?:2|4)'
+      GROUP: 'G1'
+# 4. Add another marker -> one more shot, numbering consistent with the selected mode
+- runFlow:
+    file: ../../../pages/targetView/placeShotMarker.yaml
+    env:
+      POINT: '60%,62%'
+- runFlow:
+    file: ../../../pages/targetView/assertGroupShots.yaml
+    env:
+      SHOTS: '(?:3|5)'
+      GROUP: 'G1'
+- takeScreenshot: LONGSHOT-188_numbers_after_undo
+# Visual check: numbers run without gaps or duplicates.

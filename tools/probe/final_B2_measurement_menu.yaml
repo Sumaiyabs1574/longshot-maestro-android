@@ -1,0 +1,114 @@
+# LONG-1777 final build, area B2: Measurement menu (item 2), Measurement button selected (item 10),
+# grid overlay (item 3). Sets up Measurement with 3 shots, reads the menu, changes and restores options,
+# closes it with the 3-second wait. Every check is optional: COMPLETED = pass, WARNED = fail.
+appId: com.targetvision.longshot
+---
+# Starts in Target View with Measurement active and no shots (the old helper's "[0-9]+ left of Frame
+# Correction" check no longer holds: that button is now labelled "Add Point of Aim").
+- assertVisible:
+    text: 'Add Point of Aim'
+    enabled: false
+    optional: true
+- runFlow: ../../pages/common/placeShotMarkers.yaml
+- assertVisible:
+    text: 'Add Point of Aim'
+    enabled: true
+    optional: true
+- assertVisible:
+    text: 'Measurement'
+    selected: true
+    optional: true
+- tapOn: 'Measurement'
+- waitForAnimationToEnd:
+    timeout: 2000
+# switches
+- assertVisible:
+    text: 'GROUP SIZE'
+    checked: true
+    optional: true
+- assertVisible:
+    text: 'GROUP W/H'
+    checked: true
+    optional: true
+- assertVisible:
+    text: 'ADJUSTMENT TO ZERO'
+    checked: true
+    optional: true
+- assertVisible:
+    text: 'GRID OVERLAY'
+    optional: true
+# unit chips, grid step, colours, opacity
+- assertVisible:
+    text: 'GROUP SIZE MOA'
+    selected: true
+    optional: true
+- assertVisible:
+    text: 'GROUP SIZE MIL'
+    selected: false
+    optional: true
+- assertVisible:
+    text: 'GROUP W/H IN'
+    selected: true
+    optional: true
+- assertVisible:
+    text: 'Grid step 0.25'
+    selected: true
+    optional: true
+- assertVisible:
+    text: 'Grid step 0.50'
+    selected: false
+    optional: true
+- assertVisible:
+    text: 'Red'
+    selected: true
+    optional: true
+- assertVisible:
+    text: 'White'
+    selected: false
+    optional: true
+- assertVisible:
+    text: '.*OPACITY.*'
+    optional: true
+# selected follows a tap, then restore
+- tapOn: 'GROUP SIZE MIL'
+- assertVisible:
+    text: 'GROUP SIZE MIL'
+    selected: true
+    optional: true
+- tapOn: 'GROUP SIZE MOA'
+- tapOn: 'Grid step 0.50'
+- assertVisible:
+    text: 'Grid step 0.50'
+    selected: true
+    optional: true
+- tapOn: 'Grid step 0.25'
+# a switch off removes its chips, on brings them back
+- tapOn: 'GROUP W/H'
+- assertVisible:
+    text: 'GROUP W/H'
+    checked: false
+    optional: true
+- assertNotVisible:
+    text: 'GROUP W/H IN'
+    optional: true
+- tapOn: 'GROUP W/H'
+- assertVisible:
+    text: 'GROUP W/H'
+    checked: true
+    optional: true
+- assertVisible:
+    text: 'GROUP W/H IN'
+    optional: true
+# close by label, 3-second wait
+- tapOn: 'Close'
+- extendedWaitUntil:
+    notVisible: 'Grid step 0.25'
+    timeout: 3000
+    optional: true
+- assertNotVisible:
+    text: 'GROUP SIZE MOA'
+    optional: true
+- assertVisible:
+    id: 'grid_overlay'
+    text: 'Grid MOA 0.25, Red, opacity \d+%'
+    optional: true

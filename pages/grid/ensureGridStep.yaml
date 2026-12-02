@@ -1,0 +1,8 @@
+# Makes sure the grid step env: STEP is selected. The step state cannot be read, so it is simply tapped
+# (steps work like radio buttons).
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: selectGridStep.yaml
+    env:
+      STEP: '${STEP}'

@@ -1,0 +1,23 @@
+# Split view is closed: the stream toolbar is there and a divider tap opens no Action Menu.
+# (After a menu closes Maestro may still list "Swap sides" for a while, so this waits 3 s first.) env: ORIENT.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: 'Frame Correction'
+    timeout: 10000
+- extendedWaitUntil:
+    visible: 'longshot-maestro-wait-marker-never-shown'
+    timeout: 3000
+    optional: true
+- runScript:
+    file: mlPoint.js
+    env:
+      NAME: 'divider'
+      ORIENT: "${typeof ORIENT !== 'undefined' ? ORIENT : 'portrait'}"
+- tapOn:
+    point: '${output.mlPoint}'
+- extendedWaitUntil:
+    visible: 'longshot-maestro-wait-marker-never-shown'
+    timeout: 1500
+    optional: true
+- assertNotVisible: 'Swap sides'

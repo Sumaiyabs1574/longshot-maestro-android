@@ -1,0 +1,8 @@
+# Android system screen recording (MediaProjection) dialog, e.g.
+# "Start recording or casting with Longshot?" (wording differs by Android version / brand).
+# VERIFY wording with Maestro Studio.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '(?i).*(start recording or casting|record or cast|start casting|will have access to all of the information).*'
+    timeout: 10000

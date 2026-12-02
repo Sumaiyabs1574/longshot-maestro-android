@@ -1,0 +1,63 @@
+# LONGSHOT-687 (LONG-1763): The Action Menu switches the phone pane between the cameras (pixel compare) and its label follows the view.
+# Tap points: pages/multiLens/mlPoint.js - worked out from the Figma, NOT measured on the phone yet (tag
+# needs-measure). Readable checks: the Action Menu items are text, so the menu proves split view and which phone
+# view is open; panes and the preview have no labels, so they are checked with pixel compares (pixelcheck.bat
+# must run) and screenshots.
+appId: com.targetvision.longshot
+name: 'LONGSHOT-687 Switch to Range View and back from the Action Menu'
+tags: [multi-lens-view, long-1763, split-view, switch-camera, needs-camera, needs-longshot-wifi, needs-measure]
+onFlowComplete:
+  - runFlow:
+      when:
+        true: ${output.splitOpen}
+      file: ../../../pages/multiLens/closeSplitView.yaml
+---
+- runFlow: ../../../pages/multiLens/startTargetViewShooter.yaml
+- runFlow:
+    file: ../../../pages/multiLens/openSplitView.yaml
+- runFlow:
+    file: ../../../pages/multiLens/paneCompare.yaml
+    env:
+      SAVE: 'shooter'
+      LABEL: 'phone pane: Shooter View'
+# 1. Switch to Range View -> rear camera, Target View unchanged
+- runFlow:
+    file: ../../../pages/multiLens/chooseAction.yaml
+    env:
+      ITEM: 'Switch to Range View'
+- extendedWaitUntil:
+    visible: 'longshot-maestro-wait-marker-never-shown'
+    timeout: 2000
+    optional: true
+- runFlow:
+    file: ../../../pages/multiLens/paneCompare.yaml
+    env:
+      WITH: 'shooter'
+      REGION: '0%,50%,100%,90%'
+      EXPECT: 'changed'
+      LABEL: 'phone pane now shows the rear camera'
+- runFlow: ../../../pages/cameraTab/assertLiveFeed.yaml
+- runFlow:
+    file: ../../../pages/multiLens/paneCompare.yaml
+    env:
+      SAVE: 'range'
+      LABEL: 'phone pane: Range View'
+# 2. Menu now offers Switch to Shooter View
+- runFlow: ../../../pages/multiLens/openActionMenu.yaml
+- assertVisible: 'Switch to Shooter View'
+# 3. Switch back -> front camera
+- tapOn: 'Switch to Shooter View'
+- waitForAnimationToEnd:
+    timeout: 2500
+- extendedWaitUntil:
+    visible: 'longshot-maestro-wait-marker-never-shown'
+    timeout: 2000
+    optional: true
+- runFlow:
+    file: ../../../pages/multiLens/paneCompare.yaml
+    env:
+      WITH: 'range'
+      REGION: '0%,50%,100%,90%'
+      EXPECT: 'changed'
+      LABEL: 'phone pane back on the front camera'
+- runFlow: ../../../pages/multiLens/closeSplitView.yaml

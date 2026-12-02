@@ -1,0 +1,8 @@
+# "Go to Phone" button of the empty Longshot state -> Phone tab.
+appId: com.targetvision.longshot
+---
+- tapOn: 'Go to Phone'
+- runFlow:
+    file: assertSourceSelected.yaml
+    env:
+      SOURCE: 'Phone'

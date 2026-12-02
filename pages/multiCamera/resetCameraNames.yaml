@@ -1,0 +1,23 @@
+# Puts the bench names back on both cameras (../common/cameras.js), so a rename test that stopped
+# half way cannot break the next one. Renames only what is not already right: saving a camera's own
+# name again could be refused as a duplicate.
+# Expects the Camera tab. Needs env CAMERAS: '2' in the flow header, like every multi-camera test.
+appId: com.targetvision.longshot
+---
+- runScript: ../common/cameras.js
+- runFlow: openCameraSettings.yaml
+- runFlow:
+    when:
+      notVisible: '${output.CAMERA_1}'
+    file: renameInSheet.yaml
+    env:
+      ROW: '1'
+      NEW_NAME: '${output.CAMERA_1}'
+- runFlow:
+    when:
+      notVisible: '${output.CAMERA_2}'
+    file: renameInSheet.yaml
+    env:
+      ROW: '2'
+      NEW_NAME: '${output.CAMERA_2}'
+- runFlow: closeCameraSettings.yaml

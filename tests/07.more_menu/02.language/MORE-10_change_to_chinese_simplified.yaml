@@ -1,0 +1,13 @@
+# More > Language > 简体中文: every text of the More menu is converted to 简体中文 - the More page
+# (all rows, headers, links, version), the Select Language sheet (title, 简体中文 marked) and the Transfer
+# Legacy Media / No Legacy Media dialogs - and no English text is left. Back to English at the end.
+appId: com.targetvision.longshot
+name: "MORE-10 Change language to 简体中文"
+tags: [more-menu, language, pixel-check]
+onFlowComplete:
+  - runFlow: ../../../pages/more/resetLanguage.yaml
+---
+- runFlow:
+    file: ../../../pages/more/verifyLanguageChange.yaml
+    env:
+      LANG: zh

@@ -1,0 +1,8 @@
+# "Clear Markers" prompt after tap-and-hold Undo, with CANCEL and CLEAR MARKERS.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: 'CLEAR MARKERS'
+    timeout: 10000
+- assertVisible: '(?s)Clear Markers.*'
+- assertVisible: 'CANCEL'

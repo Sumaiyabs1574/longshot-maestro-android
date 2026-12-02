@@ -1,0 +1,24 @@
+# Picks a new colour in the marker panel, then places a marker. Colours are checked on screenshots.
+# NOTE: LONGSHOT-166 says a new colour starts a NEW group; this case expects existing markers to change colour.
+#   Confirm the intended behaviour with the team.
+appId: com.targetvision.longshot
+name: "LONGSHOT-37 Change marker colour"
+tags: [target-view, shot-marker, needs-camera, needs-longshot-wifi, visual-check]
+---
+- runFlow: ../../../pages/common/openTargetViewWithShots.yaml
+- runFlow: ../../../pages/shotMarker/openMarkerPanel.yaml
+# 1. Select a new colour -> existing markers update to it immediately
+- runFlow:
+    file: ../../../pages/shotMarker/selectColour.yaml
+    env:
+      COLOUR: 'Blue'
+- takeScreenshot: LONGSHOT-37_colour_selected
+# Visual check: the 3 existing markers are now blue.
+# 2. Place a new marker -> it appears in the selected colour
+- runFlow: ../../../pages/shotMarker/closeMarkerPanel.yaml
+- runFlow:
+    file: ../../../pages/targetView/placeShotMarker.yaml
+    env:
+      POINT: '40%,62%'
+- takeScreenshot: LONGSHOT-37_new_marker_colour
+# Visual check: the new marker at 40%,62% is blue.

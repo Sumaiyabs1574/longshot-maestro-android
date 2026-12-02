@@ -1,0 +1,7 @@
+# Favorite = star icon in the selection header (no label, tapped by position).
+appId: com.targetvision.longshot
+---
+- tapOn:
+    point: '63%,6%'
+- waitForAnimationToEnd:
+    timeout: 2000

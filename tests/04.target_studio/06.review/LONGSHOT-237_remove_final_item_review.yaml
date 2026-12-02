@@ -1,0 +1,39 @@
+# TC-TS-029: Removing the only selected item in Review returns to the empty picker (0 of 8, CONTINUE disabled).
+# Qase duplicates: LONGSHOT-271, LONGSHOT-305, LONGSHOT-373, LONGSHOT-418 (same case)
+appId: com.targetvision.longshot
+name: "LONGSHOT-237 Remove Final Item From Review"
+tags: [target-studio, review, p0, long-1744, needs-phone-media]
+---
+# 1. Exactly one item selected
+- runFlow: ../../../pages/targetStudio/openChoosing.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/selectSource.yaml
+    env:
+      SOURCE: 'Phone'
+- runFlow: ../../../pages/targetStudio/openPhoneGallery.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/pickPhonePhotos.yaml
+    env:
+      COUNT: 1
+- runFlow: ../../../pages/targetStudio/confirmPhonePicker.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 1
+# 2. Review it and remove it
+- runFlow:
+    file: ../../../pages/targetStudio/openReview.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/assertReviewPosition.yaml
+    env:
+      POS: '1 of 1'
+      SOURCE: 'Phone.*'
+- runFlow: ../../../pages/targetStudio/tapRemove.yaml
+# 3-5. Back on the empty picker: 0 of 8, nothing from the phone
+- runFlow: ../../../pages/targetStudio/assertChoosingOpen.yaml
+- runFlow: ../../../pages/targetStudio/assertNothingSelected.yaml
+- runFlow: ../../../pages/targetStudio/assertPhoneEmpty.yaml
+# 6. CONTINUE unavailable
+- runFlow: ../../../pages/targetStudio/assertContinueDisabled.yaml

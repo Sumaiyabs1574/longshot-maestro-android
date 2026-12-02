@@ -1,0 +1,35 @@
+# The "Enable Camera Audio?" dialog in LANG (shown when the Enable Camera Audio switch is turned ON; turning it
+# OFF asks nothing): title, latency note, microphone line (+ "Longshot Support" link), Cancel and Confirm.
+#   env LANG = en | esMX | esES | vi | zh | ko | de | fr | it
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: strings.js
+    env:
+      LANG: ${LANG}
+- extendedWaitUntil:
+    visible: ${output.more.audioTitle}
+    timeout: 5000
+    label: '"Enable Camera Audio?" title in ${LANG}'
+- assertVisible:
+    text: ${output.more.audioBody}
+    label: 'Latency note in ${LANG}'
+- assertVisible:
+    text: ${output.more.audioHint}
+    label: 'Microphone line in ${LANG}'
+- assertVisible: 'Longshot Support'
+- assertVisible:
+    text: ${output.more.cancel}
+    label: 'Cancel button in ${LANG}'
+- assertVisible:
+    text: ${output.more.confirm}
+    label: 'Confirm button in ${LANG}'
+- assertNotVisible:
+    text: ${output.moreEn.audioTitle}
+    label: 'English dialog title gone (${LANG})'
+- assertNotVisible:
+    text: ${output.moreEn.audioBody}
+    label: 'English latency note gone (${LANG})'
+- assertNotVisible:
+    text: ${output.moreEn.audioHint}
+    label: 'English microphone line gone (${LANG})'

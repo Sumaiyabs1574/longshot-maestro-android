@@ -1,0 +1,58 @@
+# TC-TS-044: Switching Images / Videos filters keeps the selected image and video (each still shows DESELECT; count stays 2/8).
+# Test data: ensureLongshot* pages capture the Longshot media this flow needs when it is missing (camera on its Wi-Fi).
+# Qase duplicates: LONGSHOT-286, LONGSHOT-320, LONGSHOT-388, LONGSHOT-433 (same case)
+appId: com.targetvision.longshot
+name: "LONGSHOT-252 Verify Selection State After Switching Filters"
+tags: [target-studio, edge-cases, p1, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/targetStudio/ensureLongshotVideo.yaml
+- runFlow: ../../../pages/targetStudio/ensureLongshotPhotos.yaml
+# 1. Select an image
+- runFlow:
+    file: ../../../pages/targetStudio/selectFilter.yaml
+    env:
+      FILTER: 'Images'
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 1
+# 2. Select a video
+- runFlow:
+    file: ../../../pages/targetStudio/selectFilter.yaml
+    env:
+      FILTER: 'Videos'
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 2
+# 3-4. Images filter -> image still selected
+- runFlow:
+    file: ../../../pages/targetStudio/selectFilter.yaml
+    env:
+      FILTER: 'Images'
+- runFlow:
+    file: ../../../pages/targetStudio/openLongshotPreview.yaml
+    env:
+      INDEX: 1
+- runFlow: ../../../pages/targetStudio/assertPreviewItemSelected.yaml
+- runFlow: ../../../pages/targetStudio/closePreview.yaml
+# 5-6. Videos filter -> video still selected
+- runFlow:
+    file: ../../../pages/targetStudio/selectFilter.yaml
+    env:
+      FILTER: 'Videos'
+- runFlow:
+    file: ../../../pages/targetStudio/openLongshotPreview.yaml
+    env:
+      INDEX: 1
+- runFlow: ../../../pages/targetStudio/assertPreviewItemSelected.yaml
+- runFlow: ../../../pages/targetStudio/closePreview.yaml
+# 7. Count 2/8
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 2

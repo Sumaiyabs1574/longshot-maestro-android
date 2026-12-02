@@ -1,0 +1,10 @@
+# Needs exactly ONE camera powered on.
+appId: com.targetvision.longshot
+name: "LONGSHOT-26 Single camera shown with Open button"
+tags: [camera, needs-camera, needs-longshot-wifi]
+---
+- launchApp
+- runFlow: ../../pages/cameraTab/openCameraTab.yaml
+- runFlow: ../../pages/common/ensureCameraWifi.yaml
+- runFlow: ../../pages/cameraTab/assertSingleCameraTile.yaml
+- runFlow: ../../pages/wifi/assertOpenButtonVisible.yaml

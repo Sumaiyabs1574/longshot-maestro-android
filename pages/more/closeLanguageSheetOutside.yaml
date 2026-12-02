@@ -1,0 +1,6 @@
+# Closes the "Select Language" sheet by tapping the dimmed page above it.
+appId: com.targetvision.longshot
+---
+- tapOn:
+    point: '50%,20%'
+- runFlow: assertLanguageSheetClosed.yaml

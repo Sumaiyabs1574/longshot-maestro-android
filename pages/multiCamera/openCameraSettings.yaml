@@ -1,0 +1,10 @@
+# Opens the "Camera Settings" sheet with the gear button on the Camera tab. The gear has no label,
+# so we tap its position (checked on SM-A135F, 1080x2408, 2026-11-13).
+# The sheet lists one row per camera, each with a pencil (rename) and a bin (remove).
+appId: com.targetvision.longshot
+---
+- tapOn:
+    point: '78%,21%'
+- extendedWaitUntil:
+    visible: 'Camera Settings'
+    timeout: 10000

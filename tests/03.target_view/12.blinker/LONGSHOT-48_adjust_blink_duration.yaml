@@ -1,0 +1,39 @@
+# Changing the blink duration in the customization panel takes effect: the blink lasts the set time.
+# App 5.4.5: Duration is a slider (5-20 s, default 10, back to 10 on app restart), not +/- buttons; its value
+# is drawn on the thumb (screenshot). The effect IS readable: the blink (toolbar hidden) ends after the set time.
+# Duration is put back to 10 s at the end (onFlowComplete).
+appId: com.targetvision.longshot
+name: "LONGSHOT-48 Adjust blink duration"
+tags: [target-view, blinker, needs-camera, needs-longshot-wifi, visual-check]
+onFlowComplete:
+  - runFlow: ../../../pages/blinker/restoreBlinkerDefaults.yaml
+---
+- runFlow: ../../../pages/common/openTargetViewWithShots.yaml
+- runFlow: ../../../pages/blinker/openBlinkerPanel.yaml
+- runFlow:
+    file: ../../../pages/blinker/ensureOptionOff.yaml
+    env:
+      OPTION: 'Infinite Blink'
+# 1. Increase blink duration -> 11 s
+- runFlow:
+    file: ../../../pages/blinker/adjustSetting.yaml
+    env:
+      SETTING: 'Duration'
+      DIRECTION: 'increase'
+- takeScreenshot: LONGSHOT-48_duration_increased
+# Visual check: the slider thumb shows 11.
+# 2. Decrease blink duration -> 5 s (the shortest, so the effect can be timed)
+- runFlow:
+    file: ../../../pages/blinker/adjustSetting.yaml
+    env:
+      SETTING: 'Duration'
+      VALUE: '5'
+- takeScreenshot: LONGSHOT-48_duration_decreased
+# Visual check: the slider thumb shows 5.
+# 3. Close the panel and blink -> the blink uses the updated duration: it ends by itself within ~5 s
+- runFlow: ../../../pages/blinker/closeBlinkerPanel.yaml
+- runFlow: ../../../pages/blinker/startBlinking.yaml
+- runFlow:
+    file: ../../../pages/blinker/waitForBlinkToEnd.yaml
+    env:
+      TIMEOUT: '8000'

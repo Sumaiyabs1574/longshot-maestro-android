@@ -1,0 +1,11 @@
+# Start point for Target Studio flows (our "login"): app restarted -> portrait -> Home -> Target Studio START
+# -> Choosing, ALWAYS with a clean session: a "Resume today's session?" sheet is answered with START NEW.
+# Ends on Choosing, Longshot tab, All filter, 0 of 8. Flows that test Resume use openTargetStudio.yaml instead.
+appId: com.targetvision.longshot
+---
+- runFlow: openTargetStudio.yaml
+- runFlow:
+    when:
+      visible: 'RESUME'
+    file: tapStartNew.yaml
+- runFlow: assertChoosingOpen.yaml

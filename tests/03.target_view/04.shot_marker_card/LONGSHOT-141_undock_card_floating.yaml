@@ -1,0 +1,28 @@
+# Long-press the docked card -> floating; drag it -> it moves and keeps its data.
+# A floating card is not in the accessibility tree (app 5.4.5; only docked cards are), so "floating" is
+# checked as: the docked card was there before the long-press and is gone after it, also after the drag.
+# Its position and values are screenshot checks against LONGSHOT-141_docked.
+appId: com.targetvision.longshot
+name: "LONGSHOT-141 Undock card into floating state"
+tags: [target-view, shot-marker-card, needs-camera, needs-longshot-wifi, visual-check]
+---
+- runFlow: ../../../pages/common/openTargetViewWithMeasurementAndShots.yaml
+# Pre: the card is docked (top right) and expanded
+- runFlow: ../../../pages/shotMarkerCard/assertCardExpanded.yaml
+- runFlow:
+    file: ../../../pages/targetView/assertGroupShots.yaml
+    env:
+      GROUP: 'G1'
+      SHOTS: '3'
+- takeScreenshot: LONGSHOT-141_docked
+# 1. Long-press the card -> floating state (no docked card left)
+- runFlow: ../../../pages/shotMarkerCard/longPressCard.yaml
+- runFlow: ../../../pages/targetView/assertShotMarkerCardHidden.yaml
+- takeScreenshot: LONGSHOT-141_floating
+# Visual check: card is lifted / floating (not docked top right).
+# 2. Drag the card -> moves freely, no data loss
+- runFlow: ../../../pages/shotMarkerCard/dragCard.yaml
+- runFlow: ../../../pages/targetView/assertShotMarkerCardHidden.yaml
+- takeScreenshot: LONGSHOT-141_moved
+# Visual check: card floats at a new position (down-left of the docked place) and shows the same
+# identifier (G1, 3 shots) and values as LONGSHOT-141_docked.

@@ -1,0 +1,13 @@
+# More > Language > Español (México): every text of the More menu is converted to Español (México) - the More page
+# (all rows, headers, links, version), the Select Language sheet (title, Español (México) marked) and the Transfer
+# Legacy Media / No Legacy Media dialogs - and no English text is left. Back to English at the end.
+appId: com.targetvision.longshot
+name: "MORE-07 Change language to Español (México)"
+tags: [more-menu, language, pixel-check]
+onFlowComplete:
+  - runFlow: ../../../pages/more/resetLanguage.yaml
+---
+- runFlow:
+    file: ../../../pages/more/verifyLanguageChange.yaml
+    env:
+      LANG: esMX

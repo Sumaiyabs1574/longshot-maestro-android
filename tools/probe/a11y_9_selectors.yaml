@@ -1,0 +1,47 @@
+# Probe for the LONG-1777 accessibility build: do Maestro selectors work on the new ids, labels and states?
+# Starts on the Measurement Setup "Measurement" dialog (left open by a11y_8_distance_dialog.yaml).
+appId: com.targetvision.longshot
+---
+# Item 4: selected state on Reference Size / Target Distance chips
+- assertVisible:
+    text: 'In'
+    selected: true
+- assertVisible:
+    text: 'Cm'
+    selected: false
+- tapOn: 'Cm'
+- assertVisible:
+    text: 'Cm'
+    selected: true
+- assertVisible:
+    text: 'In'
+    selected: false
+- tapOn: 'In'
+- tapOn: 'DISCARD'
+# Item 1: shot markers by id and label
+- runFlow: ../../pages/common/openTargetViewWithShots.yaml
+- assertVisible:
+    id: 'shot_marker'
+    text: 'Shot marker 3, group G1, Green, .*'
+- assertVisible:
+    id: 'shot_marker'
+    text: 'Shot marker 1, .*'
+- assertNotVisible:
+    id: 'shot_marker'
+    text: 'Shot marker 4, .*'
+# Item 5: hide-all state
+- assertVisible:
+    id: 'marker_settings_button'
+    text: 'Markers shown, .*'
+- longPressOn:
+    point: '27%,96%'
+- assertVisible:
+    id: 'marker_settings_button'
+    text: 'Markers hidden, .*'
+- assertNotVisible:
+    id: 'shot_marker'
+- longPressOn:
+    point: '27%,96%'
+- assertVisible:
+    id: 'shot_marker'
+    text: 'Shot marker 2, .*'

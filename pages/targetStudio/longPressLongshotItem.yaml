@@ -1,0 +1,13 @@
+# Long-presses Longshot item env: INDEX. A long-press opens Browse Preview like a tile tap; selection is the
+# circle (toggleLongshotItem.yaml). No flow uses this page now.
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: longshotPoints.js
+    env:
+      INDEX: '${INDEX}'
+      ACTION: 'tile'
+- longPressOn:
+    point: '${output.tsPoint}'
+- waitForAnimationToEnd:
+    timeout: 1500

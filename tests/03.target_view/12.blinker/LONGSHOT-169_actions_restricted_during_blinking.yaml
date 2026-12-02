@@ -1,0 +1,45 @@
+# While blinking: recording, undo, marker colour change and opening the Gallery are blocked.
+# Checked on app 5.4.5 (2026-11-10): during a blink, long-press Capture starts no recording, Undo and the
+# stream's gallery button do nothing (the blink goes on). "Change marker colour" is assumed to be a long-press
+# on a marker (VERIFY); markers are hidden while blinking, so that step is a screenshot check.
+# Infinite blink is used so the blink cannot end by itself in the middle; timed is put back at the end.
+appId: com.targetvision.longshot
+name: "LONGSHOT-169 Other actions restricted during blinking"
+tags: [target-view, blinker, needs-camera, needs-longshot-wifi, visual-check]
+onFlowComplete:
+  - runFlow: ../../../pages/capture/stopRecording.yaml
+  - runFlow: ../../../pages/blinker/restoreBlinkerDefaults.yaml
+---
+- runFlow: ../../../pages/common/openTargetViewWithShots.yaml
+- runFlow: ../../../pages/blinker/openBlinkerPanel.yaml
+- runFlow:
+    file: ../../../pages/blinker/ensureOptionOn.yaml
+    env:
+      OPTION: 'Infinite Blink'
+- runFlow: ../../../pages/blinker/closeBlinkerPanel.yaml
+# 1. Start the blinker -> starts
+- runFlow: ../../../pages/blinker/startBlinking.yaml
+# 2. Attempt to start recording -> blocked (no recording timer, no screen-recording prompt)
+- runFlow: ../../../pages/capture/longPressCapture.yaml
+- assertNotVisible: '(?i).*start recording or casting.*'
+- runFlow: ../../../pages/capture/assertNotRecording.yaml
+- runFlow: ../../../pages/blinker/assertBlinking.yaml
+# 3. Attempt to undo a shot marker -> handled without UI issues, still blinking
+- runFlow: ../../../pages/targetView/tapUndo.yaml
+- takeScreenshot: LONGSHOT-169_undo
+# Visual check: no broken or overlapping UI after Undo.
+- runFlow: ../../../pages/blinker/assertBlinking.yaml
+# 5. Attempt to open the Gallery (the stream's gallery button) -> blocked, still blinking on the stream
+- tapOn:
+    point: '73%,96%'
+- waitForAnimationToEnd:
+    timeout: 2000
+- takeScreenshot: LONGSHOT-169_gallery
+- runFlow: ../../../pages/blinker/assertBlinking.yaml
+# 4. Attempt to change a shot marker colour (long-press on a marker spot) -> blocked
+- runFlow:
+    file: ../../../pages/targetView/longPressOnFeed.yaml
+    env:
+      POINT: '46%,46%'
+- runFlow: ../../../pages/blinker/stopBlinking.yaml
+- runFlow: ../../../pages/blinker/assertMarkerColorMenuHidden.yaml

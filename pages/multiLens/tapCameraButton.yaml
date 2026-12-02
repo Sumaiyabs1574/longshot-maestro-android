@@ -1,0 +1,17 @@
+# Taps the round camera button over Target View (opens the floating preview with the last-used phone view).
+# No label: tapped by position (mlPoint.js, TODO(measure)). Per LONG-1763 the button rests at the side edge
+# nearest the preview's saved place, so a flow that moved the preview passes env AT = the button's point.
+# (The Figma notes say the button stays in the bottom left; the ticket wins - LONGSHOT-672 checks it.)
+# env: ORIENT 'portrait' (default) | 'landscape'; AT optional point instead of the default place.
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: mlPoint.js
+    env:
+      NAME: 'cameraButton'
+      ORIENT: "${typeof ORIENT !== 'undefined' ? ORIENT : 'portrait'}"
+- evalScript: "${output.mlTap = (typeof AT !== 'undefined' && AT) ? String(AT) : output.mlPoint}"
+- tapOn:
+    point: '${output.mlTap}'
+- waitForAnimationToEnd:
+    timeout: 2000

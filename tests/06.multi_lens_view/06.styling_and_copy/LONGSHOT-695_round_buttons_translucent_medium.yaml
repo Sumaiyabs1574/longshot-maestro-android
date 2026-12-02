@@ -1,0 +1,24 @@
+# LONGSHOT-695 (LONG-1763): Design check by eye against Figma: camera button and preview actions use surface/translucent/medium at 50 %.
+# Tap points: pages/multiLens/mlPoint.js - worked out from the Figma, NOT measured on the phone yet (tag
+# needs-measure). Readable checks: the Action Menu items are text, so the menu proves split view and which phone
+# view is open; panes and the preview have no labels, so they are checked with pixel compares (pixelcheck.bat
+# must run) and screenshots.
+appId: com.targetvision.longshot
+name: 'LONGSHOT-695 Round buttons over video use surface/translucent/medium at 50%'
+tags: [multi-lens-view, long-1763, design, visual-check, needs-camera, needs-longshot-wifi, needs-measure]
+---
+- runFlow: ../../../pages/multiLens/startTargetViewShooter.yaml
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'camera button: surface/translucent/medium 50%'
+- runFlow: ../../../pages/multiLens/openPreview.yaml
+- runFlow: ../../../pages/multiLens/tapPreview.yaml
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'split, switch, close buttons: surface/translucent/medium 50%'
+- runFlow:
+    file: ../../../pages/multiLens/tapPreviewAction.yaml
+    env:
+      ACTION: 'close'

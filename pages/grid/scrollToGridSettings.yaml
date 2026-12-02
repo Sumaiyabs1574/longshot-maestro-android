@@ -1,0 +1,7 @@
+# The Grid Overlay row (units, step, colours, opacity) is on screen as soon as the MEASUREMENT menu opens
+# (SM-A135F portrait), so no scrolling is needed. The menu has no labels, so "scroll until Grid Overlay is
+# visible" could never succeed.
+appId: com.targetvision.longshot
+---
+- waitForAnimationToEnd:
+    timeout: 1000

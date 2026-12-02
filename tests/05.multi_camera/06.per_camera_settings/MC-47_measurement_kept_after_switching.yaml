@@ -1,0 +1,66 @@
+# Per-camera settings: Target 1's Measurement Setup survives a switch to Target 2 and back.
+# 3 shot markers are added on Target 1 so its Shot Marker Card can be read: the card header shows the target
+# distance, and the Group Size value depends on the reference points and reference size, so the same value
+# before and after proves those are unchanged. Reference point / PoA positions are also on screenshots.
+# Target 1 / Target 2 of the Qase case = the first / second camera of the bench (output.CAMERA_1 / CAMERA_2 in
+# pages/common/cameras.js); the flow opens the first by name, and the CAMERAS panel on the feed switches by
+# position (first / second). Switching with the CAMERAS panel shows no "Resume Previous
+# Session?" prompt (only opening a camera from the Camera tab does), so each camera simply keeps its own values.
+appId: com.targetvision.longshot
+name: "MC-47 Measurement Setup of a camera is kept after switching away and back"
+tags: [multi-camera, per-camera-settings, measurement-setup, needs-camera, needs-longshot-wifi, needs-2-cameras, visual-check]
+env:
+  CAMERAS: '2'
+---
+- runScript: ../../../pages/common/cameras.js
+- runFlow: ../../../pages/multiCamera/openMultiCameraTab.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/openCameraByName.yaml
+    env:
+      CAMERA_NAME: '${output.CAMERA_1}'
+# 1. Measurement Setup on Target 1 (reference points, 1 in, 100 yd, PoA) -> Measurement Active
+- runFlow:
+    file: ../../../pages/common/setupMeasurement.yaml
+    env:
+      TARGET_DISTANCE: '100'
+- runFlow: ../../../pages/common/placeShotMarkers.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/assertCardDistance.yaml
+    env:
+      SHOTS: '3'
+      DISTANCE: '100'
+- runFlow:
+    file: ../../../pages/measurement/rememberCardValue.yaml
+    env:
+      OPTION: 'Group Size'
+      VAR: 'groupSizeT1'
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'Target 1 reference points and PoA before switching'
+# 2. Switch to Target 2 and back -> Target 1 feed
+- runFlow:
+    file: ../../../pages/feedDisplay/switchCamera.yaml
+    env:
+      TO: 'second'
+- runFlow:
+    file: ../../../pages/feedDisplay/switchCamera.yaml
+    env:
+      TO: 'first'
+# 3. Measurement still Active, points where they were
+- runFlow: ../../../pages/measurement/assertMeasurementActive.yaml
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'Target 1 reference points and PoA unchanged after switching'
+# 4. Distance values as entered: 100 yd on the card, same Group Size (same reference size and points)
+- runFlow:
+    file: ../../../pages/multiCamera/assertCardDistance.yaml
+    env:
+      SHOTS: '3'
+      DISTANCE: '100'
+- runFlow:
+    file: ../../../pages/measurement/assertCardValueSame.yaml
+    env:
+      OPTION: 'Group Size'
+      VAR: 'groupSizeT1'

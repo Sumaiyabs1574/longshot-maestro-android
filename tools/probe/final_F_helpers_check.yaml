@@ -1,0 +1,32 @@
+# Runs the page helpers changed for the LONG-1777 labelled build, end to end on the live camera:
+# Measurement active / inactive / restore, recording start / stop, Shot Marker Settings, Blinker Shot Settings
+# (open, close, restore defaults) and the CAMERAS panel. Not optional: any helper that fails stops the run.
+appId: com.targetvision.longshot
+---
+- runFlow: ../../pages/common/openTargetView.yaml
+- runFlow: ../../pages/measurement/assertMeasurementInactive.yaml
+# Shot Marker Settings
+- runFlow: ../../pages/shotMarker/openMarkerPanel.yaml
+- runFlow: ../../pages/shotMarker/assertMarkerPanelOpen.yaml
+- runFlow: ../../pages/shotMarker/closeMarkerPanel.yaml
+- runFlow: ../../pages/shotMarker/assertMarkerPanelClosed.yaml
+# Blinker Shot Settings
+- runFlow: ../../pages/blinker/openBlinkerPanel.yaml
+- runFlow: ../../pages/blinker/assertBlinkerPanel.yaml
+- runFlow: ../../pages/blinker/closeBlinkerPanel.yaml
+- runFlow: ../../pages/blinker/restoreBlinkerDefaults.yaml
+# CAMERAS panel
+- runFlow: ../../pages/feedDisplay/openCameraPanel.yaml
+- tapOn: 'Close'
+- runFlow:
+    file: ../../pages/common/assertPanelClosed.yaml
+    env:
+      TITLE: '(?s)CAMERAS \d+/\d+.*'
+# Recording
+- runFlow: ../../pages/capture/startRecording.yaml
+- runFlow: ../../pages/capture/stopRecording.yaml
+# Measurement active, then restored and quit
+- runFlow: ../../pages/common/openTargetViewWithMeasurementAndShots.yaml
+- runFlow: ../../pages/measurement/assertMeasurementActive.yaml
+- runFlow: ../../pages/measurement/restoreMeasurementDefaults.yaml
+- runFlow: ../../pages/measurement/assertMeasurementInactive.yaml

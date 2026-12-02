@@ -1,0 +1,8 @@
+# Taps the feed area above the Blinker Shot Settings sheet (the sheet covers y 64-100 %); this closes the
+# sheet (checked 2026-11-10). The point (50%,25%) is black margin above the picture, so no marker is placed.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: tapPanel.yaml
+    env:
+      NAME: 'outside'

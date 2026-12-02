@@ -1,0 +1,29 @@
+# Changes the grid opacity in the open MEASUREMENT menu. Pass env: DIRECTION = LEFT (more transparent) |
+# RIGHT (more opaque). Grid opacity is a "10%" dropdown button at the end of the colour row (not a slider),
+# like the shot-marker opacity: tap it, then pick a value. No labels, so all taps are by position.
+# VERIFY: the list rows are assumed to open above the button with the current value at the top and higher
+# values below it (as in Shot Marker Settings). LEFT scrolls the list back first to reach lower values.
+appId: com.targetvision.longshot
+---
+- tapOn:
+    point: '948,1259'
+- waitForAnimationToEnd:
+    timeout: 1500
+- runFlow:
+    when:
+      true: ${String(DIRECTION).toUpperCase() == 'RIGHT'}
+    commands:
+      - tapOn:
+          point: '850,1144'
+- runFlow:
+    when:
+      true: ${String(DIRECTION).toUpperCase() == 'LEFT'}
+    commands:
+      - swipe:
+          start: '850,980'
+          end: '850,1144'
+          duration: 600
+      - tapOn:
+          point: '850,980'
+- waitForAnimationToEnd:
+    timeout: 2000

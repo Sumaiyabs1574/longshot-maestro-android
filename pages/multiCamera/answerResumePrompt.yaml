@@ -1,0 +1,37 @@
+# "Resume Previous Session?" (Dismiss / Resume). Confirmed by QA 2026-11-16: it shows only when a camera is opened
+# from the Camera tab AND a previous session exists; with no previous session the feed opens as it is, and a
+# switch in the feed's CAMERAS panel never shows it. Env SESSION says how to answer it:
+#   'fresh' (default)  Dismiss = start clean. First visit to a camera in a flow: an old session left by an
+#                      earlier flow must not leak into the per-camera checks.
+#   'keep'             Resume = carry on with that camera's markers, measurement and corrections. Used when a
+#                      flow switches BACK to a camera it already set up.
+# The dialog can come several seconds after the feed, so this waits up to 6 s for it; nothing happens if it
+# never shows. When it shows, a screenshot of it is saved first (which session it offers, never fails).
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: 'Dismiss|Resume'
+    timeout: 6000
+    optional: true
+- runFlow:
+    when:
+      visible: 'Dismiss|Resume'
+    file: ../common/visualCheck.yaml
+    env:
+      LABEL: 'Resume Previous Session prompt before answering'
+- runFlow:
+    when:
+      true: ${typeof SESSION !== 'undefined' && String(SESSION) == 'keep'}
+    commands:
+      - tapOn:
+          text: 'Resume'
+          optional: true
+- runFlow:
+    when:
+      true: ${typeof SESSION === 'undefined' || String(SESSION) != 'keep'}
+    commands:
+      - tapOn:
+          text: 'Dismiss'
+          optional: true
+- waitForAnimationToEnd:
+    timeout: 2000

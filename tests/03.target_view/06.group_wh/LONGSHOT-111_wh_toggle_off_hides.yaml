@@ -1,0 +1,29 @@
+# Group W/H OFF hides the Width/Height values; shot markers stay. Defaults restored at the end.
+appId: com.targetvision.longshot
+name: "LONGSHOT-111 Disabling W/H output hides measurements"
+tags: [target-view, group-wh, needs-camera, needs-longshot-wifi, visual-check]
+onFlowComplete:
+  - runFlow: ../../../pages/measurement/restoreMeasurementDefaults.yaml
+---
+- runFlow: ../../../pages/common/openTargetViewWithMeasurementAndShots.yaml
+# 1. Open Output Units configuration
+- runFlow: ../../../pages/measurement/openMeasurementMenu.yaml
+# 2. Toggle OFF W/H -> switch OFF
+- runFlow:
+    file: ../../../pages/measurement/toggleOption.yaml
+    env:
+      OPTION: 'Group W/H'
+- runFlow:
+    file: ../../../pages/measurement/assertOptionOff.yaml
+    env:
+      OPTION: 'Group W/H'
+# 3. Return to Target View
+- runFlow: ../../../pages/measurement/closeMeasurementMenu.yaml
+# 4. Group Width and Height hidden
+- runFlow:
+    file: ../../../pages/measurement/assertCardRowHidden.yaml
+    env:
+      OPTION: 'Group W/H'
+# 5. Shot markers remain visible
+- takeScreenshot: LONGSHOT-111_wh_hidden
+# Visual check: the 3 shot markers are still on the feed

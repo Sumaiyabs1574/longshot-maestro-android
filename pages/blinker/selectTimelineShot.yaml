@@ -1,0 +1,16 @@
+# Selects a snapshot in the timeline of the open Blinker Shot Settings sheet (a check mark appears on it;
+# it becomes the comparison picture). The thumbnails have no labels: they are picked by position.
+# Env INDEX (1 = oldest = leftmost) and COUNT (snapshots in the timeline). See blinkerPanelPoint.js.
+# The selection is saved as a screenshot.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: tapPanel.yaml
+    env:
+      NAME: 'snapshot'
+      INDEX: '${INDEX}'
+      COUNT: '${COUNT}'
+- runFlow:
+    file: ../common/visualCheck.yaml
+    env:
+      LABEL: 'snapshot ${INDEX} of ${COUNT} selected'

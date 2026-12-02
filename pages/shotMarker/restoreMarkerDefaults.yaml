@@ -1,0 +1,51 @@
+# onFlowComplete helper: marker colour, size, opacity and numbering are saved by the app, so a flow that
+# changes them puts them back to the defaults here: colour Green (preselected on a fresh setup), Marker
+# Size 10, Opacity 50 % and numbering Continuous. Only runs when the stream toolbar is shown.
+# Tapped by position (the panel has no accessibility labels; SM-A135F portrait, app 5.4.5):
+# - Marker Size: tapping the track sets the value; 66 % of the width is 10.
+# - Opacity: a dropdown whose list opens with the CURRENT value on top (three rows visible, 10 % steps).
+#   The list is scrolled to its top (10 / 20 / 30 %) and the third row (30 %) picked; reopened, it shows
+#   30 / 40 / 50 % and the third row gives 50 %. This works whatever the opacity was.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    when:
+      visible: 'Frame Correction'
+    commands:
+      - runFlow: openMarkerPanel.yaml
+      - runFlow:
+          file: selectColour.yaml
+          env:
+            COLOUR: 'Green'
+      - tapOn:
+          point: '66%,89%'
+      - tapOn:
+          point: '88%,84%'
+      - waitForAnimationToEnd:
+          timeout: 1500
+      - repeat:
+          times: 3
+          commands:
+            - swipe:
+                start: '79%,72%'
+                end: '79%,81%'
+                duration: 300
+      - waitForAnimationToEnd:
+          timeout: 1500
+      - tapOn:
+          point: '79%,80%'
+      - waitForAnimationToEnd:
+          timeout: 1500
+      - tapOn:
+          point: '88%,84%'
+      - waitForAnimationToEnd:
+          timeout: 1500
+      - tapOn:
+          point: '79%,80%'
+      - waitForAnimationToEnd:
+          timeout: 1500
+      - runFlow:
+          file: selectNumbering.yaml
+          env:
+            MODE: 'Continuous'
+      - runFlow: closeMarkerPanel.yaml

@@ -1,0 +1,9 @@
+# Restarts the app WITHOUT clearing data.
+# VERIFY on first run: this must not re-grant location (tests 56 and 57 depend on it).
+appId: com.targetvision.longshot
+---
+- stopApp
+- launchApp:
+    stopApp: true
+    permissions:
+      notifications: unset

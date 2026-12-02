@@ -1,0 +1,46 @@
+# The More page switches are saved: all three turned ON stay ON after the app is closed and opened again.
+# All OFF again at the end.
+appId: com.targetvision.longshot
+name: "MORE-21 Switches kept after app restart"
+tags: [more-menu, switches, pixel-check]
+onFlowComplete:
+  - runFlow: ../../../pages/more/resetSwitches.yaml
+---
+- runFlow: ../../../pages/more/resetLanguage.yaml
+- runFlow: ../../../pages/more/resetSwitches.yaml
+- runFlow:
+    file: ../../../pages/more/toggleSwitch.yaml
+    env:
+      SWITCH: export
+- runFlow:
+    file: ../../../pages/more/toggleSwitch.yaml
+    env:
+      SWITCH: audio
+- runFlow:
+    file: ../../../pages/more/answerCameraAudioDialog.yaml
+    env:
+      ANSWER: confirm
+      LANG: en
+- runFlow:
+    file: ../../../pages/more/toggleSwitch.yaml
+    env:
+      SWITCH: stats
+- stopApp
+- launchApp
+- runFlow: ../../../pages/more/openMoreTab.yaml
+- runFlow:
+    file: ../../../pages/more/assertSwitch.yaml
+    env:
+      SWITCH: export
+      STATE: 'on'
+- runFlow:
+    file: ../../../pages/more/assertSwitch.yaml
+    env:
+      SWITCH: audio
+      STATE: 'on'
+- runFlow:
+    file: ../../../pages/more/assertSwitch.yaml
+    env:
+      SWITCH: stats
+      STATE: 'on'
+- takeScreenshot: MORE-21_switches_after_restart

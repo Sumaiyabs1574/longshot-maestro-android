@@ -1,0 +1,7 @@
+# "Confirm" under "Choose New Group Color" -> new active Point of Aim / group, back on the stream.
+appId: com.targetvision.longshot
+---
+- tapOn: 'Confirm'
+- extendedWaitUntil:
+    visible: 'Frame Correction'
+    timeout: 10000

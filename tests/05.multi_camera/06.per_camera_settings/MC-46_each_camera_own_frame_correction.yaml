@@ -1,0 +1,54 @@
+# Per-camera settings: Target 1 and Target 2 each keep their own, different Frame Correction.
+# One ruler step plus on Target 1 and one step minus on Target 2 (about +2 / -2: the rulers are dragged, a
+# value cannot be typed). Vertical perspective is set the same way, so both tools are compared.
+# Target 1 / Target 2 of the Qase case = the first / second camera of the bench (output.CAMERA_1 / CAMERA_2 in
+# pages/common/cameras.js); the flow opens the first by name, and the CAMERAS panel on the feed switches by
+# position (first / second). Switching with the CAMERAS panel shows no "Resume Previous
+# Session?" prompt (only opening a camera from the Camera tab does), so each camera simply keeps its own values.
+appId: com.targetvision.longshot
+name: "MC-46 Each camera keeps its own different Frame Correction"
+tags: [multi-camera, per-camera-settings, frame-correction, needs-camera, needs-longshot-wifi, needs-2-cameras]
+env:
+  CAMERAS: '2'
+---
+- runScript: ../../../pages/common/cameras.js
+- runFlow: ../../../pages/multiCamera/openMultiCameraTab.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/openCameraByName.yaml
+    env:
+      CAMERA_NAME: '${output.CAMERA_1}'
+# 1. Straighten + on Target 1 -> applied
+- runFlow:
+    file: ../../../pages/multiCamera/applyCameraCorrection.yaml
+    env:
+      KEY: 'T1'
+      DIRECTION: 'plus'
+# 2. Switch to Target 2, Straighten - -> applied
+- runFlow:
+    file: ../../../pages/feedDisplay/switchCamera.yaml
+    env:
+      TO: 'second'
+- runFlow:
+    file: ../../../pages/multiCamera/applyCameraCorrection.yaml
+    env:
+      KEY: 'T2'
+      DIRECTION: 'minus'
+- assertTrue: ${output.fcValues['Straighten T1'] != output.fcValues['Straighten T2']}
+# 3. Switch to Target 1, open Frame Correction -> Target 1's value
+- runFlow:
+    file: ../../../pages/feedDisplay/switchCamera.yaml
+    env:
+      TO: 'first'
+- runFlow:
+    file: ../../../pages/multiCamera/assertCameraCorrection.yaml
+    env:
+      KEY: 'T1'
+# 4. Switch to Target 2, open Frame Correction -> Target 2's value
+- runFlow:
+    file: ../../../pages/feedDisplay/switchCamera.yaml
+    env:
+      TO: 'second'
+- runFlow:
+    file: ../../../pages/multiCamera/assertCameraCorrection.yaml
+    env:
+      KEY: 'T2'

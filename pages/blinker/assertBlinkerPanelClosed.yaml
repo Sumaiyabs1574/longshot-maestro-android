@@ -1,0 +1,8 @@
+# The Blinker Shot Settings sheet is closed: its title has left the tree (labelled builds) and the stream
+# toolbar ("Frame Correction") is readable (see openBlinkerPanel.yaml).
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: ../common/assertPanelClosed.yaml
+    env:
+      TITLE: '(?s)Blinker Shot Settings.*'

@@ -1,0 +1,12 @@
+# Phone tab -> Camera -> Target Studio's own camera (not Android's camera app): X, shutter, Photo / Video.
+appId: com.targetvision.longshot
+---
+- tapOn: 'Camera'
+- runFlow:
+    when:
+      visible: '(?i).*take pictures and record video.*'
+    file: ../capture/allowCameraPermission.yaml
+- extendedWaitUntil:
+    visible: 'Photo'
+    timeout: 10000
+- assertVisible: 'Video'

@@ -1,0 +1,35 @@
+# Quit Measurement Mode: Cancel keeps everything, Confirm clears the measurement; re-entering starts a new setup.
+appId: com.targetvision.longshot
+name: "LONGSHOT-182 Quitting Measurement mode resets all measurement data"
+tags: [target-view, measurement-setup, needs-camera, needs-longshot-wifi, visual-check]
+---
+- runFlow: ../../../pages/common/openTargetViewWithMeasurementAndShots.yaml
+# 1. Enter Measurement mode -> interface with the current setup
+- runFlow: ../../../pages/measurement/openMeasurementMenu.yaml
+# 2. Tap Quit Measurement Mode -> confirmation dialog
+- runFlow: ../../../pages/measurement/tapQuitMeasurement.yaml
+# 3. Cancel -> dialog closes, still in Measurement mode, data unchanged
+- runFlow: ../../../pages/measurement/cancelQuitMeasurement.yaml
+- runFlow:
+    file: ../../../pages/measurement/assertOptionOn.yaml
+    env:
+      OPTION: 'Group Size'
+# 4. Tap Quit Measurement Mode again -> dialog shown again
+- runFlow: ../../../pages/measurement/tapQuitMeasurement.yaml
+# 5. Confirm -> Measurement mode exited, data cleared
+- runFlow: ../../../pages/measurement/confirmQuitMeasurement.yaml
+- runFlow: ../../../pages/measurement/assertMeasurementInactive.yaml
+- runFlow:
+    file: ../../../pages/measurement/assertCardRowHidden.yaml
+    env:
+      OPTION: 'Group Size'
+- takeScreenshot: LONGSHOT-182_after_quit
+# Visual check: no Reference Points, PoA, grid or measurement values on the feed
+# 6. Re-enter Measurement mode -> opens in its default state (new setup)
+- runFlow: ../../../pages/measurement/tapMeasurementButton.yaml
+- runFlow: ../../../pages/measurement/skipFrameCorrectionIfShown.yaml
+- runFlow: ../../../pages/measurement/assertWizardInstructions.yaml
+- runFlow:
+    file: ../../../pages/measurement/assertWizardStep.yaml
+    env:
+      STEP: 'Reference Point 1'

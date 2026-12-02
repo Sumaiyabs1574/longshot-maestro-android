@@ -1,0 +1,22 @@
+# Selects a media thumbnail. Pass the screen point with env: POINT
+# (1st / newest item '17%,30%', 2nd item '50%,30%').
+# In this app a TAP opens the viewer; the first selection is a LONG-PRESS (header then reads "N selected"),
+# after which a tap adds more items.
+appId: com.targetvision.longshot
+---
+# Already selecting -> a tap adds the item (runs first, so the long-press below cannot run too).
+- runFlow:
+    when:
+      visible: '[0-9]+ selected'
+    commands:
+      - tapOn:
+          point: '${POINT}'
+# Not selecting yet -> long-press starts selection with this item.
+- runFlow:
+    when:
+      notVisible: '[0-9]+ selected'
+    commands:
+      - longPressOn:
+          point: '${POINT}'
+- waitForAnimationToEnd:
+    timeout: 2000

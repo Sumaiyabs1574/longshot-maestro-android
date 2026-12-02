@@ -1,0 +1,27 @@
+# Lowers a setting in the open "Shot Marker Settings". Pass env: SLIDER = 'Marker Size' | 'Opacity'.
+# Marker Size: taps the slider track near its left end. Opacity: opens the dropdown, scrolls it to the
+# lower values and picks the top row. Tapped by position: the panel has no accessibility labels.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    when:
+      true: ${String(SLIDER).toLowerCase() == 'marker size'}
+    commands:
+      - tapOn:
+          point: '52%,89%'
+- runFlow:
+    when:
+      true: ${String(SLIDER).toLowerCase() == 'opacity'}
+    commands:
+      - tapOn:
+          point: '88%,84%'
+      - waitForAnimationToEnd:
+          timeout: 1500
+      - swipe:
+          start: '69%,73%'
+          end: '69%,80%'
+          duration: 600
+      - tapOn:
+          point: '69%,73%'
+- waitForAnimationToEnd:
+    timeout: 2000

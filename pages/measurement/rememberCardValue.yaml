@@ -1,0 +1,17 @@
+# Copies the value row of env: OPTION ('Group Size' | 'Group W/H' | 'Adjustment to Zero') from the
+# Group Shot Marker Card and keeps it as output[VAR] (e.g. "0.73 IN 0.70 MOA"). Fails if the row is not shown.
+# Pass env: OPTION and VAR (any name, e.g. 'before'). Use assertCardValueChanged.yaml later.
+# The card has no row labels: the card text is copied whole (cardRowRegex.js output.cardRe) and the row is
+# picked by its units (cardRowValue.js; also works with Group W/H in MOA / MIL).
+appId: com.targetvision.longshot
+---
+- waitForAnimationToEnd:
+    timeout: 2000
+- runScript:
+    file: cardRowRegex.js
+- copyTextFrom:
+    text: '${output.cardRe}'
+- runScript:
+    file: cardRowValue.js
+- assertTrue: ${output.cardRowValue != ''}
+- evalScript: ${output[VAR] = output.cardRowValue}

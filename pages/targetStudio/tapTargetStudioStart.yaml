@@ -1,0 +1,17 @@
+# Home -> START on the Target Studio card ("Pick from your gallery - measure shots without the camera.").
+# Waits for Choosing (its tabs are in the UI tree even under a Resume sheet), then gives an unfinished
+# session's "Resume today's session?" sheet a moment to appear, so callers can check for RESUME.
+# (The Home card itself is titled "Target Studio", so that text cannot be the signal.)
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: 'START'
+    timeout: 30000
+- tapOn: 'START'
+- extendedWaitUntil:
+    visible: '(?s)Longshot\n.*Tab 1 of 2'
+    timeout: 15000
+- extendedWaitUntil:
+    visible: 'RESUME'
+    timeout: 2500
+    optional: true

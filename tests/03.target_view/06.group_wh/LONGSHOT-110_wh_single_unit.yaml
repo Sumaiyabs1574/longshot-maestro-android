@@ -1,0 +1,49 @@
+# Only one W/H unit is active: CM then MIL -> CM deselected, card shows MIL only. Defaults restored at the end.
+appId: com.targetvision.longshot
+name: "LONGSHOT-110 Only one W/H output unit active at a time"
+tags: [target-view, group-wh, needs-camera, needs-longshot-wifi]
+onFlowComplete:
+  - runFlow: ../../../pages/measurement/restoreMeasurementDefaults.yaml
+---
+- runFlow: ../../../pages/common/openTargetViewWithMeasurementAndShots.yaml
+- runFlow: ../../../pages/measurement/openMeasurementMenu.yaml
+# 1. Select Centimeters -> CM selected
+- runFlow:
+    file: ../../../pages/measurement/selectUnit.yaml
+    env:
+      OPTION: 'Group W/H'
+      UNIT: 'CM'
+- runFlow:
+    file: ../../../pages/measurement/assertUnitSelected.yaml
+    env:
+      OPTION: 'Group W/H'
+      UNIT: 'CM'
+# 2. Select MIL -> MIL selected
+- runFlow:
+    file: ../../../pages/measurement/selectUnit.yaml
+    env:
+      OPTION: 'Group W/H'
+      UNIT: 'MIL'
+- runFlow:
+    file: ../../../pages/measurement/assertUnitSelected.yaml
+    env:
+      OPTION: 'Group W/H'
+      UNIT: 'MIL'
+# 3. CM deselected automatically
+- runFlow:
+    file: ../../../pages/measurement/assertUnitNotSelected.yaml
+    env:
+      OPTION: 'Group W/H'
+      UNIT: 'CM'
+# 4. Target View -> W/H shown only in MIL
+- runFlow: ../../../pages/measurement/closeMeasurementMenu.yaml
+- runFlow:
+    file: ../../../pages/measurement/assertCardValueUnit.yaml
+    env:
+      OPTION: 'Group W/H'
+      UNIT: 'MIL'
+- runFlow:
+    file: ../../../pages/measurement/assertCardValueUnitHidden.yaml
+    env:
+      OPTION: 'Group W/H'
+      UNIT: 'CM'

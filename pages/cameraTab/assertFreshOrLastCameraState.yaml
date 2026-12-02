@@ -1,0 +1,13 @@
+# The Camera tab shows one of two states, either one passes:
+# - Generic: "Longshot Cameras" card (assorted camera image) and the "How to connect" button.
+# - Previously connected: last connected camera card with the camera name, no "How to connect".
+# The last camera card has no label, so it is matched by the camera name: add new models to this list.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: 'Longshot Cameras|LR-?\d.*|Hawk.*|Longshot 4K.*'
+    timeout: 15000
+- runFlow:
+    when:
+      visible: 'Longshot Cameras'
+    file: assertGenericCameraCard.yaml

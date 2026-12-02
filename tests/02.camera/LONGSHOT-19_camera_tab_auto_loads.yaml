@@ -1,0 +1,9 @@
+# Android has no Local Network prompt; permissions are granted at launch (Maestro default).
+# We do NOT tap the Camera tab: it must load by itself.
+appId: com.targetvision.longshot
+name: "LONGSHOT-19 Camera tab auto-loads after permission granted"
+tags: [camera]
+---
+- launchApp:
+    clearState: true
+- runFlow: ../../pages/cameraTab/assertCameraTabLoaded.yaml

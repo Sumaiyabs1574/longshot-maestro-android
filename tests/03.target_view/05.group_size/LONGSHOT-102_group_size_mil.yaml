@@ -1,0 +1,33 @@
+# Group Size angular unit MIL: selected, highlighted, card shows MIL. Defaults restored at the end.
+appId: com.targetvision.longshot
+name: "LONGSHOT-102 Select MIL unit for Group Size"
+tags: [target-view, group-size, needs-camera, needs-longshot-wifi, visual-check]
+onFlowComplete:
+  - runFlow: ../../../pages/measurement/restoreMeasurementDefaults.yaml
+---
+- runFlow: ../../../pages/common/openTargetViewWithMeasurementAndShots.yaml
+- runFlow: ../../../pages/measurement/openMeasurementMenu.yaml
+# 1. Select MIL -> MIL selected
+- runFlow:
+    file: ../../../pages/measurement/selectUnit.yaml
+    env:
+      OPTION: 'Group Size'
+      UNIT: 'MIL'
+# 2. MIL highlighted (MOA no longer)
+- runFlow:
+    file: ../../../pages/measurement/assertUnitSelected.yaml
+    env:
+      OPTION: 'Group Size'
+      UNIT: 'MIL'
+- runFlow:
+    file: ../../../pages/measurement/assertUnitNotSelected.yaml
+    env:
+      OPTION: 'Group Size'
+      UNIT: 'MOA'
+- runFlow: ../../../pages/measurement/closeMeasurementMenu.yaml
+# 3. Target View -> Group Size in MIL
+- runFlow:
+    file: ../../../pages/measurement/assertCardValueUnit.yaml
+    env:
+      OPTION: 'Group Size'
+      UNIT: 'MIL'

@@ -1,0 +1,44 @@
+# TC-TS-030: Viewing an unselected item in Browse Preview without selecting it leaves the selection as it was.
+# Test data: ensureLongshot* pages capture the Longshot media this flow needs when it is missing (camera on its Wi-Fi).
+# Qase duplicates: LONGSHOT-272, LONGSHOT-306, LONGSHOT-374, LONGSHOT-419 (same case)
+appId: com.targetvision.longshot
+name: "LONGSHOT-238 Preserve Selection When Returning From Preview"
+tags: [target-studio, selection-sync, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/targetStudio/ensureLongshotPhotos.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 2
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 2
+# 1. Open an unselected item
+- runFlow:
+    file: ../../../pages/targetStudio/openLongshotPreview.yaml
+    env:
+      INDEX: 3
+# 2. Do not select it
+- runFlow: ../../../pages/targetStudio/assertPreviewItemNotSelected.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/assertPreviewSelectionCount.yaml
+    env:
+      COUNT: 2
+# 3. Back to Choosing
+- runFlow: ../../../pages/targetStudio/closePreview.yaml
+# 4-5. Previous items still selected, count unchanged
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 2
+- runFlow:
+    file: ../../../pages/targetStudio/openLongshotPreview.yaml
+    env:
+      INDEX: 1
+- runFlow: ../../../pages/targetStudio/assertPreviewItemSelected.yaml
+- runFlow: ../../../pages/targetStudio/closePreview.yaml

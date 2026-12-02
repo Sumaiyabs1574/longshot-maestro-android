@@ -1,0 +1,38 @@
+# Selects the first env: COUNT photos (1..6) in the Android Photo Picker. Items are labelled
+# "Photo taken on <date> <time>", so they are picked by label and index (newest first).
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: countSteps.js
+    env:
+      COUNT: '${COUNT}'
+- runFlow:
+    when:
+      true: ${output.tsSteps >= 1}
+    commands:
+      - tapOn: { text: 'Photo taken on .*', index: 0 }
+- runFlow:
+    when:
+      true: ${output.tsSteps >= 2}
+    commands:
+      - tapOn: { text: 'Photo taken on .*', index: 1 }
+- runFlow:
+    when:
+      true: ${output.tsSteps >= 3}
+    commands:
+      - tapOn: { text: 'Photo taken on .*', index: 2 }
+- runFlow:
+    when:
+      true: ${output.tsSteps >= 4}
+    commands:
+      - tapOn: { text: 'Photo taken on .*', index: 3 }
+- runFlow:
+    when:
+      true: ${output.tsSteps >= 5}
+    commands:
+      - tapOn: { text: 'Photo taken on .*', index: 4 }
+- runFlow:
+    when:
+      true: ${output.tsSteps >= 6}
+    commands:
+      - tapOn: { text: 'Photo taken on .*', index: 5 }

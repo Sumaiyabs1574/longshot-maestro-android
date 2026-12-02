@@ -1,0 +1,4 @@
+# Live camera screen after tapping OPEN.
+appId: com.targetvision.longshot
+---
+- runFlow: ../cameraTab/assertLiveFeed.yaml

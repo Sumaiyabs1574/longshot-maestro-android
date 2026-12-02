@@ -1,0 +1,27 @@
+# Remembers how many items the Gallery's Image tab holds, so a flow can check a capture added exactly one
+# without clearing the app data (on the camera Wi-Fi a data clear breaks the first launch).
+# Opens the Gallery, Image tab; if it lists media (a date header is shown), opens the newest item and reads
+# the "N of M" counter of the image viewer header ("11 Nov 2026 · 2:11 PM · 2 of 5"). Empty tab -> 0.
+# Sets output.imageCount and output.imageCountNext (imageCount.js). Leaves the app on the viewer/Gallery:
+# open the feed again afterwards (openTargetView relaunches the app).
+appId: com.targetvision.longshot
+---
+- runFlow: ../common/openGallery.yaml
+- runFlow:
+    file: selectGalleryTab.yaml
+    env:
+      TAB: 'Image'
+- runScript:
+    file: imageCount.js
+    env:
+      GALLERY_EMPTY: 'true'
+- runFlow:
+    when:
+      visible: 'Today|Yesterday|[A-Z][a-z]{2} [0-9]{1,2}, [0-9]{4}'
+    commands:
+      - runFlow: openLatestMedia.yaml
+      - copyTextFrom: '.* [0-9]+ of [0-9]+'
+      - runScript:
+          file: imageCount.js
+          env:
+            GALLERY_EMPTY: 'false'

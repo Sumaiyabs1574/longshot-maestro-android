@@ -1,0 +1,13 @@
+# More > Language > 한국어: every text of the More menu is converted to 한국어 - the More page
+# (all rows, headers, links, version), the Select Language sheet (title, 한국어 marked) and the Transfer
+# Legacy Media / No Legacy Media dialogs - and no English text is left. Back to English at the end.
+appId: com.targetvision.longshot
+name: "MORE-11 Change language to 한국어"
+tags: [more-menu, language, pixel-check]
+onFlowComplete:
+  - runFlow: ../../../pages/more/resetLanguage.yaml
+---
+- runFlow:
+    file: ../../../pages/more/verifyLanguageChange.yaml
+    env:
+      LANG: ko

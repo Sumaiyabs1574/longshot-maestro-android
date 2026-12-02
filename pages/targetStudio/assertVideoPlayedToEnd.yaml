@@ -1,0 +1,8 @@
+# The video in Browse Preview plays to its end: its seek bar reaches 100% and the remaining time reads
+# -00:00. Waits up to 60 s (the video starts by itself when the preview opens).
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '-00:00'
+    timeout: 60000
+- assertVisible: '100%'

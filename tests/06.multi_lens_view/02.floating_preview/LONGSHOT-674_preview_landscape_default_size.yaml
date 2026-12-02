@@ -1,0 +1,39 @@
+# LONGSHOT-674 (LONG-1763): Landscape default: 192 x 144 at the left edge above the toolbar. Size on the screenshot; strict part: the split
+# action at the landscape default place opens split view (Action Menu in landscape).
+# Tap points: pages/multiLens/mlPoint.js - worked out from the Figma, NOT measured on the phone yet (tag
+# needs-measure). Readable checks: the Action Menu items are text, so the menu proves split view and which phone
+# view is open; panes and the preview have no labels, so they are checked with pixel compares (pixelcheck.bat
+# must run) and screenshots.
+appId: com.targetvision.longshot
+name: 'LONGSHOT-674 Preview opens at 192 x 144 in landscape the first time'
+tags: [multi-lens-view, long-1763, preview, landscape, visual-check, needs-camera, needs-longshot-wifi, needs-measure]
+onFlowComplete:
+  - runFlow:
+      when:
+        true: ${output.splitOpen}
+      file: ../../../pages/multiLens/closeSplitView.yaml
+  - runFlow: ../../../pages/common/rotateToPortrait.yaml
+---
+- runFlow: ../../../pages/multiLens/startTargetViewShooter.yaml
+- runFlow: ../../../pages/common/rotateToLandscape.yaml
+- runFlow:
+    file: ../../../pages/multiLens/openPreview.yaml
+    env:
+      ORIENT: 'landscape'
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'landscape preview 192x144 at the left edge above the toolbar, picture fills it'
+- runFlow:
+    file: ../../../pages/multiLens/tapPreviewAction.yaml
+    env:
+      ACTION: 'split'
+      ORIENT: 'landscape'
+- runFlow:
+    file: ../../../pages/multiLens/openActionMenu.yaml
+    env:
+      ORIENT: 'landscape'
+- tapOn: 'Close'
+- waitForAnimationToEnd:
+    timeout: 2500
+- runFlow: ../../../pages/common/rotateToPortrait.yaml

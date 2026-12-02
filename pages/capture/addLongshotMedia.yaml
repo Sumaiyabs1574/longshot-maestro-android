@@ -1,0 +1,15 @@
+# Fills the Longshot gallery quickly: opens the camera feed (joins the camera Wi-Fi if needed), takes 3 still images
+# and records 2 short videos (~10 s each). Used after a flow cleared the app data (LONGSHOT-391), so the Target Studio
+# flows after it still have Longshot media to pick. About 1.5 minutes.
+appId: com.targetvision.longshot
+---
+- runFlow: ../common/openLiveTargetView.yaml
+- repeat:
+    times: 3
+    commands:
+      - runFlow: tapCapture.yaml
+      - runFlow: assertImageCaptured.yaml
+- repeat:
+    times: 2
+    commands:
+      - runFlow: recordShortVideo.yaml

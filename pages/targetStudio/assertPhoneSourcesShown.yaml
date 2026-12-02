@@ -1,0 +1,5 @@
+# Phone tab offers both phone sources.
+appId: com.targetvision.longshot
+---
+- assertVisible: 'Phone gallery'
+- assertVisible: 'Camera'

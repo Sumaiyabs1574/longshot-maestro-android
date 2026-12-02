@@ -1,0 +1,9 @@
+# Drags the Group Shot Marker Card from its docked place down-left (by position; no accessibility labels).
+appId: com.targetvision.longshot
+---
+- swipe:
+    start: '70%,18%'
+    end: '40%,30%'
+    duration: 2000
+- waitForAnimationToEnd:
+    timeout: 2000

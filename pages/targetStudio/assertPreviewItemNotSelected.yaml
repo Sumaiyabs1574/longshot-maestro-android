@@ -1,0 +1,4 @@
+# The item in Browse Preview is not selected (button reads SELECT).
+appId: com.targetvision.longshot
+---
+- assertVisible: 'SELECT'

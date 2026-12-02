@@ -1,0 +1,21 @@
+# TC-TS-006: Favorites filter lists favorites (a favorite is made in the app Gallery if none exists).
+# Test data: ensureLongshot* pages capture the Longshot media this flow needs when it is missing (camera on its Wi-Fi).
+appId: com.targetvision.longshot
+name: "LONGSHOT-395 Filter Favorites"
+tags: [target-studio, choosing, visual-check, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/targetStudio/ensureLongshotFavorite.yaml
+# 1. Open Choosing
+- runFlow: ../../../pages/targetStudio/openChoosing.yaml
+# 2. Tap Favorites -> active
+- runFlow:
+    file: ../../../pages/targetStudio/selectFilter.yaml
+    env:
+      FILTER: 'Favorites'
+# 3. Favorite media is listed
+- runFlow: ../../../pages/targetStudio/assertFavoritesShown.yaml
+# 4. Non-favorite media is not listed
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'Favorites filter shows only favorite items'

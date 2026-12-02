@@ -1,0 +1,4 @@
+# Resume sheet summary reads env: ITEMS items and env: MARKERS shot markers.
+appId: com.targetvision.longshot
+---
+- assertVisible: '(?s)Resume today.s session\?.*${ITEMS} items.*${MARKERS} shot markers.*'

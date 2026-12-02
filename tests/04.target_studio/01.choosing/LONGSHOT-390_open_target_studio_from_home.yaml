@@ -1,0 +1,17 @@
+# TC-TS-001: Home -> Target Studio START opens Choosing with nothing selected (a leftover session is discarded first).
+appId: com.targetvision.longshot
+name: "LONGSHOT-390 Open Target Studio from Home"
+tags: [target-studio, choosing, smoke]
+---
+# 1-4. Open the app, Home, Target Studio card -> Start -> Choosing
+- runFlow: ../../../pages/targetStudio/openChoosing.yaml
+# 5. Choosing shows the media sources and selection controls
+- runFlow:
+    file: ../../../pages/targetStudio/assertSourceSelected.yaml
+    env:
+      SOURCE: 'Longshot'
+- runFlow:
+    file: ../../../pages/targetStudio/assertFilterSelected.yaml
+    env:
+      FILTER: 'All'
+- runFlow: ../../../pages/targetStudio/assertNothingSelected.yaml

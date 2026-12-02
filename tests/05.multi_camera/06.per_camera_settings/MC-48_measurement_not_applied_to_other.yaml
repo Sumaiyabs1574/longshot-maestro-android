@@ -1,0 +1,33 @@
+# Per-camera settings: Measurement Active on Target 1 does not make Target 2 Active.
+# Inactive = no Point-of-Aim counter in the toolbar; Target 1's points on Target 2 would be a screenshot check.
+# Target 1 / Target 2 of the Qase case = the first / second camera of the bench (output.CAMERA_1 / CAMERA_2 in
+# pages/common/cameras.js); the flow opens the first by name, and the CAMERAS panel on the feed switches by
+# position (first / second). Switching with the CAMERAS panel shows no "Resume Previous
+# Session?" prompt (only opening a camera from the Camera tab does), so each camera simply keeps its own values.
+appId: com.targetvision.longshot
+name: "MC-48 Measurement Setup of one camera is not applied to the other camera"
+tags: [multi-camera, per-camera-settings, measurement-setup, needs-camera, needs-longshot-wifi, needs-2-cameras]
+env:
+  CAMERAS: '2'
+---
+- runScript: ../../../pages/common/cameras.js
+- runFlow: ../../../pages/multiCamera/openMultiCameraTab.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/openCameraByName.yaml
+    env:
+      CAMERA_NAME: '${output.CAMERA_1}'
+# 1. Measurement Setup on Target 1 -> Active
+- runFlow:
+    file: ../../../pages/common/setupMeasurement.yaml
+    env:
+      TARGET_DISTANCE: '100'
+# 2. Switch to Target 2 -> Measurement not Active, no Target 1 points or PoA
+- runFlow:
+    file: ../../../pages/feedDisplay/switchCamera.yaml
+    env:
+      TO: 'second'
+- runFlow: ../../../pages/measurement/assertMeasurementInactive.yaml
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'Target 2 without reference points or PoA'

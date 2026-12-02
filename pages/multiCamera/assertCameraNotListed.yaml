@@ -1,0 +1,4 @@
+# No camera tile with this name. Pass the name with env: CAMERA_NAME
+appId: com.targetvision.longshot
+---
+- assertNotVisible: '${CAMERA_NAME}'

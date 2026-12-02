@@ -1,0 +1,9 @@
+# The timeline of the open Blinker Shot Settings sheet holds the snapshot env SHOT describes (e.g.
+# '3 snapshots' or 'a new snapshot'). App 5.4.5 labels snapshots with their time, not "Shot 1", and the sheet
+# is not readable by Maestro, so this is a screenshot check (assertShotTimeline.yaml).
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: assertShotTimeline.yaml
+    env:
+      LABEL: 'has ${SHOT}'

@@ -1,0 +1,6 @@
+# Front camera window did NOT open. Same limitation as assertShooterView.yaml: the window has no label,
+# so "not visible" is true whether it opened or not; the flow's screenshot is the real check.
+# TODO(selector): use the Shooter View window's label once the app has one.
+appId: com.targetvision.longshot
+---
+- assertNotVisible: '(?i).*selfie.*'

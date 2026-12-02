@@ -1,0 +1,5 @@
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: 'Open'
+    timeout: 30000

@@ -1,0 +1,49 @@
+# TC-TS-016: Swipe left/right moves through items; the footer position ("i of n") follows. Needs 3+ items.
+# Runs under the Images filter: the newest Longshot items are often videos, and a video autoplays in Preview with
+# the header and footer hidden, so "2 of N" can't be read after the swipe (failed that way on 2026-11-12).
+# Test data: ensureLongshot* pages capture the Longshot media this flow needs when it is missing (camera on its Wi-Fi).
+appId: com.targetvision.longshot
+name: "LONGSHOT-405 Navigate Browse Preview Using Swipe"
+tags: [target-studio, browse-preview, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/targetStudio/ensureLongshotPhotos.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/selectFilter.yaml
+    env:
+      FILTER: 'Images'
+# 1. Open Browse Preview -> first item
+- runFlow:
+    file: ../../../pages/targetStudio/openLongshotPreview.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/assertPreviewPosition.yaml
+    env:
+      POS: '1 of [0-9]+'
+# 2. Swipe left -> next
+- runFlow:
+    file: ../../../pages/targetStudio/swipePreview.yaml
+    env:
+      DIRECTION: 'next'
+- runFlow:
+    file: ../../../pages/targetStudio/assertPreviewPosition.yaml
+    env:
+      POS: '2 of [0-9]+'
+# 3. Swipe left again -> following
+- runFlow:
+    file: ../../../pages/targetStudio/swipePreview.yaml
+    env:
+      DIRECTION: 'next'
+- runFlow:
+    file: ../../../pages/targetStudio/assertPreviewPosition.yaml
+    env:
+      POS: '3 of [0-9]+'
+# 4. Swipe right -> previous
+- runFlow:
+    file: ../../../pages/targetStudio/swipePreview.yaml
+    env:
+      DIRECTION: 'previous'
+- runFlow:
+    file: ../../../pages/targetStudio/assertPreviewPosition.yaml
+    env:
+      POS: '2 of [0-9]+'

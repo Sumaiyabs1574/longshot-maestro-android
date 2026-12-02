@@ -1,0 +1,9 @@
+# Stops a running recording by tapping Capture again (checked on device: the timer disappears).
+# Only taps while the timer is shown, so an extra tap cannot take a still image.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    when:
+      visible: '(Recording )?[0-9]{2}:[0-9]{2}:[0-9]{2}'
+    file: tapCapture.yaml
+- runFlow: assertNotRecording.yaml

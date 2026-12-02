@@ -1,0 +1,70 @@
+# TC-TS-009: One shared selection across Longshot (image + video) and phone gallery; tab badges count each source.
+# Needs photos in the phone gallery.
+# Test data: ensureLongshot* pages capture the Longshot media this flow needs when it is missing (camera on its Wi-Fi).
+appId: com.targetvision.longshot
+name: "LONGSHOT-398 Select Mixed Longshot and Phone Media"
+tags: [target-studio, selection, p1, needs-phone-media, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/targetStudio/ensureLongshotVideo.yaml
+- runFlow: ../../../pages/targetStudio/ensureLongshotPhotos.yaml
+# 1. Select a Longshot image
+- runFlow:
+    file: ../../../pages/targetStudio/selectFilter.yaml
+    env:
+      FILTER: 'Images'
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 1
+# 2. Import one phone-gallery image
+- runFlow:
+    file: ../../../pages/targetStudio/selectSource.yaml
+    env:
+      SOURCE: 'Phone'
+- runFlow: ../../../pages/targetStudio/openPhoneGallery.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/pickPhonePhotos.yaml
+    env:
+      COUNT: 1
+- runFlow: ../../../pages/targetStudio/confirmPhonePicker.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/assertPhoneSummary.yaml
+    env:
+      TEXT: '1 from gallery'
+# 3. Count includes both sources
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 2
+# 4. Select a Longshot video
+- runFlow:
+    file: ../../../pages/targetStudio/selectSource.yaml
+    env:
+      SOURCE: 'Longshot'
+- runFlow:
+    file: ../../../pages/targetStudio/selectFilter.yaml
+    env:
+      FILTER: 'Videos'
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 1
+# 5. One shared selection
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 3
+- runFlow:
+    file: ../../../pages/targetStudio/assertSourceBadge.yaml
+    env:
+      SOURCE: 'Longshot'
+      COUNT: 2
+- runFlow:
+    file: ../../../pages/targetStudio/assertSourceBadge.yaml
+    env:
+      SOURCE: 'Phone'
+      COUNT: 1

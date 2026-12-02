@@ -1,0 +1,37 @@
+# Moves the Marker Size slider up and down, then places a new marker. Sizes are checked on screenshots.
+appId: com.targetvision.longshot
+name: "LONGSHOT-36 Adjust marker size"
+tags: [target-view, shot-marker, needs-camera, needs-longshot-wifi, visual-check]
+# Marker settings are saved by the app: colour, size, opacity and numbering are put back to the defaults
+# at the end (restoreMarkerDefaults.yaml).
+onFlowComplete:
+  - runFlow: ../../../pages/shotMarker/restoreMarkerDefaults.yaml
+---
+- runFlow: ../../../pages/common/openTargetViewWithShots.yaml
+- runFlow: ../../../pages/shotMarker/openMarkerPanel.yaml
+# 1. Increase marker size -> all markers get bigger immediately
+- runFlow:
+    file: ../../../pages/shotMarker/increaseSlider.yaml
+    env:
+      SLIDER: 'Marker Size'
+- takeScreenshot: LONGSHOT-36_size_increased
+# Visual check: all 3 markers are bigger than before.
+# 2. Decrease marker size -> all markers get smaller immediately
+- runFlow:
+    file: ../../../pages/shotMarker/decreaseSlider.yaml
+    env:
+      SLIDER: 'Marker Size'
+- takeScreenshot: LONGSHOT-36_size_decreased
+# Visual check: all 3 markers are smaller than on the previous screenshot.
+# 3. Place a new marker after resizing (panel closed first so the tap reaches the feed)
+- runFlow: ../../../pages/shotMarker/closeMarkerPanel.yaml
+- runFlow:
+    file: ../../../pages/targetView/placeShotMarker.yaml
+    env:
+      POINT: '40%,62%'
+- runFlow:
+    file: ../../../pages/shotMarker/assertMarkerNumber.yaml
+    env:
+      NUMBER: '4'
+- takeScreenshot: LONGSHOT-36_new_marker_size
+# Visual check: the new marker has the same (current) size as the other markers.

@@ -1,0 +1,7 @@
+# Places one shot marker on the photo in the workspace (centre of the photo).
+appId: com.targetvision.longshot
+---
+- tapOn:
+    point: '50%,50%'
+- waitForAnimationToEnd:
+    timeout: 1500

@@ -1,0 +1,95 @@
+# Changes the app language from the More page and checks that every text of the More menu follows:
+#   1. Language row -> "Select Language" sheet -> LANG; the sheet closes and the row shows LANG
+#   2. Every More page text is in LANG, and no English text is left
+#   3. The sheet again: title in LANG, LANG marked as selected; closed with X
+#   4. Import -> "Transfer Legacy Media?" dialog in LANG -> Cancel
+#   5. Import -> Confirm -> "No Legacy Media" dialog in LANG -> Dismiss (phone without media of the old app)
+#   6. Enable Camera Audio ON -> "Enable Camera Audio?" dialog in LANG -> Cancel (switch stays OFF)
+#   env LANG = esMX | esES | vi | zh | ko | de | fr | it
+# Starts anywhere in the app (the app is opened on the More tab in English first).
+appId: com.targetvision.longshot
+---
+- runFlow: resetLanguage.yaml
+- runFlow:
+    file: ensureSwitchOff.yaml
+    env:
+      SWITCH: audio
+- runFlow:
+    file: assertMoreTexts.yaml
+    env:
+      LANG: en
+# 1. change the language
+- runFlow:
+    file: selectLanguage.yaml
+    env:
+      LANG: ${LANG}
+# 2. every text converted
+- runFlow:
+    file: assertMoreTexts.yaml
+    env:
+      LANG: ${LANG}
+- runFlow:
+    file: assertNoEnglishOnMore.yaml
+    env:
+      LANG: ${LANG}
+- takeScreenshot: 'more_page_${LANG}'
+# 3. the sheet in the new language
+- runFlow: openLanguageSheet.yaml
+- runFlow:
+    file: assertLanguageSheet.yaml
+    env:
+      LANG: ${LANG}
+- runFlow: closeLanguageSheetX.yaml
+# 4. Transfer Legacy Media dialog
+- runFlow:
+    file: tapImport.yaml
+    env:
+      LANG: ${LANG}
+- runFlow:
+    file: assertTransferDialog.yaml
+    env:
+      LANG: ${LANG}
+- runFlow:
+    file: cancelTransfer.yaml
+    env:
+      LANG: ${LANG}
+# 5. No Legacy Media dialog
+- runFlow:
+    file: tapImport.yaml
+    env:
+      LANG: ${LANG}
+- runFlow:
+    file: confirmTransfer.yaml
+    env:
+      LANG: ${LANG}
+- runFlow:
+    file: assertNoLegacyMedia.yaml
+    env:
+      LANG: ${LANG}
+- runFlow:
+    file: dismissNoLegacyMedia.yaml
+    env:
+      LANG: ${LANG}
+# 6. Enable Camera Audio dialog
+- runFlow:
+    file: toggleSwitch.yaml
+    env:
+      SWITCH: audio
+- runFlow:
+    file: assertCameraAudioDialog.yaml
+    env:
+      LANG: ${LANG}
+- runFlow:
+    file: answerCameraAudioDialog.yaml
+    env:
+      ANSWER: cancel
+      LANG: ${LANG}
+- runFlow:
+    file: assertSwitch.yaml
+    env:
+      SWITCH: audio
+      STATE: 'off'
+- runFlow:
+    file: assertMoreTexts.yaml
+    env:
+      LANG: ${LANG}

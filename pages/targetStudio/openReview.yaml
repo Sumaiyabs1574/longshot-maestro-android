@@ -1,0 +1,12 @@
+# Taps thumbnail env: INDEX (1 = first selected) in the "Your selection" bar -> Review of the selected items.
+# The thumbnails have no labels; they sit in one row in selection order (SM-A135F portrait: x 104 + 147 per
+# item, y 2074, about 7 fit on screen). The bar grows upwards when it shows a hint, so y stays the same.
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: reviewPoints.js
+    env:
+      INDEX: '${INDEX}'
+- tapOn:
+    point: '${output.tsPoint}'
+- runFlow: assertReviewOpen.yaml

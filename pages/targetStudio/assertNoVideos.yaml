@@ -1,0 +1,4 @@
+# Videos filter with no Longshot video.
+appId: com.targetvision.longshot
+---
+- assertVisible: 'No videos yet'

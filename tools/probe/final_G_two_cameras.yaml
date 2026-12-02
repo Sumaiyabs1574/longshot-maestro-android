@@ -1,0 +1,60 @@
+# LONG-1777 final build, area G: two cameras (item 11). Starts on the Camera tab on the two-camera Wi-Fi
+# (MARKS-306540-7) showing "Camera 6, Online" and "Camera 7, Online". Every check is optional.
+appId: com.targetvision.longshot
+---
+- assertVisible:
+    text: 'Camera 6, Online'
+    enabled: true
+    optional: true
+- assertVisible:
+    text: 'Camera 7, Online'
+    enabled: true
+    optional: true
+- tapOn: 'Camera 6, Online'
+- extendedWaitUntil:
+    visible: 'Frame Correction'
+    timeout: 30000
+- tapOn: 'Cameras'
+- waitForAnimationToEnd:
+    timeout: 2000
+- assertVisible:
+    text: '(?s)CAMERAS 2/2.*'
+    optional: true
+- assertVisible:
+    text: 'Camera 6, Online'
+    selected: true
+    optional: true
+- assertVisible:
+    text: 'Camera 7, Online'
+    selected: false
+    enabled: true
+    optional: true
+- takeScreenshot: final_G_panel_two_cameras
+# switch to Camera 7 from the panel: selected moves
+- tapOn: 'Camera 7, Online'
+- waitForAnimationToEnd:
+    timeout: 3000
+- extendedWaitUntil:
+    visible: 'Frame Correction'
+    timeout: 30000
+    optional: true
+- runFlow:
+    when:
+      notVisible: '(?s)CAMERAS 2/2.*'
+    commands:
+      - tapOn: 'Cameras'
+      - waitForAnimationToEnd:
+          timeout: 2000
+- assertVisible:
+    text: 'Camera 7, Online'
+    selected: true
+    optional: true
+- assertVisible:
+    text: 'Camera 6, Online'
+    selected: false
+    optional: true
+- tapOn: 'Close'
+- extendedWaitUntil:
+    notVisible: '(?s)CAMERAS 2/2.*'
+    timeout: 3000
+    optional: true

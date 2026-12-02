@@ -1,0 +1,4 @@
+# Turns Wi-Fi off WITHOUT restarting the app, so the app must notice the change by itself.
+appId: com.targetvision.longshot
+---
+- setAirplaneMode: enabled

@@ -1,0 +1,7 @@
+# The "Measurement" distance dialog (Reference Size + Target Distance) is (still) shown.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: 'Reference Size'
+    timeout: 10000
+- assertVisible: 'Target Distance'

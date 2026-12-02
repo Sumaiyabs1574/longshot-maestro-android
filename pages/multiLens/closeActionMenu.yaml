@@ -1,0 +1,15 @@
+# Closes the Action Menu without choosing an item: taps the divider again.
+# TODO(measure): confirm a second divider tap closes the menu; if not, use the app-bar spot (tapOutside.yaml).
+# Maestro's hierarchy can keep a stale "Swap sides" node for a while after a menu closes (seen with the old menu,
+# README), so the closing is not asserted. env: ORIENT.
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: mlPoint.js
+    env:
+      NAME: 'divider'
+      ORIENT: "${typeof ORIENT !== 'undefined' ? ORIENT : 'portrait'}"
+- tapOn:
+    point: '${output.mlPoint}'
+- waitForAnimationToEnd:
+    timeout: 1500

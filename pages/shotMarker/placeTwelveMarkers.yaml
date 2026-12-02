@@ -1,0 +1,17 @@
+# Places 12 shot markers in a 3 x 4 grid (x 30/45/60 %, y 42/48/54/60 %).
+# The photo only covers y 39-64 % of the screen (SM-A135F portrait), so all rows stay inside it.
+# Use on a feed WITHOUT measurement (these points overlap the measurement reference points).
+appId: com.targetvision.longshot
+---
+- runFlow: { file: ../targetView/placeShotMarker.yaml, env: { POINT: '30%,42%' } }
+- runFlow: { file: ../targetView/placeShotMarker.yaml, env: { POINT: '45%,42%' } }
+- runFlow: { file: ../targetView/placeShotMarker.yaml, env: { POINT: '60%,42%' } }
+- runFlow: { file: ../targetView/placeShotMarker.yaml, env: { POINT: '30%,48%' } }
+- runFlow: { file: ../targetView/placeShotMarker.yaml, env: { POINT: '45%,48%' } }
+- runFlow: { file: ../targetView/placeShotMarker.yaml, env: { POINT: '60%,48%' } }
+- runFlow: { file: ../targetView/placeShotMarker.yaml, env: { POINT: '30%,54%' } }
+- runFlow: { file: ../targetView/placeShotMarker.yaml, env: { POINT: '45%,54%' } }
+- runFlow: { file: ../targetView/placeShotMarker.yaml, env: { POINT: '60%,54%' } }
+- runFlow: { file: ../targetView/placeShotMarker.yaml, env: { POINT: '30%,60%' } }
+- runFlow: { file: ../targetView/placeShotMarker.yaml, env: { POINT: '45%,60%' } }
+- runFlow: { file: ../targetView/placeShotMarker.yaml, env: { POINT: '60%,60%' } }

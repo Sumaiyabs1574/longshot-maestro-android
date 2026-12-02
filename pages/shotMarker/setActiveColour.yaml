@@ -1,0 +1,10 @@
+# Opens the marker panel, picks env: COLOUR, closes the panel
+# = makes that colour's shot group active (creates the group if it does not exist yet).
+appId: com.targetvision.longshot
+---
+- runFlow: openMarkerPanel.yaml
+- runFlow:
+    file: selectColour.yaml
+    env:
+      COLOUR: '${COLOUR}'
+- runFlow: closeMarkerPanel.yaml

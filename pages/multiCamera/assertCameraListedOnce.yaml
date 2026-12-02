@@ -1,0 +1,10 @@
+# The camera is listed EXACTLY once: the name is visible, and there is no second element with it.
+# Pass the name with env: CAMERA_NAME
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '${CAMERA_NAME}'
+    timeout: 30000
+- assertNotVisible:
+    text: '${CAMERA_NAME}'
+    index: 1

@@ -1,0 +1,6 @@
+# CONTINUE (Choosing or Browse Preview) can be tapped.
+appId: com.targetvision.longshot
+---
+- assertVisible:
+    text: 'CONTINUE'
+    enabled: true

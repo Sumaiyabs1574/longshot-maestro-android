@@ -1,0 +1,25 @@
+# FR-4.2: picking the camera that is already open changes nothing.
+appId: com.targetvision.longshot
+name: "MC-14 Selecting the current camera in the drop-down keeps the feed unchanged"
+tags: [multi-camera, camera, needs-camera, needs-longshot-wifi, needs-2-cameras, visual-check]
+env:
+  CAMERAS: '2'
+---
+- runScript: ../../../pages/common/cameras.js
+- runFlow: ../../../pages/multiCamera/openMultiCameraTab.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/openCameraByName.yaml
+    env:
+      CAMERA_NAME: '${output.CAMERA_1}'
+# 1. Pick the camera that is already open
+- runFlow:
+    file: ../../../pages/feedDisplay/switchCamera.yaml
+    env:
+      TO: 'first'
+# 2. The panel is closed and the feed keeps running
+- runFlow: ../../../pages/cameraTab/assertLiveFeed.yaml
+- runFlow: ../../../pages/feedDisplay/watchFeed.yaml
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'feed after selecting the camera that was already active'

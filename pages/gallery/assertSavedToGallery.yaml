@@ -1,0 +1,11 @@
+# After Download: a green "Saved to gallery" banner shows for about 2 s, then the selection is cleared
+# (the "N selected" header goes away). Same banner for one or several items (app 5.4.5).
+# Maestro cannot list phone files, so the saved file itself is not checked here.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: 'Saved to gallery'
+    timeout: 5000
+- extendedWaitUntil:
+    notVisible: '[0-9]+ selected'
+    timeout: 5000

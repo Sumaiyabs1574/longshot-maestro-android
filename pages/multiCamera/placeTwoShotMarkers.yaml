@@ -1,0 +1,12 @@
+# Places 2 shot markers near the middle of the feed (the first two points of ../common/placeShotMarkers.yaml).
+# Multi-camera flows use it on the second camera, so the two cameras end up with different shot counts (3 / 2).
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: ../targetView/placeShotMarker.yaml
+    env:
+      POINT: '46%,46%'
+- runFlow:
+    file: ../targetView/placeShotMarker.yaml
+    env:
+      POINT: '54%,48%'

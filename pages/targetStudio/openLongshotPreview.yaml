@@ -1,0 +1,11 @@
+# Taps Longshot item env: INDEX once -> Browse Preview of that item.
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: longshotPoints.js
+    env:
+      INDEX: '${INDEX}'
+      ACTION: 'tile'
+- tapOn:
+    point: '${output.tsPoint}'
+- runFlow: assertPreviewOpen.yaml

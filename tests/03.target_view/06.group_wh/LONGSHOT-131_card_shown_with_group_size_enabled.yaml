@@ -1,0 +1,36 @@
+# Shot group exists, Measurement disabled -> enable Measurement and Group Size (W/H and Adjustment OFF so only
+# Group Size drives the card) -> Group Shot Marker Card appears. Defaults restored at the end.
+appId: com.targetvision.longshot
+name: "LONGSHOT-131 Card shown when Measurement and Group Size are enabled"
+tags: [target-view, group-wh, needs-camera, needs-longshot-wifi]
+onFlowComplete:
+  - runFlow: ../../../pages/measurement/restoreMeasurementDefaults.yaml
+---
+- runFlow: ../../../pages/common/openTargetViewWithShots.yaml
+# 1. Enable Measurement -> Measurement mode active
+- runFlow: ../../../pages/common/setupMeasurement.yaml
+# 2. Enable Group Size -> toggle ON without error
+- runFlow: ../../../pages/measurement/openMeasurementMenu.yaml
+- runFlow:
+    file: ../../../pages/measurement/ensureOptionOff.yaml
+    env:
+      OPTION: 'Group W/H'
+- runFlow:
+    file: ../../../pages/measurement/ensureOptionOff.yaml
+    env:
+      OPTION: 'Adjustment to Zero'
+- runFlow:
+    file: ../../../pages/measurement/ensureOptionOn.yaml
+    env:
+      OPTION: 'Group Size'
+- runFlow:
+    file: ../../../pages/measurement/assertOptionOn.yaml
+    env:
+      OPTION: 'Group Size'
+- runFlow: ../../../pages/measurement/closeMeasurementMenu.yaml
+# 3. Group Shot Marker Card visible on the feed
+- runFlow: ../../../pages/targetView/assertShotMarkerCard.yaml
+- runFlow:
+    file: ../../../pages/measurement/assertCardRow.yaml
+    env:
+      OPTION: 'Group Size'

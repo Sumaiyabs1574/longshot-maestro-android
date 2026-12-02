@@ -1,0 +1,20 @@
+# Picks the colour of the new group in "Choose New Group Color". Pass env: COLOUR =
+# Red | Blue | Green | Orange | Pink | Purple. The swatches have no labels, so they are tapped by position.
+# The picker opens after the new PoA is placed and "Confirm Placement" is tapped (app 5.4.5); Green is
+# preselected.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    when:
+      visible: 'Confirm Placement'
+    commands:
+      - tapOn: 'Confirm Placement'
+- extendedWaitUntil:
+    visible: 'Choose New Group Color'
+    timeout: 10000
+- runScript:
+    file: poaColourPoint.js
+- tapOn:
+    point: '${output.colourPoint}'
+- waitForAnimationToEnd:
+    timeout: 2000

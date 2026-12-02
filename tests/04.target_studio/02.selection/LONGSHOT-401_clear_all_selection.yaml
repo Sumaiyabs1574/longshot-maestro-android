@@ -1,0 +1,26 @@
+# TC-TS-012: Clear selection (X + "Discard selection?" -> DISCARD) empties the selection and leaves selection mode; the media stays.
+# Test data: ensureLongshot* pages capture the Longshot media this flow needs when it is missing (camera on its Wi-Fi).
+appId: com.targetvision.longshot
+name: "LONGSHOT-401 Clear All Selection"
+tags: [target-studio, selection, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/targetStudio/ensureLongshotPhotos.yaml
+# 1-2. Select several items
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 2
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 2
+# 3. Clear selection
+- runFlow: ../../../pages/targetStudio/clearSelection.yaml
+# 4-5. Count 0/8, selection mode exits (header back to "Target Studio")
+- runFlow: ../../../pages/targetStudio/assertNothingSelected.yaml
+# 6. The original media is still there
+- runFlow: ../../../pages/targetStudio/assertLongshotHasMedia.yaml

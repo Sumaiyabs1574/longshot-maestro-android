@@ -1,0 +1,13 @@
+# Probe for LONG-1777 build 2: opens Shot Marker Settings, closes it by its "Close" label and times how long
+# the panel stays in the tree.
+appId: com.targetvision.longshot
+---
+- runFlow: ../../pages/shotMarker/openMarkerPanel.yaml
+- assertVisible: 'Shot Marker Settings.*'
+- tapOn: 'Close'
+- extendedWaitUntil:
+    notVisible: 'Shot Marker Settings.*'
+    timeout: 5000
+- assertVisible:
+    id: 'marker_settings_button'
+    text: 'Markers shown, .*'

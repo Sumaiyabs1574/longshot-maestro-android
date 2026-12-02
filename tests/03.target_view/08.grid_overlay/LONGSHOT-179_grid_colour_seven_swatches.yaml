@@ -1,0 +1,12 @@
+# The grid colour picker has exactly 7 swatches: Red, Orange, Blue, Green, Yellow, Black, White (semi-transparent).
+appId: com.targetvision.longshot
+name: "LONGSHOT-179 Grid colour picker has 7 swatches in order"
+tags: [target-view, grid-overlay, needs-camera, needs-longshot-wifi, visual-check]
+---
+- runFlow: ../../../pages/common/openTargetViewWithMeasurement.yaml
+- runFlow: ../../../pages/grid/openGridSettings.yaml
+# 1. Observe the colour picker -> 7 swatches in the expected order
+- runFlow: ../../../pages/grid/assertGridColourSwatches.yaml
+- takeScreenshot: LONGSHOT-179_colour_swatches
+# Visual check: exactly 7 swatches, Red, Orange, Blue, Green, Yellow, Black, White (semi-transparent)
+- runFlow: ../../../pages/measurement/closeMeasurementMenu.yaml

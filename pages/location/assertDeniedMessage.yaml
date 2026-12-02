@@ -1,0 +1,4 @@
+# TODO(selector): put the exact message your app shows after Don't allow.
+appId: com.targetvision.longshot
+---
+- assertVisible: '(?i).*location.*'

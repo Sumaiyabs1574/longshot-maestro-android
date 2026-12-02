@@ -1,0 +1,36 @@
+# The "Select Language" sheet: its title in LANG, the 9 languages in their own names, and the row of LANG
+# marked as selected. The selection is only drawn (orange frame and tick, no accessibility state), so it is a
+# pixel check on the frame's top edge (1 px below the row's top), orange only on the selected row.
+#   env LANG = en | esMX | esES | vi | zh | ko | de | fr | it
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: strings.js
+    env:
+      LANG: ${LANG}
+- extendedWaitUntil:
+    visible: ${output.more.sheetTitle}
+    timeout: 5000
+    label: 'Sheet title in ${LANG}'
+- assertVisible: ${output.langNames.en}
+- assertVisible: ${output.langNames.esMX}
+- assertVisible: ${output.langNames.esES}
+- assertVisible: ${output.langNames.vi}
+- assertVisible: ${output.langNames.zh}
+- assertVisible: ${output.langNames.ko}
+- assertVisible: ${output.langNames.de}
+- assertVisible: ${output.langNames.fr}
+- assertVisible: ${output.langNames.it}
+- runFlow:
+    file: ../common/pixelCheck.yaml
+    env:
+      PX: 'colour at=540,${output.lang.frameY} is=orange radius=0'
+      LABEL: '${LANG}_marked_selected'
+# English is the first row: when another language is selected, English must not be marked.
+- runFlow:
+    when:
+      true: ${LANG != 'en'}
+    file: ../common/pixelCheck.yaml
+    env:
+      PX: 'colour at=540,1073 not=orange radius=0'
+      LABEL: 'English_not_marked'

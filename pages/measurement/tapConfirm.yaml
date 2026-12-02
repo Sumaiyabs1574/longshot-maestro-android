@@ -1,0 +1,8 @@
+# CONFIRM on Measurement Setup (enabled once REF 1, REF 2 and POA are placed) -> "Measurement" dialog
+# with Reference Size and Target Distance.
+appId: com.targetvision.longshot
+---
+- tapOn: 'CONFIRM'
+- extendedWaitUntil:
+    visible: 'Reference Size'
+    timeout: 10000

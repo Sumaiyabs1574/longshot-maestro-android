@@ -1,0 +1,7 @@
+# Browse Preview header reads "env: COUNT of 8 selected".
+# Waits up to 30 s: on a video item the header is hidden while the video plays (see assertPreviewOpen.yaml).
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '(?s).*\n${COUNT} of 8 selected'
+    timeout: 30000

@@ -1,0 +1,19 @@
+# TC-SCS-002: Both split view panels show a live feed. Updated for LONG-1763 (camera button -> preview -> split view).
+appId: com.targetvision.longshot
+name: "LONGSHOT-437 Live feed in both split screen panels"
+tags: [target-view, shooter-view-split, needs-camera, needs-longshot-wifi, needs-measure, visual-check]
+onFlowComplete:
+  - runFlow:
+      when:
+        true: ${output.splitOpen}
+      file: ../../../pages/shooterView/exitSplitScreen.yaml
+---
+- runFlow: ../../../pages/common/openTargetView.yaml
+# 1. Open split view -> opens
+- runFlow: ../../../pages/shooterView/enterSplitScreen.yaml
+# 2./3. Upper and lower panels show a live feed
+- takeScreenshot: LONGSHOT-437_t0
+- runFlow: ../../../pages/feedDisplay/watchFeed.yaml
+- takeScreenshot: LONGSHOT-437_t10
+# Visual check: both panels changed between t0 and t10 (both are live, none frozen or black).
+- runFlow: ../../../pages/shooterView/exitSplitScreen.yaml

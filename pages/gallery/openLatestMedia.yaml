@@ -1,0 +1,15 @@
+# Opens the newest media item (first thumbnail) in the viewer: a TAP opens it in this app.
+# The image viewer shows "N of M", but the video viewer exposes nothing to accessibility (it plays
+# full screen), so we check the Gallery grid's tab bar is gone, which is true for both.
+# Optional env LAYOUT: portrait (default) | landscape | split (../common/layoutPoint.js NAME galleryFirst).
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: ../common/layoutPoint.js
+    env:
+      NAME: 'galleryFirst'
+- tapOn:
+    point: '${output.layoutPoint}'
+- extendedWaitUntil:
+    notVisible: 'Favorites'
+    timeout: 5000

@@ -1,0 +1,9 @@
+# "Resume today's session?" sheet: summary "Started <time> · N items · M shot markers", the items in
+# selection order, START NEW and RESUME.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '(?s)Resume today.s session\?.*'
+    timeout: 10000
+- assertVisible: 'START NEW'
+- assertVisible: 'RESUME'

@@ -1,0 +1,15 @@
+# The app stays open while Wi-Fi goes off: it must show the message without a restart.
+appId: com.targetvision.longshot
+name: "WIFI-10 Wi-Fi turned off while the app is open"
+tags: [wifi, real-device]
+onFlowComplete:
+  - runFlow: ../../pages/wifi/wifiOn.yaml
+---
+- runFlow:
+    file: ../../pages/wifi/connectSavedWifi.yaml
+    env:
+      WIFI_NAME: "BS23 - Guest"
+- runFlow: ../../pages/cameraTab/assertNotConnectedToLongshot.yaml
+- runFlow: ../../pages/wifi/wifiOffKeepApp.yaml
+- runFlow: ../../pages/cameraTab/assertWifiOffMessage.yaml
+- runFlow: ../../pages/cameraTab/assertGenericCameraCard.yaml

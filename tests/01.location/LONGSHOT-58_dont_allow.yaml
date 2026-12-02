@@ -1,0 +1,9 @@
+appId: com.targetvision.longshot
+name: "LONGSHOT-58 Don't allow shows message"
+tags: [location, android]
+---
+- runFlow: ../../pages/common/launchFresh.yaml
+- runFlow: ../../pages/location/triggerPrompt.yaml
+- runFlow: ../../pages/location/assertPromptVisible.yaml
+- runFlow: ../../pages/location/deny.yaml
+- runFlow: ../../pages/location/assertDeniedMessage.yaml

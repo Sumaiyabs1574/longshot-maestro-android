@@ -1,0 +1,12 @@
+# Taps the Language row and waits for the "Select Language" sheet (title in any app language).
+# The row shares one label with the other Preferences rows, so it is tapped by position (SM-A135F).
+appId: com.targetvision.longshot
+---
+- runScript: strings.js
+- tapOn:
+    point: '50%,17%'
+- extendedWaitUntil:
+    visible: ${output.anySheetTitle}
+    timeout: 5000
+- waitForAnimationToEnd:
+    timeout: 2000

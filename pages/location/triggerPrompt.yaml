@@ -1,0 +1,7 @@
+# If Longshot asks for location only after you open a screen, tap that tab here.
+# TODO(selector): replace 'Camera' with your real tab text or id. Harmless if not found.
+appId: com.targetvision.longshot
+---
+- tapOn:
+    text: 'Camera'
+    optional: true

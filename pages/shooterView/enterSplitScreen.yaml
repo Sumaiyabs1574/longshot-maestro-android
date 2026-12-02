@@ -1,0 +1,7 @@
+# Live feed -> camera button -> floating preview -> split view, for flows that go on working in split view (portrait),
+# checked with the Action Menu. Also used by cameraTab/openFirstCamera.yaml when env LAYOUT=split.
+# The phone pane is Shooter View, unless env PHONE_VIEW = 'range' (Range View) or 'both' (both phone views,
+# LONG-1764 phones only) - see multiLens/openSplitView.yaml.
+appId: com.targetvision.longshot
+---
+- runFlow: ../multiLens/openSplitView.yaml

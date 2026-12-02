@@ -1,0 +1,6 @@
+# Source tab env: SOURCE ('Longshot' | 'Phone') is the selected one (the tabs expose "selected").
+appId: com.targetvision.longshot
+---
+- assertVisible:
+    text: '(?s)${SOURCE}\n.*Tab [12] of 2'
+    selected: true

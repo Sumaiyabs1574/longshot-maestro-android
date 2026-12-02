@@ -1,0 +1,11 @@
+# Preview of a phone item: header "<file name>\nN of 8 selected", footer "<date> · <time> · i of n · Phone",
+# REMOVE and CONTINUE (no SELECT / DESELECT: a phone item is in the selection while it is on the Phone tab).
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '(?s).*\n[0-8] of 8 selected'
+    timeout: 30000
+- assertVisible: '.*[0-9]+ of [0-9]+.*Phone'
+- assertVisible: 'REMOVE'
+- assertVisible: 'CONTINUE'
+- assertNotVisible: 'SELECT|DESELECT'

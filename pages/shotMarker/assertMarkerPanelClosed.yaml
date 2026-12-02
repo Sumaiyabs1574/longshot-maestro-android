@@ -1,0 +1,8 @@
+# Marker panel is gone: its title has left the tree (labelled builds) and the stream toolbar
+# ("Frame Correction") is readable (see assertMarkerPanelOpen.yaml).
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: ../common/assertPanelClosed.yaml
+    env:
+      TITLE: '(?s)Shot Marker Settings.*'

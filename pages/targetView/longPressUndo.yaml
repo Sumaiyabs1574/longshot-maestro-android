@@ -1,0 +1,5 @@
+# Tap-and-hold Undo opens the "Clear Markers" prompt (CANCEL / CLEAR MARKERS). Tapped by position.
+appId: com.targetvision.longshot
+---
+- longPressOn:
+    point: '38%,96%'

@@ -1,0 +1,27 @@
+# LONG-1744 Preview & Select: a Longshot video plays as a whole in Preview (its seek bar runs to 100% and -00:00), and
+# the header and SELECT come back when it ends.
+# Test data: ensureLongshot* pages capture the Longshot media this flow needs when it is missing (camera on its Wi-Fi).
+appId: com.targetvision.longshot
+name: "STUDIO-7 Preview Plays The Whole Video"
+tags: [target-studio, browse-preview, long-1744, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/targetStudio/ensureLongshotVideo.yaml
+- runFlow: ../../../pages/targetStudio/openChoosing.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/selectFilter.yaml
+    env:
+      FILTER: 'Videos'
+# 1. Open the newest video (it starts by itself)
+- runScript:
+    file: ../../../pages/targetStudio/longshotPoints.js
+    env:
+      INDEX: 1
+      ACTION: 'tile'
+- tapOn:
+    point: '${output.tsPoint}'
+# 2. It plays to the end
+- runFlow: ../../../pages/targetStudio/assertVideoPlayedToEnd.yaml
+# 3. Header, footer and SELECT are back
+- runFlow: ../../../pages/targetStudio/assertPreviewOpen.yaml
+- runFlow: ../../../pages/targetStudio/assertPreviewItemNotSelected.yaml
+- runFlow: ../../../pages/targetStudio/closePreview.yaml

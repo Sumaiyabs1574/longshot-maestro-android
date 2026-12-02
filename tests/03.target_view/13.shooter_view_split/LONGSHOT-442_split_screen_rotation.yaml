@@ -1,0 +1,33 @@
+# TC-SCS-007: Split view stays active and laid out correctly in landscape.
+# Updated for LONG-1763: landscape is now checked too - the upright divider opens the Action Menu (Target View on
+# the right, phone view on the left). Portrait is always restored at the end.
+appId: com.targetvision.longshot
+name: "LONGSHOT-442 Split screen during device rotation"
+tags: [target-view, shooter-view-split, needs-camera, needs-longshot-wifi, needs-measure, landscape, visual-check]
+onFlowComplete:
+  - runFlow: ../../../pages/common/rotateToPortrait.yaml
+  - runFlow:
+      when:
+        true: ${output.splitOpen}
+      file: ../../../pages/shooterView/exitSplitScreen.yaml
+---
+- runFlow: ../../../pages/common/openTargetView.yaml
+# 1.-2. Open Shooter View, split view
+- runFlow: ../../../pages/shooterView/enterSplitScreen.yaml
+# 3. Rotate to landscape -> split view stays, both feeds visible, no layout issues, no crash
+- runFlow: ../../../pages/common/rotateToLandscape.yaml
+- runFlow:
+    file: ../../../pages/multiLens/openActionMenu.yaml
+    env:
+      ORIENT: 'landscape'
+- runFlow:
+    file: ../../../pages/multiLens/closeActionMenu.yaml
+    env:
+      ORIENT: 'landscape'
+- takeScreenshot: LONGSHOT-442_landscape
+# Visual check: Target View right, phone view left, upright divider; no overlap, stretching or clipping.
+- runFlow: ../../../pages/common/rotateToPortrait.yaml
+- runFlow: ../../../pages/shooterView/assertSplitScreen.yaml
+- takeScreenshot: LONGSHOT-442_portrait_again
+# Visual check: layout is back to normal portrait split view.
+- runFlow: ../../../pages/shooterView/exitSplitScreen.yaml

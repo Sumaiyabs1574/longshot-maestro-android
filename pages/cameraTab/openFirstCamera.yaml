@@ -1,0 +1,28 @@
+# Taps OPEN on the first camera card (e.g. "Hawk"), then closes the
+# "Resume Previous Session?" dialog that appears when a session from today exists.
+# When the app has briefly lost the camera the card shows SCAN instead of OPEN: tap it and wait.
+# Joins the camera Wi-Fi first if the phone is not on it.
+# With env LAYOUT=split (run the suite in Split Screen: run_split.bat) the stream is then put in Split Screen,
+# so every flow that opens a stream works in Split Screen (feed taps are moved by ../common/feedPoint.js).
+appId: com.targetvision.longshot
+---
+- runFlow: ../common/ensureCameraWifi.yaml
+- extendedWaitUntil:
+    visible: 'OPEN|SCAN'
+    timeout: 30000
+- runFlow:
+    when:
+      visible: 'SCAN'
+    commands:
+      - tapOn: 'SCAN'
+      - extendedWaitUntil:
+          visible: 'OPEN'
+          timeout: 60000
+- tapOn:
+    text: 'OPEN'
+    index: 0
+- runFlow: dismissResumeSession.yaml
+- runFlow:
+    when:
+      true: ${typeof LAYOUT !== 'undefined' && String(LAYOUT).toLowerCase() == 'split'}
+    file: ../shooterView/enterSplitScreen.yaml

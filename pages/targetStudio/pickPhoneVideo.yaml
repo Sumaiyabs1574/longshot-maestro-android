@@ -1,0 +1,4 @@
+# Selects the newest video in the Android Photo Picker ("Video taken on ... with duration ...").
+appId: com.targetvision.longshot
+---
+- tapOn: { text: 'Video taken on .*', index: 0 }

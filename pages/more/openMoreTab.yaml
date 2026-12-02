@@ -1,0 +1,13 @@
+# Bottom navigation: the More tab is the third icon (the icons have no label in the app, so it is tapped by
+# position, SM-A135F 1080x2408). Waits for the More page in any app language (its Version line).
+# Right after launchApp the first tap can land before the tab bar reacts, so it is retried.
+appId: com.targetvision.longshot
+---
+- waitForAnimationToEnd:
+    timeout: 3000
+- retry:
+    maxRetries: 2
+    commands:
+      - tapOn:
+          point: '67%,94%'
+      - runFlow: assertMorePageOpen.yaml

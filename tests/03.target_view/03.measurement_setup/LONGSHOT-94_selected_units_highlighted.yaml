@@ -1,0 +1,42 @@
+# Distance calibration dialog: the selected Reference Size and Target Distance units are highlighted,
+# the others are not (CM and M are used so both rows change from their defaults).
+appId: com.targetvision.longshot
+name: "LONGSHOT-94 Selected units are visually highlighted"
+tags: [target-view, measurement-setup, needs-camera, needs-longshot-wifi, visual-check]
+---
+- runFlow: ../../../pages/common/openTargetView.yaml
+- runFlow: ../../../pages/measurement/openDistanceDialog.yaml
+# 1. Select a Reference Size unit
+- runFlow:
+    file: ../../../pages/measurement/selectInputUnit.yaml
+    env:
+      FIELD: 'Reference Size'
+      UNIT: 'CM'
+# 2. Select a Target Distance unit -> selected highlighted, unselected not
+- runFlow:
+    file: ../../../pages/measurement/selectInputUnit.yaml
+    env:
+      FIELD: 'Target Distance'
+      UNIT: 'M'
+- runFlow:
+    file: ../../../pages/measurement/assertInputUnitSelected.yaml
+    env:
+      FIELD: 'Reference Size'
+      UNIT: 'CM'
+- runFlow:
+    file: ../../../pages/measurement/assertInputUnitNotSelected.yaml
+    env:
+      FIELD: 'Reference Size'
+      UNIT: 'IN'
+- runFlow:
+    file: ../../../pages/measurement/assertInputUnitSelected.yaml
+    env:
+      FIELD: 'Target Distance'
+      UNIT: 'M'
+- runFlow:
+    file: ../../../pages/measurement/assertInputUnitNotSelected.yaml
+    env:
+      FIELD: 'Target Distance'
+      UNIT: 'YD'
+- takeScreenshot: LONGSHOT-94_unit_highlight
+# Visual check: CM and M are clearly highlighted; IN and YD are not

@@ -1,0 +1,21 @@
+# RETIRED 2026-11-12: the LONG-1744 Preview design has no filmstrip, so TC-TS-017 no longer applies. Kept here, outside
+# tests/, so no run picks it up; move it back to tests/04.target_studio/03.browse_preview/ if a filmstrip ships.
+# Browse Preview has no filmstrip on app 5.4.6 (header, photo, "date · i of n" footer, SELECT / CONTINUE only),
+# so this fails at step 1. Navigation between items is covered by swipe (LONGSHOT-405).
+# Test data: ensureLongshot* pages capture the Longshot media this flow needs when it is missing (camera on its Wi-Fi).
+appId: com.targetvision.longshot
+name: "LONGSHOT-406 Navigate Browse Preview Using Filmstrip"
+tags: [target-studio, browse-preview, retired, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/targetStudio/ensureLongshotPhotos.yaml
+# 1. Browse Preview with filmstrip
+- runFlow:
+    file: ../../../pages/targetStudio/openLongshotPreview.yaml
+    env:
+      INDEX: 1
+- runFlow: ../../../pages/targetStudio/assertFilmstrip.yaml
+# 2-3. Tap another filmstrip item -> that item opens
+- runFlow:
+    file: ../../../pages/targetStudio/assertPreviewPosition.yaml
+    env:
+      POS: '[0-9]+ of [0-9]+'

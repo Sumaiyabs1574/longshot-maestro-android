@@ -1,0 +1,8 @@
+# Expanded card: group identifier with the target distance, the PoA count and at least one measurement
+# value row ("<shots>\nG1 100 YD\n<PoA count>\n<value>\n<unit>..."; app 5.4.5). Check single rows with
+# ../measurement/assertCardRow.yaml.
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: '(?s)[^\n]*\nG\d+ [^\n]*\n[^\n]*\n(?:[-+]?[0-9.]+|-|–)\n[A-Z]+.*'
+    timeout: 10000

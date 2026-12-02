@@ -1,0 +1,9 @@
+# The Group Shot Marker Card shows NO row / value for env: OPTION (option OFF or no markers).
+# The row is found by its units (see cardRowRegex.js).
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: cardRowRegex.js
+- extendedWaitUntil:
+    notVisible: '${output.cardRowRe}'
+    timeout: 10000

@@ -1,0 +1,7 @@
+# Probe for the LONG-1777 accessibility build: puts the Blinker settings back, restarts into Target View and
+# stops on the Measurement Setup "Measurement" dialog (Reference Size / Target Distance), without saving.
+appId: com.targetvision.longshot
+---
+- runFlow: ../../pages/blinker/restoreBlinkerDefaults.yaml
+- runFlow: ../../pages/common/openTargetView.yaml
+- runFlow: ../../pages/measurement/openDistanceDialog.yaml

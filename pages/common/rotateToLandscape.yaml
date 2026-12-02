@@ -1,0 +1,6 @@
+# LANDSCAPE_RIGHT (LANDSCAPE_LEFT has no effect on SM-A135F). Maestro locks rotation while it runs.
+appId: com.targetvision.longshot
+---
+- setOrientation: LANDSCAPE_RIGHT
+- waitForAnimationToEnd:
+    timeout: 3000

@@ -1,0 +1,18 @@
+# Long-press Capture records a video with a REC indicator; the video is newest in the Gallery.
+# Screen recording must already be allowed (Android 14+ asks every time; the page accepts it).
+appId: com.targetvision.longshot
+name: "LONGSHOT-61 Record video using long press on Capture"
+tags: [target-view, live-capture, needs-camera, needs-longshot-wifi, visual-check]
+---
+- runFlow: ../../../pages/common/openTargetView.yaml
+# 1. Tap and hold Capture -> recording starts immediately
+# 2. Recording indicator / timer is displayed
+- runFlow: ../../../pages/capture/startRecording.yaml
+# 3. Release or tap Capture again -> recording stops
+- runFlow: ../../../pages/feedDisplay/watchFeed.yaml
+- runFlow: ../../../pages/capture/stopRecording.yaml
+# 4. Gallery -> recorded video is the latest item
+- runFlow: ../../../pages/common/openGallery.yaml
+- runFlow: ../../../pages/gallery/assertGalleryNotEmpty.yaml
+- takeScreenshot: LONGSHOT-61_gallery_latest
+# Visual check: the first item is the video just recorded.

@@ -1,0 +1,91 @@
+# LONG-1744 Choose & Combine: the Longshot and Phone tabs each show a count badge of their selected items, and the
+# badge hides at zero.
+# Test data: ensureLongshot* pages capture the Longshot media this flow needs when it is missing (camera on its Wi-Fi).
+appId: com.targetvision.longshot
+name: "STUDIO-1 Source Tab Badges Count Selected Items And Hide At Zero"
+tags: [target-studio, choosing, long-1744, needs-phone-media, needs-camera, needs-longshot-wifi]
+---
+- runFlow: ../../../pages/targetStudio/ensureLongshotPhotos.yaml
+# 1. Nothing selected: no badges
+- runFlow:
+    file: ../../../pages/targetStudio/assertNoSourceBadge.yaml
+    env:
+      SOURCE: 'Longshot'
+- runFlow:
+    file: ../../../pages/targetStudio/assertNoSourceBadge.yaml
+    env:
+      SOURCE: 'Phone'
+# 2. Two Longshot items: Longshot 2, Phone none
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 2
+- runFlow:
+    file: ../../../pages/targetStudio/assertSourceBadge.yaml
+    env:
+      SOURCE: 'Longshot'
+      COUNT: 2
+- runFlow:
+    file: ../../../pages/targetStudio/assertNoSourceBadge.yaml
+    env:
+      SOURCE: 'Phone'
+# 3. One phone photo: Phone 1, Longshot still 2
+- runFlow:
+    file: ../../../pages/targetStudio/selectSource.yaml
+    env:
+      SOURCE: 'Phone'
+- runFlow: ../../../pages/targetStudio/openPhoneGallery.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/pickPhonePhotos.yaml
+    env:
+      COUNT: 1
+- runFlow: ../../../pages/targetStudio/confirmPhonePicker.yaml
+- runFlow:
+    file: ../../../pages/targetStudio/assertSourceBadge.yaml
+    env:
+      SOURCE: 'Phone'
+      COUNT: 1
+- runFlow:
+    file: ../../../pages/targetStudio/assertSourceBadge.yaml
+    env:
+      SOURCE: 'Longshot'
+      COUNT: 2
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 3
+# 4. Remove the phone photo: the Phone badge hides
+- runFlow:
+    file: ../../../pages/targetStudio/removePhoneItem.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/assertNoSourceBadge.yaml
+    env:
+      SOURCE: 'Phone'
+- runFlow:
+    file: ../../../pages/targetStudio/assertSelectionCount.yaml
+    env:
+      COUNT: 2
+# 5. Deselect both Longshot items: no badges, app bar back to "Target Studio"
+- runFlow:
+    file: ../../../pages/targetStudio/selectSource.yaml
+    env:
+      SOURCE: 'Longshot'
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 1
+- runFlow:
+    file: ../../../pages/targetStudio/toggleLongshotItem.yaml
+    env:
+      INDEX: 2
+- runFlow:
+    file: ../../../pages/targetStudio/assertNoSourceBadge.yaml
+    env:
+      SOURCE: 'Longshot'
+- runFlow: ../../../pages/targetStudio/assertNothingSelected.yaml

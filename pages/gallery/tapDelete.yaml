@@ -1,0 +1,7 @@
+# Delete (bin) icon in the selection header (no label, tapped by position) -> "Delete this media?" dialog.
+appId: com.targetvision.longshot
+---
+- tapOn:
+    point: '92%,6%'
+- waitForAnimationToEnd:
+    timeout: 2000

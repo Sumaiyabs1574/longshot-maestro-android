@@ -1,0 +1,82 @@
+# LONG-1777 final build 2: More page switches have names and report checked; tapOn toggles and restores.
+# Enable Camera Audio is read only (turning it on can open a dialog). Every check is optional.
+appId: com.targetvision.longshot
+---
+- launchApp
+- runFlow: ../../pages/more/openMoreTab.yaml
+- assertVisible:
+    text: 'Export Measurement Data'
+    optional: true
+- assertVisible:
+    text: 'Enable Camera Audio'
+    optional: true
+- assertVisible:
+    text: 'Stream Stats'
+    optional: true
+- takeScreenshot: final2_more_page
+# Stream Stats: note state, toggle, toggle back
+- runFlow:
+    when:
+      visible:
+        text: 'Stream Stats'
+        checked: false
+    commands:
+      - tapOn: 'Stream Stats'
+      - assertVisible:
+          text: 'Stream Stats'
+          checked: true
+          optional: true
+      - tapOn: 'Stream Stats'
+      - assertVisible:
+          text: 'Stream Stats'
+          checked: false
+          optional: true
+- runFlow:
+    when:
+      visible:
+        text: 'Stream Stats'
+        checked: true
+    commands:
+      - tapOn: 'Stream Stats'
+      - assertVisible:
+          text: 'Stream Stats'
+          checked: false
+          optional: true
+      - tapOn: 'Stream Stats'
+      - assertVisible:
+          text: 'Stream Stats'
+          checked: true
+          optional: true
+# Export Measurement Data: same
+- runFlow:
+    when:
+      visible:
+        text: 'Export Measurement Data'
+        checked: false
+    commands:
+      - tapOn: 'Export Measurement Data'
+      - assertVisible:
+          text: 'Export Measurement Data'
+          checked: true
+          optional: true
+      - tapOn: 'Export Measurement Data'
+      - assertVisible:
+          text: 'Export Measurement Data'
+          checked: false
+          optional: true
+- runFlow:
+    when:
+      visible:
+        text: 'Export Measurement Data'
+        checked: true
+    commands:
+      - tapOn: 'Export Measurement Data'
+      - assertVisible:
+          text: 'Export Measurement Data'
+          checked: false
+          optional: true
+      - tapOn: 'Export Measurement Data'
+      - assertVisible:
+          text: 'Export Measurement Data'
+          checked: true
+          optional: true

@@ -1,0 +1,7 @@
+# Takes one still image from the live feed (used to create media for Gallery tests).
+# The app shows no "saved" confirmation, so the image is checked later in the Gallery.
+appId: com.targetvision.longshot
+---
+- runFlow: tapCapture.yaml
+- waitForAnimationToEnd:
+    timeout: 2000

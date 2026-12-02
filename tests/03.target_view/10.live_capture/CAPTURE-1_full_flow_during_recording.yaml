@@ -1,0 +1,93 @@
+# Not a Qase case. The whole measurement workflow is run while a video recording is running: the recording
+# keeps going through every step, the app keeps working normally, and the video is saved and plays.
+# Steps while recording: measurement setup (Frame Correction, Reference Points, Point of Aim, distances),
+# three shot markers, a unit change in the MEASUREMENT menu, Undo, and a second shot group in a new colour.
+# The app data is NOT cleared (same as FLOW-1..4): on the camera Wi-Fi, clearing Longshot's data knocks the
+# first launch off course (Google Play sign-in page on 2026-11-06; Android's Wi-Fi settings / the office
+# Wi-Fi sign-in page on 2026-11-10). So the Gallery may already hold media: the recording is checked as a
+# video under "Today" in the Video tab, and the newest video is played.
+# Settings the flow changes (Group Size CM, marker colour Blue) are saved by the app, so they are put back
+# right after the recording stops (still on the stream) and again on completion, in case a step failed.
+appId: com.targetvision.longshot
+name: "CAPTURE-1 Full measurement flow during recording"
+tags: [target-view, full-flow, live-capture, measurement, needs-camera, needs-longshot-wifi, visual-check]
+onFlowComplete:
+  - runFlow: ../../../pages/capture/stopRecording.yaml
+  - runFlow: ../../../pages/shotMarker/restoreMarkerDefaults.yaml
+  - runFlow: ../../../pages/measurement/restoreMeasurementDefaults.yaml
+---
+# Live feed
+- runFlow: ../../../pages/common/openTargetView.yaml
+# 1. Start recording (tap and hold Capture; accepts Android's screen recording dialog)
+- runFlow: ../../../pages/capture/startRecording.yaml
+# 2. Measurement setup while recording -> Measurement Active, still recording
+- runFlow: ../../../pages/common/setupMeasurement.yaml
+- runFlow: ../../../pages/capture/assertRecording.yaml
+# 3. Place three shots -> card shows 3 shots in G1
+- runFlow: ../../../pages/common/placeShotMarkers.yaml
+- runFlow:
+    file: ../../../pages/targetView/assertGroupShots.yaml
+    env:
+      SHOTS: '3'
+      GROUP: 'G1'
+- runFlow: ../../../pages/capture/assertRecording.yaml
+# 4. Change the Group Size unit to CM -> card shows Group Size in CM
+- runFlow: ../../../pages/measurement/openMeasurementMenu.yaml
+- runFlow:
+    file: ../../../pages/measurement/selectUnit.yaml
+    env:
+      OPTION: 'Group Size'
+      UNIT: 'CM'
+- runFlow: ../../../pages/measurement/closeMeasurementMenu.yaml
+- runFlow:
+    file: ../../../pages/measurement/assertCardValueUnit.yaml
+    env:
+      OPTION: 'Group Size'
+      UNIT: 'CM'
+- runFlow: ../../../pages/capture/assertRecording.yaml
+# 5. Undo -> latest shot removed, 2 shots
+- runFlow: ../../../pages/targetView/tapUndo.yaml
+- runFlow:
+    file: ../../../pages/targetView/assertGroupShots.yaml
+    env:
+      SHOTS: '2'
+      GROUP: 'G1'
+# 6. New colour + shot -> new group G2
+- runFlow:
+    file: ../../../pages/shotMarker/setActiveColour.yaml
+    env:
+      COLOUR: 'Blue'
+- runFlow:
+    file: ../../../pages/targetView/placeShotMarker.yaml
+    env:
+      POINT: '20%,45%'
+- runFlow:
+    file: ../../../pages/targetView/assertGroupCardExpanded.yaml
+    env:
+      GROUP: 'G2'
+# 7. Recording is still running after the whole workflow
+- runFlow: ../../../pages/capture/assertRecording.yaml
+- takeScreenshot: CAPTURE-1_end_of_workflow
+# Visual check: REC timer running; G2 card active; G1 shown as a chip; markers on the feed.
+# 8. Stop recording -> stops, live feed continues
+- runFlow: ../../../pages/capture/stopRecording.yaml
+- runFlow: ../../../pages/cameraTab/assertLiveFeed.yaml
+# Put the saved settings back while on the stream (also in onFlowComplete)
+- runFlow: ../../../pages/shotMarker/restoreMarkerDefaults.yaml
+- runFlow: ../../../pages/measurement/restoreMeasurementDefaults.yaml
+# 9. Gallery -> the recording is saved today (Video tab)
+# ("No still image taken by mistake" is not checked any more: without clearing the data the Image tab may
+# already hold today's images from other flows.)
+- runFlow: ../../../pages/common/openGallery.yaml
+- runFlow:
+    file: ../../../pages/gallery/selectGalleryTab.yaml
+    env:
+      TAB: 'Video'
+- runFlow: ../../../pages/gallery/assertGalleryHasToday.yaml
+# 10. Play it -> the video shows the session
+- runFlow: ../../../pages/gallery/openLatestMedia.yaml
+- runFlow: ../../../pages/gallery/playVideo.yaml
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'video plays the measurement session'

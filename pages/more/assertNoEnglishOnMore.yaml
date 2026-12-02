@@ -1,0 +1,48 @@
+# No English text is left on the More page (after a change to another language).
+#   env LANG = the language the app is in (esMX | esES | vi | zh | ko | de | fr | it)
+# Texts that are the same word in LANG (e.g. German "Version:") are skipped by strings.js.
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: strings.js
+    env:
+      LANG: ${LANG}
+- assertNotVisible:
+    text: ${output.moreEn.preferences}
+    label: 'English "Preferences" gone (${LANG})'
+- assertNotVisible:
+    text: ${output.moreEn.language}
+    label: 'English "Language" gone (${LANG})'
+- assertNotVisible:
+    text: ${output.moreEn.currentLanguage}
+    label: 'Language row no longer shows "English" (${LANG})'
+- assertNotVisible:
+    text: ${output.moreEn.exportData}
+    label: 'English "Export Measurement Data" gone (${LANG})'
+- assertNotVisible:
+    text: ${output.moreEn.cameraAudio}
+    label: 'English "Enable Camera Audio" gone (${LANG})'
+- assertNotVisible:
+    text: ${output.moreEn.streamStats}
+    label: 'English "Stream Stats" gone (${LANG})'
+- assertNotVisible:
+    text: ${output.moreEn.legacyMedia}
+    label: 'English "Transfer Legacy Media" gone (${LANG})'
+- assertNotVisible:
+    text: ${output.moreEn.importBtn}
+    label: 'English "Import" gone (${LANG})'
+- assertNotVisible:
+    text: ${output.moreEn.others}
+    label: 'English "Others" gone (${LANG})'
+- assertNotVisible:
+    text: ${output.moreEn.advisorPortal}
+    label: 'English "Longshot Advisor Portal" gone (${LANG})'
+- assertNotVisible:
+    text: ${output.moreEn.requestTranslation}
+    label: 'English "Request Translation" gone (${LANG})'
+- assertNotVisible:
+    text: ${output.moreEn.reportBug}
+    label: 'English "Report a Bug" gone (${LANG})'
+- assertNotVisible:
+    text: ${output.moreEn.version}
+    label: 'English "Version:" gone (${LANG})'

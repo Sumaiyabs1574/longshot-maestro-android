@@ -1,0 +1,9 @@
+# Taps the pencil of one row in the open "Camera Settings" sheet: the row turns into a name field
+# with a green tick (save) and an X (cancel). Pass the row with env: ROW ('1' or '2')
+appId: com.targetvision.longshot
+---
+- runScript: rowPoint.js
+- tapOn:
+    point: '75%,${output.rowY}'
+- waitForAnimationToEnd:
+    timeout: 2000

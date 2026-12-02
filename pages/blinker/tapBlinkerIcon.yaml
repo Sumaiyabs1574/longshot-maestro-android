@@ -1,0 +1,19 @@
+# ONE tap on the Blinker Shot button (sun icon in the stream's bottom bar; no label, tapped by position:
+# ../common/layoutPoint.js NAME blinker, portrait/split 61%,96%; measured on SM-A135F, app 5.4.5, 2026-11-10).
+# What one tap does (app 5.4.5):
+#   - not blinking: takes a SNAPSHOT of the feed. With fewer than 2 snapshots the app only shows the banner
+#     "Blinker baseline not yet established. Tap blinker button again to see your next shot flashing."
+#     (not readable by Maestro) and does not blink; with 2 or more it starts blinking.
+#   - blinking: stops the blink (no snapshot is taken).
+# Shot MARKERS are not snapshots, unless "Capture on Mark" is ON in the Blinker Shot Settings.
+# To start blinking whatever the snapshot count, use startBlinking.yaml.
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: ../common/layoutPoint.js
+    env:
+      NAME: 'blinker'
+- tapOn:
+    point: '${output.layoutPoint}'
+- waitForAnimationToEnd:
+    timeout: 1500

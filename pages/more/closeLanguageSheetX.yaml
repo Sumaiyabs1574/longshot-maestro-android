@@ -1,0 +1,6 @@
+# Closes the "Select Language" sheet with its X (top right of the sheet, no label: tapped by position, SM-A135F).
+appId: com.targetvision.longshot
+---
+- tapOn:
+    point: '93%,40%'
+- runFlow: assertLanguageSheetClosed.yaml

@@ -1,0 +1,7 @@
+# Cancel in the "Quit Measurement?" dialog -> back to the MEASUREMENT menu.
+appId: com.targetvision.longshot
+---
+- tapOn: 'Cancel'
+- extendedWaitUntil:
+    notVisible: '(?s)Quit Measurement\?.*'
+    timeout: 5000

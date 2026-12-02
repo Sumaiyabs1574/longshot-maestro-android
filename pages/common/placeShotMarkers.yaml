@@ -1,0 +1,16 @@
+# Places 3 shot markers in a small group near the middle of the feed.
+# Points are screen %; they must land on the live feed, not on a button.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: ../targetView/placeShotMarker.yaml
+    env:
+      POINT: '46%,46%'
+- runFlow:
+    file: ../targetView/placeShotMarker.yaml
+    env:
+      POINT: '54%,48%'
+- runFlow:
+    file: ../targetView/placeShotMarker.yaml
+    env:
+      POINT: '50%,54%'

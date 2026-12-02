@@ -1,0 +1,17 @@
+# Clear selection = the X left of "N selected" (top left, no label, tapped by position). With more than
+# one item the app asks "Discard selection?" (KEEP EDITING / DISCARD): answered with DISCARD.
+appId: com.targetvision.longshot
+---
+- tapOn:
+    point: '7%,6%'
+- extendedWaitUntil:
+    visible: 'DISCARD|Target Studio'
+    timeout: 5000
+- runFlow:
+    when:
+      visible: 'DISCARD'
+    commands:
+      - assertVisible: '(?s)Discard selection\?.*'
+      - tapOn: 'DISCARD'
+- waitForAnimationToEnd:
+    timeout: 1500

@@ -1,0 +1,26 @@
+# FR-4.2: switching camera from the CAMERAS panel on the live feed.
+appId: com.targetvision.longshot
+name: "MC-11 Switch camera from the live feed drop-down"
+tags: [multi-camera, camera, needs-camera, needs-longshot-wifi, needs-2-cameras, visual-check]
+env:
+  CAMERAS: '2'
+---
+- runScript: ../../../pages/common/cameras.js
+- runFlow: ../../../pages/multiCamera/openMultiCameraTab.yaml
+- runFlow:
+    file: ../../../pages/multiCamera/openCameraByName.yaml
+    env:
+      CAMERA_NAME: '${output.CAMERA_1}'
+# 1-2. Open the panel and pick the second camera. switchCamera.yaml taps by position: the panel
+#      exposes no text, so the camera name cannot be tapped.
+- runFlow:
+    file: ../../../pages/feedDisplay/switchCamera.yaml
+    env:
+      TO: 'second'
+# 3. The feed of the second camera is live
+- runFlow: ../../../pages/feedDisplay/watchFeed.yaml
+- runFlow: ../../../pages/cameraTab/assertLiveFeed.yaml
+- runFlow:
+    file: ../../../pages/common/visualCheck.yaml
+    env:
+      LABEL: 'live feed after switching to the second camera'

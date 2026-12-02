@@ -1,0 +1,11 @@
+# Back on the camera stream with Measurement Inactive: wizard closed and no Point-of-Aim control
+# ("Add Point of Aim", or the counter on older builds) in the toolbar (see assertMeasurementActive.yaml).
+appId: com.targetvision.longshot
+---
+- extendedWaitUntil:
+    visible: 'Frame Correction'
+    timeout: 10000
+- assertNotVisible: 'MEASUREMENT SETUP'
+- assertNotVisible:
+    text: '[0-9]+|Add Point of Aim'
+    leftOf: 'Frame Correction'

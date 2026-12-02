@@ -1,0 +1,16 @@
+# Qase case has no steps: derived from the title. With 1 shot blinking does not start; with 2 it does.
+# App 5.4.5: the Blinker's "shots" are snapshots, one per Blinker tap (markers only with Capture on Mark ON).
+# After the app start there are none: tap 1 = 1 snapshot -> banner "baseline not yet established", no blink;
+# tap 2 = 2 snapshots -> blinks.
+appId: com.targetvision.longshot
+name: "LONGSHOT-196 Blinking requires a minimum of two shots"
+tags: [target-view, blinker, needs-camera, needs-longshot-wifi, no-qase-steps, visual-check]
+---
+- runFlow: ../../../pages/common/openTargetView.yaml
+# One shot only -> blinker does not start
+- runFlow: ../../../pages/blinker/tapBlinkerIcon.yaml
+- runFlow: ../../../pages/blinker/assertNoShotsPrompt.yaml
+# Second shot -> blinker starts
+- runFlow: ../../../pages/blinker/tapBlinkerIcon.yaml
+- runFlow: ../../../pages/blinker/assertBlinking.yaml
+- runFlow: ../../../pages/blinker/stopBlinking.yaml

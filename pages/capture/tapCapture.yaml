@@ -1,0 +1,13 @@
+# Single tap on the Capture button (big orange button in the middle of the stream's bottom bar;
+# no label in the app, tapped by position on SM-A135F portrait). Takes a still image, or stops a recording.
+# Point per screen layout (env LAYOUT, default portrait): ../common/layoutPoint.js
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: ../common/layoutPoint.js
+    env:
+      NAME: 'capture'
+- tapOn:
+    point: '${output.layoutPoint}'
+- waitForAnimationToEnd:
+    timeout: 2000

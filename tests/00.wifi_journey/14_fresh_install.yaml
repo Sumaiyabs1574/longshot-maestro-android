@@ -1,0 +1,18 @@
+# CAUTION: launchFresh clears the app's data, including saved cameras and the last camera card.
+# Excluded from run_wifi_journey.bat (tag needs-clean-install). Run it on its own.
+appId: com.targetvision.longshot
+name: "WIFI-14 Fresh install shows the generic card"
+tags: [wifi, real-device, needs-clean-install]
+---
+- runFlow:
+    file: ../../pages/wifi/selectSavedWifi.yaml
+    env:
+      WIFI_NAME: "BS23 - Guest"
+- runFlow: ../../pages/common/launchFresh.yaml
+- runFlow: ../../pages/location/triggerPrompt.yaml
+- runFlow: ../../pages/location/assertPromptVisible.yaml
+- runFlow: ../../pages/location/allowWhileUsing.yaml
+- runFlow: ../../pages/cameraTab/openCameraTab.yaml
+- runFlow: ../../pages/cameraTab/assertNotConnectedToLongshot.yaml
+- runFlow: ../../pages/cameraTab/assertGoToSettingsVisible.yaml
+- runFlow: ../../pages/cameraTab/assertGenericCameraCard.yaml

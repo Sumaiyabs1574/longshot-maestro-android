@@ -1,0 +1,6 @@
+# App open -> Gallery tab in the bottom navigation.
+appId: com.targetvision.longshot
+---
+- launchApp
+- runFlow: ../gallery/tapGalleryTab.yaml
+- runFlow: ../gallery/assertGalleryOpen.yaml

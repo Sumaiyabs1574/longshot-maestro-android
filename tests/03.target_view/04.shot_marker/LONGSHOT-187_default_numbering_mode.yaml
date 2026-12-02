@@ -1,0 +1,16 @@
+# Qase case has no steps: derived from the title. Opens the marker panel and shows the numbering mode
+# that is selected by default. Run on a FRESH install (clear app data) - other tests change the mode.
+# The expected default is not in Qase: once known, replace the screenshot with
+# pages/shotMarker/assertNumberingSelected.yaml (env MODE).
+appId: com.targetvision.longshot
+name: "LONGSHOT-187 Default numbering mode"
+tags: [target-view, shot-marker, needs-camera, needs-longshot-wifi, visual-check, no-qase-steps]
+---
+- runFlow: ../../../pages/common/openTargetViewWithShots.yaml
+# 1. Open Shot Marker Settings -> Numbering shows Per Group and Continuous
+- runFlow: ../../../pages/shotMarker/openMarkerPanel.yaml
+- runFlow: ../../../pages/shotMarker/assertNumberingOptions.yaml
+# 2. Observe the selected mode
+- takeScreenshot: LONGSHOT-187_default_numbering
+# Visual check: the agreed default numbering mode is selected.
+- runFlow: ../../../pages/shotMarker/closeMarkerPanel.yaml

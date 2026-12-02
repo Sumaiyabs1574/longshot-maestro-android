@@ -1,0 +1,14 @@
+# Opens "Shot Marker Settings": the coloured dot at the left of the bottom bar (no label, tapped by
+# position; SM-A135F portrait). NOTE: the panel exposes nothing to accessibility (uiautomator sees 6 empty
+# nodes), so nothing inside it can be read - only tapped by position (see markerPanelPoints.js).
+# Point per screen layout (env LAYOUT, default portrait): ../common/layoutPoint.js
+appId: com.targetvision.longshot
+---
+- runScript:
+    file: ../common/layoutPoint.js
+    env:
+      NAME: 'markerDot'
+- tapOn:
+    point: '${output.layoutPoint}'
+- waitForAnimationToEnd:
+    timeout: 2000

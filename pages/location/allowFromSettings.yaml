@@ -1,0 +1,8 @@
+# Same result as the user switching location to "While using the app" in Android Settings.
+# Maestro sets the permission directly, so it works on every phone brand.
+appId: com.targetvision.longshot
+---
+- launchApp:
+    stopApp: true
+    permissions:
+      location: allow

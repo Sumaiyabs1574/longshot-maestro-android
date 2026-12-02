@@ -1,0 +1,8 @@
+# Close (X) of the Blinker Shot Settings sheet (by position, no label), then the stream toolbar is back.
+appId: com.targetvision.longshot
+---
+- runFlow:
+    file: tapPanel.yaml
+    env:
+      NAME: 'close'
+- runFlow: assertBlinkerPanelClosed.yaml

@@ -1,0 +1,12 @@
+# Probe for LONG-1777 build 2: starts a blink with the standard helper and leaves it running so the tree can be read.
+appId: com.targetvision.longshot
+---
+- runFlow: ../../pages/blinker/startBlinking.yaml
+- takeScreenshot: blink_check
+- assertNotVisible:
+    id: 'shot_marker'
+- extendedWaitUntil:
+    visible:
+      id: 'shot_marker'
+      text: 'Shot marker 1, .*'
+    timeout: 30000
